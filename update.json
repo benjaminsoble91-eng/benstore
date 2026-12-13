@@ -1,10 +1,10 @@
 {
-  "version": "1.85",
-  "build": "86/x",
-  "notes": "New look: iOS Settings-style icons on every Settings row, a glass LiveContainer screen with an Add App card and Open buttons, glass stat cards in the admin panel, large titles and haptics.",
+  "version": "1.86",
+  "build": "87/x",
+  "notes": "Final polish: gradient theme swatches with a Restart Now button, icon tiles on the Versions, JIT and Apple ID screens, and haptics when you pick a theme.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "22c50cfaa8ec0697fa2c7274a46d77b3bdf9889f11762732ff273b3db32397ed"
+    "sha256": "b230ab627acae447a69e47ff101c39da65e98c557c68a6c09fc659ca7725268b"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "1.86",
+      "build": 87,
+      "date": "2026-12-13T00:31:04-05:00",
+      "notes": "Final polish: gradient theme swatches with a Restart Now button, icon tiles on the Versions, JIT and Apple ID screens, and haptics when you pick a theme.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "b230ab627acae447a69e47ff101c39da65e98c557c68a6c09fc659ca7725268b",
+        "size": 4490613
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
       "version": "1.85",
       "build": 86,
       "date": "2026-12-13T00:29:02-05:00",
       "notes": "New look: iOS Settings-style icons on every Settings row, a glass LiveContainer screen with an Add App card and Open buttons, glass stat cards in the admin panel, large titles and haptics.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/da2e626/Benstore.ipa",
         "sha256": "22c50cfaa8ec0697fa2c7274a46d77b3bdf9889f11762732ff273b3db32397ed",
         "size": 4489907
       },
