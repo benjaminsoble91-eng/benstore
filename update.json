@@ -1,10 +1,10 @@
 {
-  "version": "1.96",
-  "build": "97/x",
-  "notes": "Settings taps look clean: rows in a list no longer shrink or flash gray when you tap them. They get a soft glow in your theme color that fades in and out, with matching rounded corners. App cards still do the press-and-spring.",
+  "version": "1.97",
+  "build": "98/x",
+  "notes": "Fixes the Settings glitch: every list section is one solid Snowstore navy card again (no see-through or gray sections), with the normal iOS tap highlight. Glass stays on your app cards, the sheets and the bars.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "0761b62f77da728c9e981cf3ea5f36a1d9aab89ccbc09a005d7a8245e3afc695"
+    "sha256": "3c54f561615eabd1f3531eeef20ee0d3d2d8dca85dfade67de0a8620dc4250ce"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "1.97",
+      "build": 98,
+      "date": "2026-12-13T01:14:22-05:00",
+      "notes": "Fixes the Settings glitch: every list section is one solid Snowstore navy card again (no see-through or gray sections), with the normal iOS tap highlight. Glass stays on your app cards, the sheets and the bars.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "3c54f561615eabd1f3531eeef20ee0d3d2d8dca85dfade67de0a8620dc4250ce",
+        "size": 4606725
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
       "version": "1.96",
       "build": 97,
       "date": "2026-12-13T01:11:01-05:00",
       "notes": "Settings taps look clean: rows in a list no longer shrink or flash gray when you tap them. They get a soft glow in your theme color that fades in and out, with matching rounded corners. App cards still do the press-and-spring.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/0269113/Benstore.ipa",
         "sha256": "0761b62f77da728c9e981cf3ea5f36a1d9aab89ccbc09a005d7a8245e3afc695",
         "size": 4607166
       },
