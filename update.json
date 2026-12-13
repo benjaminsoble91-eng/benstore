@@ -1,10 +1,10 @@
 {
-  "version": "1.88",
-  "build": "89/x",
-  "notes": "New name: Snowstore. A cyan snowflake icon and Snow Cyan as the default theme. The old orange key icon is still there as the Orange theme. Updates, your apps and your Apple IDs carry over untouched.",
+  "version": "1.89",
+  "build": "90/x",
+  "notes": "The full Snowstore look: deep navy-cyan backgrounds and cards on every screen, a soft cyan glow behind every list, cyan-tinted separators and text, and rounded bold titles.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "53138943c25b00b1a4a1774c4bcee81656f9085b1a1b62580d20393d27e1a408"
+    "sha256": "3941bc73573ca7a3e2804d1554fec92a5092c691b4d304a5a7a12681ce12ff3e"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "1.89",
+      "build": 90,
+      "date": "2026-12-13T00:37:24-05:00",
+      "notes": "The full Snowstore look: deep navy-cyan backgrounds and cards on every screen, a soft cyan glow behind every list, cyan-tinted separators and text, and rounded bold titles.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "3941bc73573ca7a3e2804d1554fec92a5092c691b4d304a5a7a12681ce12ff3e",
+        "size": 4576330
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
       "version": "1.88",
       "build": 89,
       "date": "2026-12-13T00:34:26-05:00",
       "notes": "New name: Snowstore. A cyan snowflake icon and Snow Cyan as the default theme. The old orange key icon is still there as the Orange theme. Updates, your apps and your Apple IDs carry over untouched.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/931152b/Benstore.ipa",
         "sha256": "53138943c25b00b1a4a1774c4bcee81656f9085b1a1b62580d20393d27e1a408",
         "size": 4572400
       },
