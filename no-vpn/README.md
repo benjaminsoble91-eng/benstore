@@ -17,6 +17,28 @@ SideStore users have run the same relay this way (see the sidestore-vpn README).
 - A computer on that Wi-Fi that stays on while you install or refresh: your Mac, a Raspberry Pi, a NAS or the router.
 - The pairing file from Benstore Installer, as before (iOS 17+: the RemotePairing file).
 
+## Download (no building needed)
+
+Snowstore **2.23** has No-VPN mode built in. Update from inside the app as usual. The bsrelay binaries are on the
+[v2.23 release](https://github.com/benjaminsoble91-eng/benstore/releases/tag/v2.23):
+
+- Mac (Apple silicon and Intel): `bsrelay-macos-universal`
+- Linux / Raspberry Pi: `bsrelay-linux-x86_64`, `bsrelay-linux-arm64`
+
+On a Mac, after downloading: `chmod +x bsrelay-macos-universal && xattr -d com.apple.quarantine bsrelay-macos-universal; sudo ./bsrelay-macos-universal`
+
+In Snowstore 2.23 the switch is in **Settings → Loopback VPN → No-VPN mode (Wi-Fi relay)**, along with
+**Relay Address** and **Relay Setup**. (The section is named "Connection" only in the full-source patch below.)
+
+## How 2.23 ships it
+
+- `app/BSNoVPN.m` + `app/build_novpn.sh`: builds `BSNoVPN.dylib`. 2.23 is the 2.22 build with one extra weak load command
+  (`@executable_path/BSNoVPN.dylib`, added with `addon/tools/inject.py`). The Benstore binary's code and BSStrip.dylib are
+  byte-for-byte the 2.22 ones, so BSStrip's fixed-offset hooks still match. BSNoVPN hooks `-[BSStore waitForVPN]`
+  (probe the relay over Wi-Fi, no LocalDevVPN sheet), `cellularInstalls` (off in this mode), `connect:` / `onPhone:` /
+  `+friendly:` (relay wording instead of LocalDevVPN), and adds the Settings rows.
+- `Benstore-2.22-no-vpn.patch`: the same feature as a change to the base-1.46 app source, for a full rebuild later.
+
 ## 1. Start the relay
 
 **Mac (bsrelay, in this folder)**
@@ -42,11 +64,11 @@ the Mac answer for it, e.g. for `192.168.1.250`:
     sudo ./bsrelay 192.168.1.250
     sudo arp -s 192.168.1.250 <your Mac's Wi-Fi MAC address> pub
 
-then set Benstore → Settings → Connection → Relay Address to `192.168.1.250`.
+then set Snowstore → Settings → Loopback VPN → Relay Address to `192.168.1.250`.
 
 ## 3. Turn it on in Benstore
 
-Settings → **Connection** → **No-VPN mode (Wi-Fi relay)**. Then This iPhone → **Test Connection** should say
+Settings → **Loopback VPN** → **No-VPN mode (Wi-Fi relay)**. Then This iPhone → **Test Connection** should say
 "The network relay (No-VPN mode) and the pairing are working." Turn the switch off to go back to LocalDevVPN; both
 paths share the same pairing file and Relay Address (default `10.7.0.1`).
 
