@@ -1,10 +1,10 @@
 {
-  "version": "2.08",
-  "build": "109/x",
-  "notes": "Icon Theme: tries harder to keep icons through reboots. The icon PNG is now embedded in Info.plist (what MDM-installed WebClips use, so iOS caches it in its icon database), and icon.png / icon@2x.png / icon@3x.png / icon-precomposed.png are all written so HiDPI resolution always finds something. Re-apply any icons that went blank.",
+  "version": "2.09",
+  "build": "110/x",
+  "notes": "Icon Theme: new 'Install as iOS Profile' toggle (default on). The WebClip is served as a MobileConfig profile that Safari downloads, you install it in Settings, and iOS caches the icon in its own database so it survives reboots. The old hotd0g direct-install stays available with the toggle off.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "06bb734b4ae4e2fc33baf15370f8840a0b7e7cb1f78cefcba5264eeac610e789"
+    "sha256": "f8fcb90858ef56ee632ce417df84935b00704eb356538734f8260ff514ca8b4e"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "2.09",
+      "build": 110,
+      "date": "2026-12-13T02:32:35-05:00",
+      "notes": "Icon Theme: new 'Install as iOS Profile' toggle (default on). The WebClip is served as a MobileConfig profile that Safari downloads, you install it in Settings, and iOS caches the icon in its own database so it survives reboots. The old hotd0g direct-install stays available with the toggle off.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "f8fcb90858ef56ee632ce417df84935b00704eb356538734f8260ff514ca8b4e",
+        "size": 4675197
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
       "version": "2.08",
       "build": 109,
       "date": "2026-12-13T02:20:52-05:00",
       "notes": "Icon Theme: tries harder to keep icons through reboots. The icon PNG is now embedded in Info.plist (what MDM-installed WebClips use, so iOS caches it in its icon database), and icon.png / icon@2x.png / icon@3x.png / icon-precomposed.png are all written so HiDPI resolution always finds something. Re-apply any icons that went blank.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/02050bb/Benstore.ipa",
         "sha256": "06bb734b4ae4e2fc33baf15370f8840a0b7e7cb1f78cefcba5264eeac610e789",
         "size": 4670322
       },
