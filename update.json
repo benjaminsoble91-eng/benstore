@@ -1,10 +1,10 @@
 {
-  "version": "2.05",
-  "build": "106/x",
-  "notes": "Fix: Icon Theme WebClips use about:blank as their URL instead of snowstore.local, so on iOS builds that open the WebClip's URL alongside the app, you no longer get redirected to a domain.",
+  "version": "2.06",
+  "build": "107/x",
+  "notes": "Icon Theme list now shows each app's real name and real icon instead of bundle ID stubs and letter tiles. The name field defaults to the real name, so most times you just pick a photo and hit Apply. Apps are also sorted alphabetically by name.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "49ac6aaeed6a856f4a39a8341a3cc561e6413ef506a42822364a9847c20534a1"
+    "sha256": "d772a9c6e9fd6b133918e2bf6f0455ca5112f4ce004ae58a74613b4ba9d1e36b"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "2.06",
+      "build": 107,
+      "date": "2026-12-13T02:05:25-05:00",
+      "notes": "Icon Theme list now shows each app's real name and real icon instead of bundle ID stubs and letter tiles. The name field defaults to the real name, so most times you just pick a photo and hit Apply. Apps are also sorted alphabetically by name.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "d772a9c6e9fd6b133918e2bf6f0455ca5112f4ce004ae58a74613b4ba9d1e36b",
+        "size": 4669165
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
       "version": "2.05",
       "build": 106,
       "date": "2026-12-13T01:58:48-05:00",
       "notes": "Fix: Icon Theme WebClips use about:blank as their URL instead of snowstore.local, so on iOS builds that open the WebClip's URL alongside the app, you no longer get redirected to a domain.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/dee10bb/Benstore.ipa",
         "sha256": "49ac6aaeed6a856f4a39a8341a3cc561e6413ef506a42822364a9847c20534a1",
         "size": 4667087
       },
