@@ -1,6 +1,6 @@
-# Benstore
+# Snowstore (formerly Benstore)
 
-On-device iOS sideloader (Apple ID signing) + Benstore Installer for Mac.
+On-device iOS sideloader (Apple ID signing) + installer for Mac. The repo, bundle ID and update feed keep the benstore name so every older version can still update.
 
 - **Mac installer:** [Benstore-Installer.zip](https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip)
 - **iPhone app:** [Benstore.ipa](https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa)
