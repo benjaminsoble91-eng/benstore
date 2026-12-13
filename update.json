@@ -1,10 +1,10 @@
 {
-  "version": "2.06",
-  "build": "107/x",
-  "notes": "Icon Theme list now shows each app's real name and real icon instead of bundle ID stubs and letter tiles. The name field defaults to the real name, so most times you just pick a photo and hit Apply. Apps are also sorted alphabetically by name.",
+  "version": "2.07",
+  "build": "108/x",
+  "notes": "Icon Theme: tapping an already-themed app in the Themed section opens the picker with the current icon and name preloaded, plus a red Restore Original Icon button at the bottom.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "d772a9c6e9fd6b133918e2bf6f0455ca5112f4ce004ae58a74613b4ba9d1e36b"
+    "sha256": "766cda420bb533dc597832ade83e98eb6c0c36a74092a970e9f6e80b5112b62b"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "2.07",
+      "build": 108,
+      "date": "2026-12-13T02:07:16-05:00",
+      "notes": "Icon Theme: tapping an already-themed app in the Themed section opens the picker with the current icon and name preloaded, plus a red Restore Original Icon button at the bottom.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "766cda420bb533dc597832ade83e98eb6c0c36a74092a970e9f6e80b5112b62b",
+        "size": 4670121
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
       "version": "2.06",
       "build": 107,
       "date": "2026-12-13T02:05:25-05:00",
       "notes": "Icon Theme list now shows each app's real name and real icon instead of bundle ID stubs and letter tiles. The name field defaults to the real name, so most times you just pick a photo and hit Apply. Apps are also sorted alphabetically by name.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/d487090/Benstore.ipa",
         "sha256": "d772a9c6e9fd6b133918e2bf6f0455ca5112f4ce004ae58a74613b4ba9d1e36b",
         "size": 4669165
       },
