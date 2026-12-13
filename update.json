@@ -1,10 +1,10 @@
 {
-  "version": "1.78",
-  "build": "79/x",
-  "notes": "Settings has a new Apple ID section: Switch Main Apple ID. Make a backup Apple ID your main one, or sign in a different one as main. The old main stays as a backup, and every app keeps refreshing with the Apple ID that installed it.",
+  "version": "1.79",
+  "build": "80/x",
+  "notes": "Switch Main Apple ID now uses the backup's saved sign-in instead of logging in to Apple again, which fixes the HTTP 503 error. Also includes security updates.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "9d507ff583a95cd89b46001105648e8fff40c52e54d808e4284d5d57d76f53ba"
+    "sha256": "5f99e19dc633de3bed4dfbdec4ab9fb68f30b49052c0be6cacdc98d8f1f47c1e"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "1.79",
+      "build": 80,
+      "date": "2026-12-12T21:46:00-05:00",
+      "notes": "Switch Main Apple ID now uses the backup's saved sign-in instead of logging in to Apple again, which fixes the HTTP 503 error. Also includes security updates.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "5f99e19dc633de3bed4dfbdec4ab9fb68f30b49052c0be6cacdc98d8f1f47c1e",
+        "size": 3972899
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
       "version": "1.78",
       "build": 79,
       "date": "2026-12-12T21:50:00-05:00",
       "notes": "Settings has a new Apple ID section: Switch Main Apple ID. Make a backup Apple ID your main one, or sign in a different one as main. The old main stays as a backup, and every app keeps refreshing with the Apple ID that installed it.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/b41ef4f/Benstore.ipa",
         "sha256": "9d507ff583a95cd89b46001105648e8fff40c52e54d808e4284d5d57d76f53ba",
         "size": 3972460
       },
