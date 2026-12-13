@@ -1,10 +1,10 @@
 {
- "version": "1.75",
- "build": "76/x",
- "notes": "Admin Panel can send a notification to any phone (or several at once). It shows under the Benstore name. Phones pick it up when Benstore is open, or in the background when iOS lets it refresh.",
+ "version": "1.76",
+ "build": "77/x",
+ "notes": "Export Pairing File: Settings → Pairing. Save or share this iPhone's pairing file (.mobiledevicepairing for SideStore, StikDebug, Feather and others, or the wireless RemotePairing file).",
  "ios": {
   "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-  "sha256": "6e35c6652d8c998f1c4e28f9353eb1ee3c5b4c5596357cd5a9a09bdc4766343c"
+  "sha256": "f626dac941bdb17ac6c4c2e8ce8ee078e92dfb7ec44404de80c0d13a25a227f3"
  },
  "mac": {
   "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
@@ -13,12 +13,28 @@
  },
  "versions": [
   {
+   "version": "1.76",
+   "build": 77,
+   "date": "2026-12-12T19:04:04-05:00",
+   "notes": "Export Pairing File: Settings → Pairing. Save or share this iPhone's pairing file (.mobiledevicepairing for SideStore, StikDebug, Feather and others, or the wireless RemotePairing file).",
+   "ios": {
+    "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+    "sha256": "f626dac941bdb17ac6c4c2e8ce8ee078e92dfb7ec44404de80c0d13a25a227f3",
+    "size": 4022523
+   },
+   "mac": {
+    "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+    "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+    "build": 47
+   }
+  },
+  {
    "version": "1.75",
    "build": 76,
    "date": "2026-11-26T18:13:56-05:00",
    "notes": "Admin Panel can send a notification to any phone (or several at once). It shows under the Benstore name. Phones pick it up when Benstore is open, or in the background when iOS lets it refresh.",
    "ios": {
-    "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/a2493c20a1d20c95312933b46694c0f62c7e3862/Benstore.ipa",
     "sha256": "6e35c6652d8c998f1c4e28f9353eb1ee3c5b4c5596357cd5a9a09bdc4766343c",
     "size": 4018316
    },
