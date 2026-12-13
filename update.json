@@ -1,10 +1,10 @@
 {
-  "version": "2.09",
-  "build": "110/x",
-  "notes": "Icon Theme: new 'Install as iOS Profile' toggle (default on). The WebClip is served as a MobileConfig profile that Safari downloads, you install it in Settings, and iOS caches the icon in its own database so it survives reboots. The old hotd0g direct-install stays available with the toggle off.",
+  "version": "2.10",
+  "build": "111/x",
+  "notes": "Icon Theme: better reboot persistence without profiles. After each apply, Snowstore fires the Darwin notifications iOS normally posts when an app is installed, so SpringBoard rebuilds its icon cache with the WebClip registered. Snowstore also silently re-writes all themed WebClips on launch, so if iOS dropped any icons after a reboot, opening Snowstore puts them back.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "f8fcb90858ef56ee632ce417df84935b00704eb356538734f8260ff514ca8b4e"
+    "sha256": "779e169d332504ef88ed26dbbb0a9e6e79fc120ec7918200c0a5b8a6dfc45d52"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "2.10",
+      "build": 111,
+      "date": "2026-12-13T02:37:40-05:00",
+      "notes": "Icon Theme: better reboot persistence without profiles. After each apply, Snowstore fires the Darwin notifications iOS normally posts when an app is installed, so SpringBoard rebuilds its icon cache with the WebClip registered. Snowstore also silently re-writes all themed WebClips on launch, so if iOS dropped any icons after a reboot, opening Snowstore puts them back.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "779e169d332504ef88ed26dbbb0a9e6e79fc120ec7918200c0a5b8a6dfc45d52",
+        "size": 4676329
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
       "version": "2.09",
       "build": 110,
       "date": "2026-12-13T02:32:35-05:00",
       "notes": "Icon Theme: new 'Install as iOS Profile' toggle (default on). The WebClip is served as a MobileConfig profile that Safari downloads, you install it in Settings, and iOS caches the icon in its own database so it survives reboots. The old hotd0g direct-install stays available with the toggle off.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/73055b3/Benstore.ipa",
         "sha256": "f8fcb90858ef56ee632ce417df84935b00704eb356538734f8260ff514ca8b4e",
         "size": 4675197
       },
