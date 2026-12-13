@@ -1,10 +1,10 @@
 {
-  "version": "2.14",
-  "build": "115/x",
-  "notes": "Icon Theme: tries to prevent iOS from deleting hotd0g-installed WebClips on boot by marking them IsManaged + ProfileIdentifier (mimicking MDM-installed WebClips, which iOS keeps). Diagnostic now names the specific apps that survived or were deleted so we can see what's working.",
+  "version": "2.15",
+  "build": "116/x",
+  "notes": "Icon Theme look: new glass hero card at the top, large app rows with icons and status pills (Themed, Permanent, Temporary), the picker uses a clean Permanent/Temporary segmented control instead of two switches, and the icon preview gets a soft cyan glow.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "a63fbbdff496df8283e7ec9554305fa75ade5b90840d4f325c5231d0c20119f7"
+    "sha256": "8d75d0c8ed17c1c3af1157fcb6092c72275e4d2c55a6ed8aeff4ae22f6eaea5c"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "2.15",
+      "build": 116,
+      "date": "2026-12-13T03:13:34-05:00",
+      "notes": "Icon Theme look: new glass hero card at the top, large app rows with icons and status pills (Themed, Permanent, Temporary), the picker uses a clean Permanent/Temporary segmented control instead of two switches, and the icon preview gets a soft cyan glow.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "8d75d0c8ed17c1c3af1157fcb6092c72275e4d2c55a6ed8aeff4ae22f6eaea5c",
+        "size": 4684993
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
       "version": "2.14",
       "build": 115,
       "date": "2026-12-13T03:01:08-05:00",
       "notes": "Icon Theme: tries to prevent iOS from deleting hotd0g-installed WebClips on boot by marking them IsManaged + ProfileIdentifier (mimicking MDM-installed WebClips, which iOS keeps). Diagnostic now names the specific apps that survived or were deleted so we can see what's working.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/3c77d9f/Benstore.ipa",
         "sha256": "a63fbbdff496df8283e7ec9554305fa75ade5b90840d4f325c5231d0c20119f7",
         "size": 4679602
       },
