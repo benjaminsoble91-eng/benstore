@@ -7,9 +7,9 @@
     "sha256": "3941bc73573ca7a3e2804d1554fec92a5092c691b4d304a5a7a12681ce12ff3e"
   },
   "mac": {
-    "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
-    "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
-    "build": 47
+    "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
+    "sha256": "3af5453e4493f44a6ca53c28c3e62b5c3e501d95711f9977aa19a0e8f6c8889d",
+    "build": 48
   },
   "versions": [
     {
