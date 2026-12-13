@@ -1,10 +1,10 @@
 {
-  "version": "2.21",
-  "build": "122/x",
-  "notes": "Fix WebClip black-screen: bake in known URL schemes for popular apps (Claude=claude://, ChatGPT=chatgpt://, Discord=discord://, Spotify=spotify://, Instagram, Twitter, WhatsApp, Reddit, Uber, DoorDash, YouTube, Chrome, etc.) and add a manual Opens URL field in the picker so you can override for any app. Pre-filled with the detected scheme so you can see what tapping the icon will do before you apply.",
+  "version": "2.22",
+  "build": "123/x",
+  "notes": "Fix stale admin-panel device entries. Force Content-Type: text/plain on ntfy.sh posts so JSON keys like topic/message cannot be mis-parsed as publish parameters. Fire three rapid announces at launch instead of one so a dropped first POST does not leave a phone invisible. Admin panel now derives seen time from status messages too, so any sign of life refreshes the entry even if a hello was dropped.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "5272e99f2d6f2addc8e7b6c54bdd3a23c43fe083519499f26b680844859663d9"
+    "sha256": "0359a85e2b7cd893019ac494156bf9540be03b090dce721de127e31f8dfbcf77"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "2.22",
+      "build": 123,
+      "date": "2026-12-13T11:33:20-05:00",
+      "notes": "Fix stale admin-panel device entries. Force Content-Type: text/plain on ntfy.sh posts so JSON keys like topic/message cannot be mis-parsed as publish parameters. Fire three rapid announces at launch instead of one so a dropped first POST does not leave a phone invisible. Admin panel now derives seen time from status messages too, so any sign of life refreshes the entry even if a hello was dropped.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "0359a85e2b7cd893019ac494156bf9540be03b090dce721de127e31f8dfbcf77",
+        "size": 4688243
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
       "version": "2.21",
       "build": 122,
       "date": "2026-12-13T10:36:13-05:00",
       "notes": "Fix WebClip black-screen: bake in known URL schemes for popular apps (Claude=claude://, ChatGPT=chatgpt://, Discord=discord://, Spotify=spotify://, Instagram, Twitter, WhatsApp, Reddit, Uber, DoorDash, YouTube, Chrome, etc.) and add a manual Opens URL field in the picker so you can override for any app. Pre-filled with the detected scheme so you can see what tapping the icon will do before you apply.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/ca2e403/Benstore.ipa",
         "sha256": "5272e99f2d6f2addc8e7b6c54bdd3a23c43fe083519499f26b680844859663d9",
         "size": 4688244
       },
