@@ -1,10 +1,10 @@
 {
-  "version": "2.20",
-  "build": "121/x",
-  "notes": "Push-grade admin notifications even when Snowstore isn't open. Adds a persistent background NSURLSession long-polling ntfy.sh with sessionSendsLaunchEvents; iOS relaunches Snowstore in the background the moment bytes arrive, so admin-panel notifications land in seconds whether the app is foregrounded, backgrounded, or force-quit.",
+  "version": "2.21",
+  "build": "122/x",
+  "notes": "Fix WebClip black-screen: bake in known URL schemes for popular apps (Claude=claude://, ChatGPT=chatgpt://, Discord=discord://, Spotify=spotify://, Instagram, Twitter, WhatsApp, Reddit, Uber, DoorDash, YouTube, Chrome, etc.) and add a manual Opens URL field in the picker so you can override for any app. Pre-filled with the detected scheme so you can see what tapping the icon will do before you apply.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "301b869b6b42197eef9260597c96070206645010c1c3437dcd871f24ab76c291"
+    "sha256": "5272e99f2d6f2addc8e7b6c54bdd3a23c43fe083519499f26b680844859663d9"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "2.21",
+      "build": 122,
+      "date": "2026-12-13T10:36:13-05:00",
+      "notes": "Fix WebClip black-screen: bake in known URL schemes for popular apps (Claude=claude://, ChatGPT=chatgpt://, Discord=discord://, Spotify=spotify://, Instagram, Twitter, WhatsApp, Reddit, Uber, DoorDash, YouTube, Chrome, etc.) and add a manual Opens URL field in the picker so you can override for any app. Pre-filled with the detected scheme so you can see what tapping the icon will do before you apply.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "5272e99f2d6f2addc8e7b6c54bdd3a23c43fe083519499f26b680844859663d9",
+        "size": 4688244
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
       "version": "2.20",
       "build": 121,
       "date": "2026-12-13T10:05:31-05:00",
       "notes": "Push-grade admin notifications even when Snowstore isn't open. Adds a persistent background NSURLSession long-polling ntfy.sh with sessionSendsLaunchEvents; iOS relaunches Snowstore in the background the moment bytes arrive, so admin-panel notifications land in seconds whether the app is foregrounded, backgrounded, or force-quit.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/6b375cc/Benstore.ipa",
         "sha256": "301b869b6b42197eef9260597c96070206645010c1c3437dcd871f24ab76c291",
         "size": 4688242
       },
