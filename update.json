@@ -1,10 +1,10 @@
 {
-  "version": "1.84",
-  "build": "85/x",
-  "notes": "Liquid Glass: on iOS 26 and later every screen gets the iOS 26 look (glass tab bar, nav bars, alerts, menus). Switch it in Settings > Appearance. If Benstore ever fails to start with it on, it turns itself off.",
+  "version": "1.85",
+  "build": "86/x",
+  "notes": "New look: iOS Settings-style icons on every Settings row, a glass LiveContainer screen with an Add App card and Open buttons, glass stat cards in the admin panel, large titles and haptics.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "f765099622eec3d7613f003c657312c73f49a842c895455b1a7be5e9e587d37a"
+    "sha256": "22c50cfaa8ec0697fa2c7274a46d77b3bdf9889f11762732ff273b3db32397ed"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "1.85",
+      "build": 86,
+      "date": "2026-12-13T00:29:02-05:00",
+      "notes": "New look: iOS Settings-style icons on every Settings row, a glass LiveContainer screen with an Add App card and Open buttons, glass stat cards in the admin panel, large titles and haptics.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "22c50cfaa8ec0697fa2c7274a46d77b3bdf9889f11762732ff273b3db32397ed",
+        "size": 4489907
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
       "version": "1.84",
       "build": 85,
       "date": "2026-12-13T00:25:43-05:00",
       "notes": "Liquid Glass: on iOS 26 and later every screen gets the iOS 26 look (glass tab bar, nav bars, alerts, menus). Switch it in Settings > Appearance. If Benstore ever fails to start with it on, it turns itself off.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/07b01a5/Benstore.ipa",
         "sha256": "f765099622eec3d7613f003c657312c73f49a842c895455b1a7be5e9e587d37a",
         "size": 4478594
       },
