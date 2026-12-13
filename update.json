@@ -1,10 +1,10 @@
 {
-  "version": "1.98",
-  "build": "99/x",
-  "notes": "Clear tap signal in Settings and lists: the row lights up cyan-navy under your finger and fades back when you let go, so even quick taps show.",
+  "version": "1.99",
+  "build": "100/x",
+  "notes": "Admin panel: smoother (it only redraws when something actually changed instead of every 15 seconds), Tools rows get icon tiles. App Library: delete apps by swiping left, long-pressing (also Send to Phones, Rename, Copy Link) or with the new Edit button, plus a Delete Expired Uploads button.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "cb246431a748c82339b7433e96f8cf556b803deea4190f4dea92c4adc9745cc5"
+    "sha256": "b00121257fff58f09d8d57adafc1fc08051fc995bd89c93cee00f78fbf0173f7"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "1.99",
+      "build": 100,
+      "date": "2026-12-13T01:30:07-05:00",
+      "notes": "Admin panel: smoother (it only redraws when something actually changed instead of every 15 seconds), Tools rows get icon tiles. App Library: delete apps by swiping left, long-pressing (also Send to Phones, Rename, Copy Link) or with the new Edit button, plus a Delete Expired Uploads button.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "b00121257fff58f09d8d57adafc1fc08051fc995bd89c93cee00f78fbf0173f7",
+        "size": 4611443
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
       "version": "1.98",
       "build": 99,
       "date": "2026-12-13T01:16:25-05:00",
       "notes": "Clear tap signal in Settings and lists: the row lights up cyan-navy under your finger and fades back when you let go, so even quick taps show.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/1ad1b73/Benstore.ipa",
         "sha256": "cb246431a748c82339b7433e96f8cf556b803deea4190f4dea92c4adc9745cc5",
         "size": 4606999
       },
