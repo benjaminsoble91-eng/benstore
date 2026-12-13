@@ -1,10 +1,10 @@
 {
-  "version": "1.83",
-  "build": "84/x",
-  "notes": "Delete apps from LiveContainer: tap Edit, long-press an app, or swipe it left. You can keep or delete its data.",
+  "version": "1.84",
+  "build": "85/x",
+  "notes": "Liquid Glass: on iOS 26 and later every screen gets the iOS 26 look (glass tab bar, nav bars, alerts, menus). Switch it in Settings > Appearance. If Benstore ever fails to start with it on, it turns itself off.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "d2316043da165942ef1a2cc413948e0311d41dc704bd865775b053842dfdc0f2"
+    "sha256": "f765099622eec3d7613f003c657312c73f49a842c895455b1a7be5e9e587d37a"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "1.84",
+      "build": 85,
+      "date": "2026-12-13T00:25:43-05:00",
+      "notes": "Liquid Glass: on iOS 26 and later every screen gets the iOS 26 look (glass tab bar, nav bars, alerts, menus). Switch it in Settings > Appearance. If Benstore ever fails to start with it on, it turns itself off.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "f765099622eec3d7613f003c657312c73f49a842c895455b1a7be5e9e587d37a",
+        "size": 4478594
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
       "version": "1.83",
       "build": 84,
       "date": "2026-12-12T23:05:00-05:00",
       "notes": "Delete apps from LiveContainer: tap Edit, long-press an app, or swipe it left. You can keep or delete its data.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/2eb11a3/Benstore.ipa",
         "sha256": "d2316043da165942ef1a2cc413948e0311d41dc704bd865775b053842dfdc0f2",
         "size": 4475716
       },
