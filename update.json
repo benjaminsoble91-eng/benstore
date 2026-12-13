@@ -1,10 +1,10 @@
 {
-  "version": "1.90",
-  "build": "91/x",
-  "notes": "Liquid Glass everywhere: every list card is a real glass panel (your apps, Settings, LiveContainer, admin panel), the main screen's This iPhone, Finish setup and Add your first app cards are glass, round add and refresh buttons in the top bar, more space between app cards, and glass tab and navigation bars.",
+  "version": "1.91",
+  "build": "92/x",
+  "notes": "Liquid Glass for real: Snowstore now tells iOS it's an iOS 26 app, so the system glass design turns on. New main screen: a glass This iPhone card with your slots, Apple ID, Add App and Refresh All; every app is a big glass card with its icon, a days-left bar and its own Refresh button; a new empty state.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "e9ec4db212ec94804a71dc5302919eac4d312f5d7ee8ccace27f40f985a882f0"
+    "sha256": "afc879de68470c08a705cafa8e7d4101d8812d5378cc4883742c225e12701ffe"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "1.91",
+      "build": 92,
+      "date": "2026-12-13T00:51:16-05:00",
+      "notes": "Liquid Glass for real: Snowstore now tells iOS it's an iOS 26 app, so the system glass design turns on. New main screen: a glass This iPhone card with your slots, Apple ID, Add App and Refresh All; every app is a big glass card with its icon, a days-left bar and its own Refresh button; a new empty state.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "afc879de68470c08a705cafa8e7d4101d8812d5378cc4883742c225e12701ffe",
+        "size": 4591048
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
       "version": "1.90",
       "build": 91,
       "date": "2026-12-13T00:45:50-05:00",
       "notes": "Liquid Glass everywhere: every list card is a real glass panel (your apps, Settings, LiveContainer, admin panel), the main screen's This iPhone, Finish setup and Add your first app cards are glass, round add and refresh buttons in the top bar, more space between app cards, and glass tab and navigation bars.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/7b52721/Benstore.ipa",
         "sha256": "e9ec4db212ec94804a71dc5302919eac4d312f5d7ee8ccace27f40f985a882f0",
         "size": 4580445
       },
