@@ -12,4 +12,6 @@ Both apps check `update.json` here and update themselves with one tap.
 
 ## Source and license
 
-Benstore 1.81 and later include [LiveContainer](https://github.com/LiveContainer/LiveContainer) (AGPL-3.0), so Benstore is offered under AGPL-3.0. Source: [source/](https://benjaminsoble91-eng.github.io/benstore/source/)
+Benstore 1.81 and later include [LiveContainer](https://github.com/LiveContainer/LiveContainer) (AGPL-3.0), so Benstore is offered under AGPL-3.0. No-VPN mode (2.23+): install without LocalDevVPN through a relay on your Wi-Fi. See [no-vpn/README.md](no-vpn/README.md).
+
+Source: [source/](https://benjaminsoble91-eng.github.io/benstore/source/)
