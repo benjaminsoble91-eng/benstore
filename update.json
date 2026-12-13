@@ -1,10 +1,10 @@
 {
-  "version": "2.02",
-  "build": "103/x",
-  "notes": "Fix: Icon Theme now actually creates the WebClips folder (and the per-icon .webclip folder) before writing, and reports the real mkdir error if it fails. 2.01 would hit 'No such file or directory' when WebClips didn't exist yet on your iPhone.",
+  "version": "2.03",
+  "build": "104/x",
+  "notes": "Fix: Icon Theme writes files directly with POSIX after hotd0g grants the sandbox extension (matches Facet). 2.02 was routing writes through the XPC helper, which couldn't see freshly-created folders.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "c3193b1e3a8395b0d9d37c124d06cc9d0d6c2136ea05a019cfc29f4b78aab9b0"
+    "sha256": "e3710352a06271a2f9a03472898af46f163a49de2f8302283b3510aa1b6a4b3e"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "2.03",
+      "build": 104,
+      "date": "2026-12-13T01:52:43-05:00",
+      "notes": "Fix: Icon Theme writes files directly with POSIX after hotd0g grants the sandbox extension (matches Facet). 2.02 was routing writes through the XPC helper, which couldn't see freshly-created folders.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "e3710352a06271a2f9a03472898af46f163a49de2f8302283b3510aa1b6a4b3e",
+        "size": 4666648
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
       "version": "2.02",
       "build": 103,
       "date": "2026-12-13T01:50:14-05:00",
       "notes": "Fix: Icon Theme now actually creates the WebClips folder (and the per-icon .webclip folder) before writing, and reports the real mkdir error if it fails. 2.01 would hit 'No such file or directory' when WebClips didn't exist yet on your iPhone.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/e8784ee/Benstore.ipa",
         "sha256": "c3193b1e3a8395b0d9d37c124d06cc9d0d6c2136ea05a019cfc29f4b78aab9b0",
         "size": 4666571
       },
