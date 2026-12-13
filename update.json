@@ -1,10 +1,10 @@
 {
-  "version": "2.23",
-  "build": "124/x",
-  "notes": "No-VPN mode: install and refresh without LocalDevVPN. Turn it on in Settings -> Loopback VPN -> No-VPN mode (Wi-Fi relay), run bsrelay on a Mac or Linux box on your Wi-Fi (download from the v2.23 release) and route 10.7.0.1 to it in your router. Everything else is unchanged from 2.22; with the switch off it works exactly like before.",
+  "version": "2.24",
+  "build": "125/x",
+  "notes": "Add apps from .zip files, not just .ipa: pick a zip in Files, or share/open one in Snowstore. A zip is accepted if it is an app (Payload/<Name>.app with an Info.plist and its executable) or wraps a single .ipa; anything else gets a clear error. Includes 2.23's No-VPN mode.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "e252e6d9b56ae312c255ce2e52bce2efdf14d2ef8f104c0a4201e434209958c5"
+    "sha256": "b004a63750654847e7939e280d5d5aa67eaf1719910acb720e8e35e38d8374fb"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "2.24",
+      "build": 125,
+      "date": "2026-12-13T16:20:00-05:00",
+      "notes": "Add apps from .zip files, not just .ipa: pick a zip in Files, or share/open one in Snowstore. A zip is accepted if it is an app (Payload/<Name>.app with an Info.plist and its executable) or wraps a single .ipa; anything else gets a clear error. Includes 2.23's No-VPN mode.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "b004a63750654847e7939e280d5d5aa67eaf1719910acb720e8e35e38d8374fb",
+        "size": 4749678
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
+        "sha256": "3af5453e4493f44a6ca53c28c3e62b5c3e501d95711f9977aa19a0e8f6c8889d",
+        "build": 48
+      }
+    },
+    {
       "version": "2.23",
       "build": 124,
       "date": "2026-12-13T15:50:00-05:00",
       "notes": "No-VPN mode: install and refresh without LocalDevVPN. Turn it on in Settings -> Loopback VPN -> No-VPN mode (Wi-Fi relay), run bsrelay on a Mac or Linux box on your Wi-Fi (download from the v2.23 release) and route 10.7.0.1 to it in your router. Everything else is unchanged from 2.22; with the switch off it works exactly like before.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/afd7583/Benstore.ipa",
         "sha256": "e252e6d9b56ae312c255ce2e52bce2efdf14d2ef8f104c0a4201e434209958c5",
         "size": 4699675
       },
