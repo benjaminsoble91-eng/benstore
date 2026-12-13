@@ -1,1423 +1,1439 @@
 {
- "version": "1.77",
- "build": "78/x",
- "notes": "Tap an app marked Not from Benstore and choose Refresh with Benstore: Benstore re-signs it and manages it from then on. Apps from your own Apple ID keep their data.",
- "ios": {
-  "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-  "sha256": "d659df13f59a8a55ddf14dbb18869a4d7240f6969190631b0e160aa3e1e08208"
- },
- "mac": {
-  "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
-  "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
-  "build": 47
- },
- "versions": [
-  {
-   "version": "1.77",
-   "build": 78,
-   "date": "2026-12-12T21:31:11-05:00",
-   "notes": "Tap an app marked Not from Benstore and choose Refresh with Benstore: Benstore re-signs it and manages it from then on. Apps from your own Apple ID keep their data.",
-   "ios": {
+  "version": "1.78",
+  "build": "79/x",
+  "notes": "Settings has a new Apple ID section: Switch Main Apple ID. Make a backup Apple ID your main one, or sign in a different one as main. The old main stays as a backup, and every app keeps refreshing with the Apple ID that installed it.",
+  "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "d659df13f59a8a55ddf14dbb18869a4d7240f6969190631b0e160aa3e1e08208",
-    "size": 4029987
-   },
-   "mac": {
+    "sha256": "9d507ff583a95cd89b46001105648e8fff40c52e54d808e4284d5d57d76f53ba"
+  },
+  "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
     "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
     "build": 47
-   }
   },
-  {
-   "version": "1.76",
-   "build": 77,
-   "date": "2026-12-12T19:04:04-05:00",
-   "notes": "Export Pairing File: Settings → Pairing. Save or share this iPhone's pairing file (.mobiledevicepairing for SideStore, StikDebug, Feather and others, or the wireless RemotePairing file).",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/9845726a5c15fc0ceec09b259df5dbb968371569/Benstore.ipa",
-    "sha256": "f626dac941bdb17ac6c4c2e8ce8ee078e92dfb7ec44404de80c0d13a25a227f3",
-    "size": 4022523
-   },
-   "mac": {
-    "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
-    "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
-    "build": 47
-   }
-  },
-  {
-   "version": "1.75",
-   "build": 76,
-   "date": "2026-11-26T18:13:56-05:00",
-   "notes": "Admin Panel can send a notification to any phone (or several at once). It shows under the Benstore name. Phones pick it up when Benstore is open, or in the background when iOS lets it refresh.",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/a2493c20a1d20c95312933b46694c0f62c7e3862/Benstore.ipa",
-    "sha256": "6e35c6652d8c998f1c4e28f9353eb1ee3c5b4c5596357cd5a9a09bdc4766343c",
-    "size": 4018316
-   },
-   "mac": {
-    "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
-    "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
-    "build": 47
-   }
-  },
-  {
-   "version": "1.74",
-   "build": 75,
-   "date": "2026-11-26T18:00:37-05:00",
-   "notes": "Admin Panel redesign: phone cards with status, a summary of how many phones are active, search, rename phones, an App Library of saved IPAs, and installing one app onto several phones at once.",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/06c9006b1f63da0249183146e383123f2187ecbe/Benstore.ipa",
-    "sha256": "7994e7f2987ff2895d4238ecea83fe214aff8f5be6c1b36985d8dce8eaebf816",
-    "size": 4012878
-   },
-   "mac": {
-    "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
-    "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
-    "build": 47
-   }
-  },
-  {
-   "version": "1.73",
-   "build": 74,
-   "date": "2026-11-26T17:42:25-05:00",
-   "notes": "JIT speed fix: on iOS 26+ the app's own memory faults no longer go through Benstore's debugger, which made emulators crawl. The JIT log also shows whether the app asked for JIT memory.",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/0e1c23bd6834e86aa6f0667a320604618820a717/Benstore.ipa",
-    "sha256": "803854078119e6f26fb07b3053b0351ef5653106f5a7d40f3b37505f91c7530d",
-    "size": 3986531
-   },
-   "mac": {
-    "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
-    "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
-    "build": 47
-   }
-  },
-  {
-   "version": "1.72",
-   "build": 73,
-   "date": "2026-11-26T17:19:04-05:00",
-   "notes": "JIT: Settings → JIT → Enable JIT opens a sideloaded app with JIT on (emulators and similar). Works on iOS 17+, including the iOS 26+ method on newer iPhones. Needs LocalDevVPN and Developer Mode.",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/e602f1e3e3faa052f023702705126c79677c68c5/Benstore.ipa",
-    "sha256": "fea26d6db264d4bcb2ff051b5f7c6dae76e3c8bc9bd87716ea31cf2714ff0237",
-    "size": 3986272
-   },
-   "mac": {
-    "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
-    "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
-    "build": 47
-   }
-  },
-  {
-   "version": "1.71",
-   "build": 72,
-   "date": "2026-11-26T15:14:46-05:00",
-   "notes": "Remote install from a file: in a phone's screen in the Admin Panel, tap Choose IPA File to install an IPA from your iPhone. It's uploaded to a temporary host and the phone downloads and verifies it. Pasting an https link still works.",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/464db1909e27d9da756e612efd5ebdfb44ac9782/Benstore.ipa",
-    "sha256": "1a0b3a1e04b17f42702f14b1f6eb7f8b3da17c99221716bbc4368e432377cf40",
-    "size": 2186955
-   },
-   "mac": {
-    "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
-    "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
-    "build": 47
-   }
-  },
-  {
-   "version": "1.70",
-   "build": 71,
-   "date": "2026-11-26T15:08:22-05:00",
-   "notes": "Admin Panel now remembers every phone for good: once Benstore is opened on a phone, it stays on your list (showing when it was last seen) instead of dropping off after a day. Swipe a phone to forget it.",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/47dc6104153af823f5a53e6a8b9ebe615714357e/Benstore.ipa",
-    "sha256": "41c343f465a33faa80d86979fc67f7d5293f0f55d8ab270642fd9e6514dc6858",
-    "size": 2179744
-   },
-   "mac": {
-    "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
-    "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
-    "build": 47
-   }
-  },
-  {
-   "version": "1.69",
-   "build": 70,
-   "date": "2026-11-26T14:57:18-05:00",
-   "notes": "Admin Panel is now inside Benstore, only on the iPhone that holds your admin key (Settings → Remote installs). The web panel is gone.",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/ae05ab5a82a999f54d4b51d977e93564dff73501/Benstore.ipa",
-    "sha256": "287618a1f8631ec10b9b94a294677ef3a562ccaa403406f5683f2581053ca649",
-    "size": 2178050
-   },
-   "mac": {
-    "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
-    "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
-    "build": 47
-   }
-  },
-  {
-   "version": "1.68",
-   "build": 69,
-   "date": "2026-11-26T14:50:12-05:00",
-   "notes": "New admin panel: every phone with Benstore shows up with its model, iOS version and Benstore version, and you can install an app on any of them. While Benstore is open it now checks for requests every 15 seconds.",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/9fbf2d7ac9aa0ee2061d4beeaf7af24e0a9dc76c/Benstore.ipa",
-    "sha256": "fb10e90ea5feea86aa460ee8c26d6cb4021682c73b68e1554aa537b40ebb179c",
-    "size": 2146746
-   },
-   "mac": {
-    "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
-    "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
-    "build": 47
-   }
-  },
-  {
-   "version": "1.67",
-   "build": 68,
-   "date": "2026-11-26T14:46:36-05:00",
-   "notes": "Remote installs now has an off switch (Settings → Remote installs). It's on by default. Off means this iPhone stops showing up in your admin panel and ignores every request.",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/3b12b23f3ad40264ff0819d903a54e4c347a45d2/Benstore.ipa",
-    "sha256": "ff2058fbb5f02ee093b352ecb870910cc7511b0bbb14a54337ca06a598afaa50",
-    "size": 2145559
-   },
-   "mac": {
-    "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
-    "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
-    "build": 47
-   }
-  },
-  {
-   "version": "1.66",
-   "build": 67,
-   "date": "2026-11-26T14:37:27-05:00",
-   "notes": "Remote install + admin panel. Your admin panel (admin.html) can install an app onto this iPhone; Benstore checks the request is from your key and asks you three times before installing. Turn the prompts off in Settings -> Remote installs -> Allow remote downloads.",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/2634644b6f1a691c6fbbea0f79b1849de8512d3e/Benstore.ipa",
-    "sha256": "2628a1321f7288b8350e50fa88b391ae888aa000f414ca9d3201d92f5dc06456",
-    "size": 2144654
-   },
-   "mac": {
-    "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
-    "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
-    "build": 47
-   }
-  },
-  {
-   "version": "1.65",
-   "build": 66,
-   "date": "2026-11-25T23:44:06-05:00",
-   "notes": "Your theme's app icon comes back on its own: after returning from an older version, Benstore puts the themed icon back when it opens.",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/bfcb3a42c6c7d215357c42b976d54058e878409f/Benstore.ipa",
-    "sha256": "432c2ca81c4492e709d391d856d8cb8c96996021ba6fd713b21adaef804304d2",
-    "size": 2132937
-   },
-   "mac": {
-    "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
-    "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
-    "build": 47
-   }
-  },
-  {
-   "version": "1.64",
-   "build": 65,
-   "date": "2026-11-25T23:39:31-05:00",
-   "notes": "The Return to current version button in older versions (1.0 to 1.36) now follows your theme color. Reinstall an older version from the list to get it.",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/b9549d5e4082cda004f8213c5208b71e1e84ecb3/Benstore.ipa",
-    "sha256": "14a7a924c861edc045c8e75e53b2891421d4697e862b00aa9c4195ca486bd48e",
-    "size": 2131980
-   },
-   "mac": {
-    "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
-    "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
-    "build": 47
-   }
-  },
-  {
-   "version": "1.63",
-   "build": 64,
-   "date": "2026-11-25T23:30:11-05:00",
-   "notes": "Themes: Settings → Appearance → Theme. Orange, Classic Purple (the 1.0 color), Blue, Green, Pink, Red and Teal, each with a matching app icon. Reopen Benstore after picking one.",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/31825e00cc822c8516827290075593b1aed3e277/Benstore.ipa",
-    "sha256": "31f6fa6c1ab4a697b5e5cd844488116593ac5de3c288b72eb8249f3c0afa55da",
-    "size": 2131980
-   },
-   "mac": {
-    "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
-    "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
-    "build": 47
-   }
-  },
-  {
-   "version": "1.62",
-   "build": 63,
-   "date": "2026-11-25T23:24:50-05:00",
-   "notes": "Install Older Version now covers 1.0 to 1.61. Versions 1.0 to 1.36 come with an orange Return to current version button on every screen, and the list shows which ones have it.",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/14d15c94c7736f9876774a80ab6e2a2610165c01/Benstore.ipa",
-    "sha256": "7cacb2f90c87ccf6dcef19c7e4bfcf8ce32afc23e820bfe998ebbd7509e2d90e",
-    "size": 1832839
-   },
-   "mac": {
-    "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
-    "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
-    "build": 47
-   }
-  },
-  {
-   "version": "1.61",
-   "build": 62,
-   "date": "2026-11-25T22:55:54-05:00",
-   "notes": "Experimental: Settings → Experimental → Install Older Version lists every Benstore build and installs the one you pick. The current version is always at the top so you can come back. Apps, Apple ID and settings stay.",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/e3a6d25c73aab8d1d8da04fde3bf82eb617c2b22/Benstore.ipa",
-    "sha256": "9d7195038a5f4b05fe308bcf29384b833dc4b65d4412fb9bcd77c91b2e421e68",
-    "size": 1832563
-   },
-   "mac": {
-    "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
-    "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
-    "build": 47
-   }
-  },
-  {
-   "version": "1.60",
-   "build": 61,
-   "date": "2026-11-25T10:30:00-05:00",
-   "notes": "Refresh applies App Groups: refreshing an app re-signs it fully when its signature is missing its groups, so you don't need to delete and reinstall.",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/364a07b56d7cf456fca0286c0cbca4b84c3feed0/Benstore.ipa",
-    "sha256": "defbfa7a172a1f4e0a4c8ea00aedec9c9ab8632c24f3b06c4b6ed6d22a7717a6",
-    "size": 1821109
-   },
-   "mac": {
-    "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
-    "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
-    "build": 47
-   }
-  },
-  {
-   "version": "1.59",
-   "build": 60,
-   "date": "2026-11-25T10:40:00-05:00",
-   "notes": "App Groups fix for free Apple IDs: turn on App Groups the way AltStore does (only that feature), with a fallback to Apple's newer API.",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/c644f9c7a3df5a1346ec4496f9a1458dc2cf4c3f/Benstore.ipa",
-    "sha256": "a756c595aae025dbd0900db5951db22ace17ce14df978a35c04a38f98eb52569",
-    "size": 1820286
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/c644f9c7a3df5a1346ec4496f9a1458dc2cf4c3f/Benstore-Installer.zip",
-    "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d"
-   }
-  },
-  {
-   "version": "1.58",
-   "build": 59,
-   "date": "2026-11-25T10:35:00-05:00",
-   "notes": "Fix: App Groups and Auto-strip now find the app's files (1.55-1.57 looked in the wrong folder, so neither kicked in). The log now says exactly what happened with App Groups.",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/b610149f8221c91106dad897c4dcc9286dcc1b0a/Benstore.ipa",
-    "sha256": "d41630866306c15194d27e622ef8850b3647e912764a890eeed19538a7f1e73f",
-    "size": 1818136
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/b610149f8221c91106dad897c4dcc9286dcc1b0a/Benstore-Installer.zip",
-    "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d"
-   }
-  },
-  {
-   "version": "1.57",
-   "build": 58,
-   "date": "2026-11-25T10:15:00-05:00",
-   "notes": "Register App Groups: apps that use App Groups (like Erosion) get real groups under your team ID, group.<name>.<team ID>, the same way AltStore does it, including on backup Apple IDs. Toggle it in Settings → Installing (on by default). If Apple refuses a group, the install still finishes and Sideload Fixes covers it.",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/731a4ea8c329c63ce59e2c784f7b38460c15761f/Benstore.ipa",
-    "sha256": "d039b252ae5156a534eae0013efd5a892a375640dbe2d046262340d3b145e75a",
-    "size": 1817441
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/731a4ea8c329c63ce59e2c784f7b38460c15761f/Benstore-Installer.zip",
-    "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d"
-   }
-  },
-  {
-   "version": "1.56",
-   "build": 57,
-   "date": "2026-11-25T09:55:00-05:00",
-   "notes": "Auto-strip switch: turn auto-strip on or off in Settings → Installing (on by default).",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/4a7ea750e2d14c348b375189cbf2c640e3b87668/Benstore.ipa",
-    "sha256": "2f29cc77dc645b76b4f3d40f84319010ca61d155c3fd62e2128d327d497786a1",
-    "size": 1806918
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/4a7ea750e2d14c348b375189cbf2c640e3b87668/Benstore-Installer.zip",
-    "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d"
-   }
-  },
-  {
-   "version": "1.55",
-   "build": 56,
-   "date": "2026-11-24T19:22:06-05:00",
-   "notes": "Auto-strip: if an app won't install because of something inside it (a broken extension, Watch app, App Clip, junk files, device-only limits), Benstore strips the parts it's choking on and retries automatically. Frameworks the app needs and your tweaks are never removed. Each step shows in the log.",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/c24089b7378cd32d260e6f88b903309e237e958a/Benstore.ipa",
-    "sha256": "14f2771e6a52e1e21ba385d7bcfb3638fa6dbe0205bbb0c922e9e6f92019efb7",
-    "size": 1804567
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/c24089b7378cd32d260e6f88b903309e237e958a/Benstore-Installer.zip",
-    "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d"
-   }
-  },
-  {
-   "version": "1.54",
-   "build": 55,
-   "date": "2026-11-23T21:00:56-05:00",
-   "notes": "YouTube + Open Tweaks mod, tweak packages, Choose Decrypted IPA",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/18463d7bfeb5053d69ed8352f9c08a5efe8a7d48/Benstore.ipa",
-    "sha256": "f3ac691194f14e3cfc76ddb3d7abd0a726a01f6f72e5db1a1a8cc69d4d28e121",
-    "size": 1767718
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/18463d7bfeb5053d69ed8352f9c08a5efe8a7d48/Benstore-Installer.zip",
-    "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d"
-   }
-  },
-  {
-   "version": "1.53",
-   "build": 54,
-   "date": "2026-11-23T20:45:01-05:00",
-   "notes": "Mod Sources (Settings → Modded), private release optional",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/891cd79aacd4b6a7ed840cbba8fe2a9455b82752/Benstore.ipa",
-    "sha256": "cce6dc7a9d57d3cfea422703c43db7bc1f6648d39a6d511cb06f8f2d40dfe574",
-    "size": 1761570
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/891cd79aacd4b6a7ed840cbba8fe2a9455b82752/Benstore-Installer.zip",
-    "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d"
-   }
-  },
-  {
-   "version": "1.52",
-   "build": 53,
-   "date": "2026-11-23T20:32:59-05:00",
-   "notes": "Sideload Fixes (BSFix) for every app + tweak loading for plain IPAs",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/1af8d162e5d2b5ca8da18d4fe8f2d39341439094/Benstore.ipa",
-    "sha256": "871c2229f2403d62efb8d7d206ee3f74410da7df446b07752aa1abcbaa88cfd1",
-    "size": 1752775
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/1af8d162e5d2b5ca8da18d4fe8f2d39341439094/Benstore-Installer.zip",
-    "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d"
-   }
-  },
-  {
-   "version": "1.51",
-   "build": 52,
-   "date": "2026-11-23T20:28:16-05:00",
-   "notes": "Modded tab + mods.json catalog",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/fc001291220ed1b24e1780550a39293168e14e1c/Benstore.ipa",
-    "sha256": "75d90492f32965e3cd6f4ba0a5889c614258bbd95290435025a2901b407de4f4",
-    "size": 1745653
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/fc001291220ed1b24e1780550a39293168e14e1c/Benstore-Installer.zip",
-    "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d"
-   }
-  },
-  {
-   "version": "1.50",
-   "build": 51,
-   "date": "2026-11-23T20:14:48-05:00",
-   "notes": "Crash Log reads work with Experimental cellular mode",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/7dd7dd9405fe3fa30e7296642f2375c165ef4c91/Benstore.ipa",
-    "sha256": "95038421b7f15eafcb693ac91aea4789a404212612c7c5851d016455aa4690bf",
-    "size": 1736541
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/7dd7dd9405fe3fa30e7296642f2375c165ef4c91/Benstore-Installer.zip",
-    "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d"
-   }
-  },
-  {
-   "version": "1.49",
-   "build": 50,
-   "date": "2026-11-23T20:02:19-05:00",
-   "notes": "Install/update Instagram + SCInsta from a private release",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/9e66c2d85fc6aec3dec248dda7fa27cfbbba5c3c/Benstore.ipa",
-    "sha256": "30b7b036d335972801f871b4115caf951752fecde01e7256123c13acdeb1f109",
-    "size": 1735958
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/9e66c2d85fc6aec3dec248dda7fa27cfbbba5c3c/Benstore-Installer.zip",
-    "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d"
-   }
-  },
-  {
-   "version": "1.48",
-   "build": 49,
-   "date": "2026-11-23T19:42:42-05:00",
-   "notes": "Crash Log beta + SCInsta crash black box",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/d15f88d6ea65587c7ca9dcc00b121712a22559d2/Benstore.ipa",
-    "sha256": "f845917c24bbdf5eb44dec7f3c3a2dab7d85a28f89f4e6788f05db9877a6ae93",
-    "size": 1723036
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/d15f88d6ea65587c7ca9dcc00b121712a22559d2/Benstore-Installer.zip",
-    "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d"
-   }
-  },
-  {
-   "version": "1.47",
-   "build": 48,
-   "date": "2026-11-23T19:30:28-05:00",
-   "notes": "One-tap SCInsta tweak updates",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/9a4c08ad9d3f5e49641a702d0aaf8a7d45587ec2/Benstore.ipa",
-    "sha256": "367ab1fd1115f4bf3146bb4c850e1a5f830d71cd7129a4f037c39613e4a4ed68",
-    "size": 1718969
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/9a4c08ad9d3f5e49641a702d0aaf8a7d45587ec2/Benstore-Installer.zip",
-    "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d"
-   }
-  },
-  {
-   "version": "1.46",
-   "build": 47,
-   "date": "2026-11-22T23:23:37-05:00",
-   "notes": "Fix custom icon seal (0xe8008017)",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/6302755a15d8a253c328713a4e941bcff0a748eb/Benstore.ipa",
-    "sha256": "d099be8a5ecc0c97d5a7b3114d4f3970016253a9a821f3866017d3ea3808e9a2",
-    "size": 1710073
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/6302755a15d8a253c328713a4e941bcff0a748eb/Benstore-Installer.zip",
-    "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d"
-   }
-  },
-  {
-   "version": "1.45",
-   "build": 46,
-   "date": "2026-11-22T23:17:00-05:00",
-   "notes": "Custom app icons",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/df232c589630de11c1de4a3b35a397ba8b6f01c2/Benstore.ipa",
-    "sha256": "b5d37e6d9eed35f19c63f565d99d725ec82ae2944109f9516f341c0a6f89dacb",
-    "size": 1709694
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/df232c589630de11c1de4a3b35a397ba8b6f01c2/Benstore-Installer.zip",
-    "sha256": "cac5e9895f83a46071eb64e7a69e6afbd2d0d1409414c95acb1da90ab5f6ee12"
-   }
-  },
-  {
-   "version": "1.44",
-   "build": 45,
-   "date": "2026-11-22T19:26:57-05:00",
-   "notes": "Count all dev-signed apps toward the slot limit; drop unreliable on-open install check",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/5a39c6033cabb3ed682cf6178121955f8905ebf3/Benstore.ipa",
-    "sha256": "161bc246562e667b1fa7891f19a28ce628fac01ca6805ac64a402f513d20da0d",
-    "size": 1705770
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/5a39c6033cabb3ed682cf6178121955f8905ebf3/Benstore-Installer.zip",
-    "sha256": "8959c345a8e0f3b113b6ea04ddcf5caa7fa93a094bde5da98479bd9535f494bb"
-   }
-  },
-  {
-   "version": "1.43",
-   "build": 44,
-   "date": "2026-11-22T19:22:31-05:00",
-   "notes": "Delete App IDs from Settings",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/34fc857f84685d7191b018f14406f1018a990b44/Benstore.ipa",
-    "sha256": "3d28b3124a60f59fbee882b999943876bca5391ee4674ff3f9320ac1e81ec638",
-    "size": 1705722
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/34fc857f84685d7191b018f14406f1018a990b44/Benstore-Installer.zip",
-    "sha256": "611614e2dee76a570091c5e2089be3328d7bf7b088ebf2dd3a5dc2b384bf8ce2"
-   }
-  },
-  {
-   "version": "1.42",
-   "build": 43,
-   "date": "2026-11-22T19:13:46-05:00",
-   "notes": "Text-message 2FA option; Mac installer zip rebuilt every build",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/975a99891bc370a93eae34cd00fd8b52be757dcd/Benstore.ipa",
-    "sha256": "9bad4901de630142a451727e6946409ad02ffdead732d693b8ca5a68d0e7c238",
-    "size": 1702969
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/975a99891bc370a93eae34cd00fd8b52be757dcd/Benstore-Installer.zip",
-    "sha256": "9704a7238c8529f9daf65ddf92a8b192a0ee2998661018d6533678754537dea0"
-   }
-  },
-  {
-   "version": "1.41",
-   "build": 42,
-   "date": "2026-11-22T19:08:59-05:00",
-   "notes": "Fix update crash when the update was pre-downloaded",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/bde40eaa044a6dfa36ecc8ce9d1606460d259f4b/Benstore.ipa",
-    "sha256": "5e7ca84788c6d93bba59557c7d9e97340776815655c2496fb2aca1585de6014b",
-    "size": 1702478
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/bde40eaa044a6dfa36ecc8ce9d1606460d259f4b/Benstore-Installer.zip",
-    "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
-   }
-  },
-  {
-   "version": "1.40",
-   "build": 41,
-   "date": "2026-11-22T19:04:30-05:00",
-   "notes": "Certificate replace picker on iPhone; App IDs list without certificate",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/0d5494b834745efa9355983d974e8879609f60e0/Benstore.ipa",
-    "sha256": "020bfabe6374c540e0050533d64d1fbe7e386043fcd9647d9e2f4c13a96764aa",
-    "size": 1702448
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/0d5494b834745efa9355983d974e8879609f60e0/Benstore-Installer.zip",
-    "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
-   }
-  },
-  {
-   "version": "1.39",
-   "build": 40,
-   "date": "2026-11-22T15:33:21-05:00",
-   "notes": "Per-app Increased Memory Limit / Extended Virtual Addressing",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/5c8daad0f03b6fb9730af5de90bd330ce3f21edc/Benstore.ipa",
-    "sha256": "9834ac301e852fec822d3765154fa137c482ec24db54da914d01c19f27126f6b",
-    "size": 1702231
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/5c8daad0f03b6fb9730af5de90bd330ce3f21edc/Benstore-Installer.zip",
-    "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
-   }
-  },
-  {
-   "version": "1.38",
-   "build": 39,
-   "date": "2026-11-22T14:44:52-05:00",
-   "notes": "Log architectures and load dependencies when signing",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/b358bb384fca331596b9978785031164ae88221b/Benstore.ipa",
-    "sha256": "b8b8c31a7115251465a3a818583ef8066f1d8ead278634e14bbaec39ec8ab949",
-    "size": 1698900
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/b358bb384fca331596b9978785031164ae88221b/Benstore-Installer.zip",
-    "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
-   }
-  },
-  {
-   "version": "1.37",
-   "build": 38,
-   "date": "2026-11-22T14:28:39-05:00",
-   "notes": "Don't re-sign binaries inside already-signed frameworks",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/1335fd1eead4bd7fca53b125e28f02eac8e4a2f9/Benstore.ipa",
-    "sha256": "41f5f3adc0b8bb9ef474026d1af56121a559679a9d60e342ed9531ec710e044f",
-    "size": 1697827
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/1335fd1eead4bd7fca53b125e28f02eac8e4a2f9/Benstore-Installer.zip",
-    "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
-   }
-  },
-  {
-   "version": "1.36",
-   "build": 37,
-   "date": "2026-11-22T14:20:06-05:00",
-   "notes": "Has a Return to current version button added. IOS-style resource seals for frameworks and dylibs (fixes 0xe8008001 on iOS 27)",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.36.ipa",
-    "sha256": "6e175279f67cc0a03cea7a246cf9a67c148a4e039787599227f60153f1e9e281",
-    "size": 2772369
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/0c770982ec558cd2fbcf11bc69133245f3ba31f2/Benstore-Installer.zip",
-    "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/0c770982ec558cd2fbcf11bc69133245f3ba31f2/Benstore.ipa",
-    "sha256": "68086bdd96592d1c0844afe1a192ee3f59befd261f16e3f32a25b3aabe580879",
-    "size": 1697767
-   },
-   "patched": true
-  },
-  {
-   "version": "1.35",
-   "build": 36,
-   "date": "2026-11-22T13:38:10-05:00",
-   "notes": "Has a Return to current version button added. Use Backup Apple ID (prefer backup for new installs)",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.35.ipa",
-    "sha256": "94f2145021e1c2a1025ecf6ce7ae2397ee8594add35f813285fd6f26d88a4fcf",
-    "size": 2772863
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/cede4ef49badb9eb29037e1536348a90af800f6a/Benstore-Installer.zip",
-    "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/cede4ef49badb9eb29037e1536348a90af800f6a/Benstore.ipa",
-    "sha256": "dd3f71af89c2090267e64b336ee0e35c786baf3549696e9ee35f22a4a7739edc",
-    "size": 1698055
-   },
-   "patched": true
-  },
-  {
-   "version": "1.34",
-   "build": 35,
-   "date": "2026-11-22T13:34:02-05:00",
-   "notes": "Has a Return to current version button added. Use Backups Automatically switch",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.34.ipa",
-    "sha256": "03b88ace328506bdceef7a34a4a01dbdc126082e8a5d6a2031659f27ff3c6b65",
-    "size": 2772233
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/3ddcbcfba13766f9d83185cf66ea38073c5f9c2e/Benstore-Installer.zip",
-    "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/3ddcbcfba13766f9d83185cf66ea38073c5f9c2e/Benstore.ipa",
-    "sha256": "043d897ec8173824c494484859e2a4080f42fa67c1ce211a666c4ce730c8fccd",
-    "size": 1697601
-   },
-   "patched": true
-  },
-  {
-   "version": "1.33",
-   "build": 34,
-   "date": "2026-11-22T09:45:52-05:00",
-   "notes": "Has a Return to current version button added. Detect deleted apps on-device and on every connection",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.33.ipa",
-    "sha256": "fdd9b9a45c21ab65548628f879e6972f56a9c1d84afbe78dd0d51efd6b3050a4",
-    "size": 2771786
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/09158965dab3fb713d50728f1302da7ed1d555e7/Benstore-Installer.zip",
-    "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/09158965dab3fb713d50728f1302da7ed1d555e7/Benstore.ipa",
-    "sha256": "aaedafc9f939c35b7d1399538185078b066e14bd1bf23fb3db9689bd37abaf37",
-    "size": 1697514
-   },
-   "patched": true
-  },
-  {
-   "version": "1.32",
-   "build": 33,
-   "date": "2026-11-22T09:37:50-05:00",
-   "notes": "Has a Return to current version button added. Shelve apps that were deleted from the phone",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.32.ipa",
-    "sha256": "6bf52631efc95fc7590d32380cfb3b3c8d32d15479ecf8658c80245ba5de4072",
-    "size": 2770222
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/db44e940cc669c5d52123c5dd112daed08438904/Benstore-Installer.zip",
-    "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/db44e940cc669c5d52123c5dd112daed08438904/Benstore.ipa",
-    "sha256": "27e8758f81704e3e9173c2dcd5ea73a62e46e6c2c745a731f4f3f3e2f5b6b119",
-    "size": 1695904
-   },
-   "patched": true
-  },
-  {
-   "version": "1.31",
-   "build": 32,
-   "date": "2026-11-22T09:34:39-05:00",
-   "notes": "Has a Return to current version button added. Park error diagnosis",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.31.ipa",
-    "sha256": "18c7c0006bb9c73482d2835283bd2a18bebe1c111c61a632da0961c8de40e141",
-    "size": 2767944
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/df9aaa8578b69262bda44f50218e825f3c8b6877/Benstore-Installer.zip",
-    "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/df9aaa8578b69262bda44f50218e825f3c8b6877/Benstore.ipa",
-    "sha256": "f9e43aff317a133ad08a8493be6d019515c87ca2fc53c472c5d95385b3758c9e",
-    "size": 1693358
-   },
-   "patched": true
-  },
-  {
-   "version": "1.30",
-   "build": 31,
-   "date": "2026-11-22T09:31:10-05:00",
-   "notes": "Has a Return to current version button added. Resolve installed bundle IDs from the device before park/remove/refresh",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.30.ipa",
-    "sha256": "ccb8e665d77466f2caec71edc83857cfc7f90e9a49f7e3b35cdbc6462960175c",
-    "size": 2766583
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/299250aee31e4b8d66dab36e36e32d02865dc264/Benstore-Installer.zip",
-    "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/299250aee31e4b8d66dab36e36e32d02865dc264/Benstore.ipa",
-    "sha256": "5865ef520ff4d17ee5518ec29ff2f80986fd3167fa8fe4e7ceea8363e7d5bf08",
-    "size": 1692083
-   },
-   "patched": true
-  },
-  {
-   "version": "1.29",
-   "build": 30,
-   "date": "2026-11-22T09:28:19-05:00",
-   "notes": "Has a Return to current version button added. Self-update hands off to iOS instead of hanging",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.29.ipa",
-    "sha256": "6d92291b41247983a17dfaca77489c1fd8390a1e3d22ecd8565b3ae7044a159d",
-    "size": 2765280
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/c4339160a8e05df1d8bf23129c6295566a111ccc/Benstore-Installer.zip",
-    "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/c4339160a8e05df1d8bf23129c6295566a111ccc/Benstore.ipa",
-    "sha256": "c8ba5c2b180ebf496354264f9604768dd320a9835def2b4caf6dfd95e09e8892",
-    "size": 1691436
-   },
-   "patched": true
-  },
-  {
-   "version": "1.28",
-   "build": 29,
-   "date": "2026-11-22T09:23:05-05:00",
-   "notes": "Has a Return to current version button added. Cellular park/unpark/remove, background time and notifications for updates",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.28.ipa",
-    "sha256": "84553ab138c888e76f8dfb17d4dca39d9b89091af77cf1d235655271a0cc39e9",
-    "size": 2764661
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/f53a26e5ae63876e9a7ff3b55b4b20c93a5cdaf8/Benstore-Installer.zip",
-    "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/f53a26e5ae63876e9a7ff3b55b4b20c93a5cdaf8/Benstore.ipa",
-    "sha256": "559eb010e65a57f25741f7440ee6bb0e1b986dea5598f08a86fde2691299e728",
-    "size": 1690956
-   },
-   "patched": true
-  },
-  {
-   "version": "1.27",
-   "build": 28,
-   "date": "2026-11-22T09:15:39-05:00",
-   "notes": "Has a Return to current version button added. Park and unpark apps with their data",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.27.ipa",
-    "sha256": "77fe83f088dd5b96d6a16fe7f104321354a73ba26b21543d100527460ff9b2b6",
-    "size": 2763022
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/98ef2ab9d3f352febf088bfc4f0fc973b72d801d/Benstore-Installer.zip",
-    "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/98ef2ab9d3f352febf088bfc4f0fc973b72d801d/Benstore.ipa",
-    "sha256": "6fb7d4cf69d1072028c610c1bdcc4bee48c7e512c2dc8c66a270448b12c8e7ff",
-    "size": 1690130
-   },
-   "patched": true
-  },
-  {
-   "version": "1.26",
-   "build": 27,
-   "date": "2026-11-22T09:06:33-05:00",
-   "notes": "Has a Return to current version button added. Per-device slot meter, show other sideloaders' apps, background scan",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.26.ipa",
-    "sha256": "cfc3d9ce32bfaf6ac01c5c315f06126313843ca2fe91efb4dbbdb5ff340308c8",
-    "size": 2737621
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/1f1d9b226ebd9b306952f41f660da8c41bf99981/Benstore-Installer.zip",
-    "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/1f1d9b226ebd9b306952f41f660da8c41bf99981/Benstore.ipa",
-    "sha256": "231c6050e13c5e6d763dae86ee89ad93e99fba3898d40c00a9cb89c3ee569f9a",
-    "size": 1663343
-   },
-   "patched": true
-  },
-  {
-   "version": "1.25",
-   "build": 26,
-   "date": "2026-11-22T08:57:56-05:00",
-   "notes": "Has a Return to current version button added. Count apps from other sideloaders in the slot meter",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.25.ipa",
-    "sha256": "4e106df986ca17a49b41316a3f5ef878631568c7417ccb5d5e6f0c501264d2e3",
-    "size": 2735695
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/237c80c170cbb73a9f0673137145340f5a4271ac/Benstore-Installer.zip",
-    "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/237c80c170cbb73a9f0673137145340f5a4271ac/Benstore.ipa",
-    "sha256": "6d84622a8847c9708478c6bcefcf62b3a8c4ac8360312bcc05ae66a07f2de41e",
-    "size": 1661279
-   },
-   "patched": true
-  },
-  {
-   "version": "1.24",
-   "build": 25,
-   "date": "2026-11-22T08:54:59-05:00",
-   "notes": "Has a Return to current version button added. Use backup Apple IDs automatically",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.24.ipa",
-    "sha256": "16932b641b882a782401caf51594c52996fcb7e998a92b8383661519a07fa7db",
-    "size": 2733149
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/b1c2ee01c6a9025ed7777a11e7016329bb69207d/Benstore-Installer.zip",
-    "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/b1c2ee01c6a9025ed7777a11e7016329bb69207d/Benstore.ipa",
-    "sha256": "df81fc5f710e9722dc1cedcfe1e44380e349f31562302777aeb0753c6e968a7a",
-    "size": 1659219
-   },
-   "patched": true
-  },
-  {
-   "version": "1.23",
-   "build": 24,
-   "date": "2026-11-22T08:52:23-05:00",
-   "notes": "Has a Return to current version button added. Catch iOS 27 app-limit error, offer non-Benstore apps",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.23.ipa",
-    "sha256": "846ef1edfca421be166c0e1a8592480e82c7beca302a2cfceaf71db877557bd7",
-    "size": 2732387
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/7c230ccc47d458aee896815acab9382985940246/Benstore-Installer.zip",
-    "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/7c230ccc47d458aee896815acab9382985940246/Benstore.ipa",
-    "sha256": "246b585e12aa25483e8668fa4d05c5527c28976553fa40e29dc9a1cb35544ec1",
-    "size": 1658792
-   },
-   "patched": true
-  },
-  {
-   "version": "1.22",
-   "build": 23,
-   "date": "2026-11-22T08:48:18-05:00",
-   "notes": "Has a Return to current version button added. Plain Settings rows",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.22.ipa",
-    "sha256": "cde9fc25807430791ae19652242209260c09e5c8d5ac99898566becf9342f433",
-    "size": 2731123
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/6cb0cb16a7481f50fbcba360cf3fc049b4c4a709/Benstore-Installer.zip",
-    "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/6cb0cb16a7481f50fbcba360cf3fc049b4c4a709/Benstore.ipa",
-    "sha256": "b9bfa01d9e30771b20a0b1783037d35edeadc42d4e6fb4e4934dcc4584a8aab5",
-    "size": 1657479
-   },
-   "patched": true
-  },
-  {
-   "version": "1.21",
-   "build": 22,
-   "date": "2026-11-22T08:41:06-05:00",
-   "notes": "Has a Return to current version button added. UI polish",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.21.ipa",
-    "sha256": "767daa9c96701e1b673d06531b111bc08079ffbb16cf798c7022a3d77f6a0df6",
-    "size": 2731906
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/89e7074af93a62f7bbf5d85db7e545c7ec92b20b/Benstore-Installer.zip",
-    "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/89e7074af93a62f7bbf5d85db7e545c7ec92b20b/Benstore.ipa",
-    "sha256": "e7e3c8a47e12ba1e918bde913523d97a24bbd782af876599b6b1bdff1b3473bd",
-    "size": 1657810
-   },
-   "patched": true
-  },
-  {
-   "version": "1.20",
-   "build": 21,
-   "date": "2026-11-22T08:16:36-05:00",
-   "notes": "Has a Return to current version button added. Optional Sources (Browse tab)",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.20.ipa",
-    "sha256": "f78a6a04b37b40439604bbf8b8e1bbe4fcfd81ff53cdc4cf27c01b3f2af51e43",
-    "size": 2717364
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/62740f80f4f9f53ad5afaf0a82fffa25d08e920c/Benstore-Installer.zip",
-    "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/62740f80f4f9f53ad5afaf0a82fffa25d08e920c/Benstore.ipa",
-    "sha256": "c45b68c454e7b8224f7bb704507061cea9e3be76dd9a7a4ac2c7f966f30a0f95",
-    "size": 1643481
-   },
-   "patched": true
-  },
-  {
-   "version": "1.19",
-   "build": 20,
-   "date": "2026-11-22T07:59:58-05:00",
-   "notes": "Has a Return to current version button added. Never leave cellular data off after a self-update",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.19.ipa",
-    "sha256": "d877d5db462776685dfca463447bcfae1ce8ed2afffeab12430bd755091bc717",
-    "size": 2705629
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/b6df7fe05f05734839753a7c43743f5787251319/Benstore-Installer.zip",
-    "sha256": "90815e38c59d8e58ae1030d5f48d951491aa749318efd771b69bd614efc76604"
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/b6df7fe05f05734839753a7c43743f5787251319/Benstore.ipa",
-    "sha256": "503330354c446041c4a7d27edc6c8131f23daae5dd5333b87414354d37b63a5a",
-    "size": 1631713
-   },
-   "patched": true
-  },
-  {
-   "version": "1.18",
-   "build": 19,
-   "date": "2026-11-22T07:56:39-05:00",
-   "notes": "Has a Return to current version button added. App ID tracker",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.18.ipa",
-    "sha256": "548eb1229bfc08b35c24adc28fd641f399e9e8a94e55c2b2a7515865727ba4b3",
-    "size": 2704907
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/f0f0ab35c9a9910ab7692d2c9a5d7bae6589eff8/Benstore-Installer.zip",
-    "sha256": "20cd9703d1ffe883e3df09655857029d100eb244070720032d10c1a6ad060c70"
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/f0f0ab35c9a9910ab7692d2c9a5d7bae6589eff8/Benstore.ipa",
-    "sha256": "9f4e9c8f9601b2c3539a4c4aef71466a67fca233ba5503b1a2fa6bf263621153",
-    "size": 1631006
-   },
-   "patched": true
-  },
-  {
-   "version": "1.17",
-   "build": 18,
-   "date": "2026-11-21T23:51:09-05:00",
-   "notes": "Has a Return to current version button added. Cellular installs via brief data-off (guided or Shortcuts)",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.17.ipa",
-    "sha256": "baafd59f483309189e25e4b92ef798ba824d1d846218c4fa6089bd3df74986da",
-    "size": 2701018
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/6c2ed5abe0cdc1d430745cba7cf280c4ffadf23b/Benstore-Installer.zip",
-    "sha256": "a84bf949d5731d536f3ff6d990cf9f7ca38b0d014104c84c7fb476940750d5e9"
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/6c2ed5abe0cdc1d430745cba7cf280c4ffadf23b/Benstore.ipa",
-    "sha256": "0011a845142fc3eaeaab776a7595c6bce9455c0afb18b867f49481da05504d39",
-    "size": 1627375
-   },
-   "patched": true
-  },
-  {
-   "version": "1.16",
-   "build": 17,
-   "date": "2026-11-21T23:35:58-05:00",
-   "notes": "Has a Return to current version button added. Smaller binaries, update prefetch, safe sign-in, cellular probing",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.16.ipa",
-    "sha256": "9c4b23f805395b1c19409f5f806747d0200e89a5629c302652250858938be1e3",
-    "size": 2697295
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/cc1d84b009f549f4e87fc133e99b42068616704d/Benstore-Installer.zip",
-    "sha256": "6292da7e25349f10ab4f8180b85dddd56b3c158b5811ab1e9a83bcd952a383c0"
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/cc1d84b009f549f4e87fc133e99b42068616704d/Benstore.ipa",
-    "sha256": "bc840198000948241784ca98a4179c5be767936d18e8d456593053ea45c69256",
-    "size": 1622430
-   },
-   "patched": true
-  },
-  {
-   "version": "1.15",
-   "build": 16,
-   "date": "2026-11-21T23:27:23-05:00",
-   "notes": "Has a Return to current version button added. Experimental wording",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.15.ipa",
-    "sha256": "894f9de642dc9365a2a182744a6a546dafa248ec4ed13b0460fe3d5f6ec3ebee",
-    "size": 5687124
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/8a6b13b4e8fc2f25b7bbd5ebe769142c33464547/Benstore-Installer.zip",
-    "sha256": "0d4ba7a862e437deda53544442f5c5d0b594d675bedd63af72d26caba7fcc58f"
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/8a6b13b4e8fc2f25b7bbd5ebe769142c33464547/Benstore.ipa",
-    "sha256": "3ff63c6af68015303f520deafc686d9b000b2e1eb842b70ae0ccc5bb61131899",
-    "size": 4565249
-   },
-   "patched": true
-  },
-  {
-   "version": "1.14",
-   "build": 15,
-   "date": "2026-11-21T23:25:38-05:00",
-   "notes": "Has a Return to current version button added. Experimental cellular installs (pin to VPN interface)",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.14.ipa",
-    "sha256": "fb8f416f60f738d414e340a708a97ee623b3b1806018eb36c12d7a2dfc8a382e",
-    "size": 5687127
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/03acf881f84f2af0d8b21b47c37541ab2600faef/Benstore-Installer.zip",
-    "sha256": "174a15f70e5ae862f099430e4df4406bff9a29c087817791668ad3b8d3cb4a4a"
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/03acf881f84f2af0d8b21b47c37541ab2600faef/Benstore.ipa",
-    "sha256": "974c7db7167d6dfa0416734b1c5ab3f47c52115e0e7993971b5e5f02919063b2",
-    "size": 4564786
-   },
-   "patched": true
-  },
-  {
-   "version": "1.13",
-   "build": 14,
-   "date": "2026-11-21T23:19:19-05:00",
-   "notes": "Has a Return to current version button added. Beta tag on backup IDs; correct message on cellular",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.13.ipa",
-    "sha256": "5de00e36a22e743cc3a6feb87f420d4110d13f34353385249db11363f6e62498",
-    "size": 5684320
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/94c1fcdb0321b4fb7068a90ccf7cb577427df44d/Benstore-Installer.zip",
-    "sha256": "d9cb57dd50d42c40fc250c122933b1fef7b104884655c7a5e1a2d4364680ec83"
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/94c1fcdb0321b4fb7068a90ccf7cb577427df44d/Benstore.ipa",
-    "sha256": "236ca32c012d08589ee672c90c1753b3f2513fc159766714206ccd5304a22e25",
-    "size": 4564186
-   },
-   "patched": true
-  },
-  {
-   "version": "1.12",
-   "build": 13,
-   "date": "2026-11-21T23:13:13-05:00",
-   "notes": "Has a Return to current version button added. Backup Apple IDs",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.12.ipa",
-    "sha256": "67c68182b381270312b8ed7e24086f2d43977cd9b1a33f9b9ec08ce2acf80a01",
-    "size": 5683953
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/a9ce8cd23b3293bf447afc1ca68579c1c6abd2c5/Benstore-Installer.zip",
-    "sha256": "ed281d9737794e7709ed61339b8ab1cf558e6cee47480b9320c771424dec6a41"
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/a9ce8cd23b3293bf447afc1ca68579c1c6abd2c5/Benstore.ipa",
-    "sha256": "c3ede6e77d1d44de57d3a6e6e694ab94b1d1ef0d7296a634dd78c904be1e0e2c",
-    "size": 4564066
-   },
-   "patched": true
-  },
-  {
-   "version": "1.11",
-   "build": 12,
-   "date": "2026-11-21T23:08:28-05:00",
-   "notes": "Has a Return to current version button added. Swap-out picker at the 3-app limit",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.11.ipa",
-    "sha256": "8c79af73f81b0dbbc8436bc12c8b9dce3277d5649ab36ce10737a05952c2395d",
-    "size": 5674810
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/94b91357977442c32b158fc5ab26006db82a1f16/Benstore-Installer.zip",
-    "sha256": "df5ca84ae39b0070b4ac82b30e5c438a5d84ccc9e8eb2c5a38351ac5a7d98942"
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/94b91357977442c32b158fc5ab26006db82a1f16/Benstore.ipa",
-    "sha256": "19baba7a6c1feba2267bb5c7d3ab3f71ee4ca0e3aaa072c33f74edf4c8098a9b",
-    "size": 4557285
-   },
-   "patched": true
-  },
-  {
-   "version": "1.10",
-   "build": 11,
-   "date": "2026-11-21T23:02:19-05:00",
-   "notes": "Has a Return to current version button added. IOS 27 RemotePairing order (verify before setup, one connection)",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.10.ipa",
-    "sha256": "40260f4e434287e377832a8dddec82a8703b5117c6f1759c6507f7530f47421f",
-    "size": 5672083
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/38b90bb971b3d9df7f10686082e9b0cf0b1de024/Benstore-Installer.zip",
-    "sha256": "5a12db1d84813867d4773d62a9c8ab81c1b1e38250eb1ab146e59e0a04f22094"
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/38b90bb971b3d9df7f10686082e9b0cf0b1de024/Benstore.ipa",
-    "sha256": "db4aa5ac0e8844516f2a3344e3de1581f6825f0643a078d224f367e65818b6bf",
-    "size": 4555864
-   },
-   "patched": true
-  },
-  {
-   "version": "1.9",
-   "build": 10,
-   "date": "2026-11-21T22:50:39-05:00",
-   "notes": "Has a Return to current version button added. Fixes from 5-agent review; unique RemotePairing label",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.9.ipa",
-    "sha256": "af277f3bb4bbc969b7a678bafe2c0f1cae7fae6b4f428653943925b732e4bdcb",
-    "size": 5672551
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/2a881b46b8ed93cebe5bed7899114853b1bdda53/Benstore-Installer.zip",
-    "sha256": "863dbe5700281c088173305a87b82d7a08cfa2e0357d84634c4e0be5ce137532"
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/2a881b46b8ed93cebe5bed7899114853b1bdda53/Benstore.ipa",
-    "sha256": "66532c8712c415f019d6446431316d11f91046368c7e227d04a1319c876b6b7a",
-    "size": 4556504
-   },
-   "patched": true
-  },
-  {
-   "version": "1.8",
-   "build": 9,
-   "date": "2026-11-21T22:35:39-05:00",
-   "notes": "Has a Return to current version button added. Idevice debug log for wireless pairing; 60s limit",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.8.ipa",
-    "sha256": "3e681e2e2385258e481d3cd6d4b23b8466865fc58b533e9a7810cd3c718192e2",
-    "size": 5671575
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/c12b60c29760001fb277285285670143becb3959/Benstore-Installer.zip",
-    "sha256": "ea1ed89631daf0ccbcceda748e39bebeb4485a3d857192b0aad17a78745f4ef9"
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/c12b60c29760001fb277285285670143becb3959/Benstore.ipa",
-    "sha256": "0eb91651c6ae8499dd804bdcebd6a0901e5aacaa6875fd3a257a9061fbada50f",
-    "size": 4552770
-   },
-   "patched": true
-  },
-  {
-   "version": "1.7",
-   "build": 8,
-   "date": "2026-11-21T22:24:25-05:00",
-   "notes": "Has a Return to current version button added. Faster re-runs (sign cache, pairing reuse), step timings",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.7.ipa",
-    "sha256": "ee0dc090e6f7d13d2548e59863d318b23ecf5043b9eb33eb0f559590ee7b739a",
-    "size": 5671555
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/4be158e82e90cf29f964e51095aec83408368b58/Benstore-Installer.zip",
-    "sha256": "552c0e464b117692918d4be4fb8f950bcf3339b361bc10e2e27d74bda86d7898"
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/4be158e82e90cf29f964e51095aec83408368b58/Benstore.ipa",
-    "sha256": "4b8b1839050549698b11be0633da146536ca99134988c629b5c83f26bf5959b6",
-    "size": 4553194
-   },
-   "patched": true
-  },
-  {
-   "version": "1.6",
-   "build": 7,
-   "date": "2026-11-21T22:19:40-05:00",
-   "notes": "Has a Return to current version button added. Handshake before RemotePairing; no VPN pairing",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.6.ipa",
-    "sha256": "b5d61c399dd32ac1aa57d2c468bc9a3d02a15a59b1b275eb3d9be0e8de3744bb",
-    "size": 5671319
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/954a2fa87f5734b5f89b6af0c408e0c1c6f18d8c/Benstore-Installer.zip",
-    "sha256": "b3095f05176e5571582d78d6214831ee6cf492a0750719de5ceb83913159d31b"
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/954a2fa87f5734b5f89b6af0c408e0c1c6f18d8c/Benstore.ipa",
-    "sha256": "22cef28101b3b1669dd0a3f7c36964832ce0370f23c73c35e2d547ef48651e3c",
-    "size": 4551525
-   },
-   "patched": true
-  },
-  {
-   "version": "1.5",
-   "build": 6,
-   "date": "2026-11-21T22:09:06-05:00",
-   "notes": "Has a Return to current version button added. Discover RemotePairing port via Bonjour",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.5.ipa",
-    "sha256": "a30013a264047320104feb15376b68b72a2c82ee3eb6a7bec35890e9c6ff7139",
-    "size": 5671385
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/1b690d9d5526d38ee7d2a3aec95cb40f8060abe4/Benstore-Installer.zip",
-    "sha256": "01540052a3063d1c23545c8e1e06a79374047ac798932ee5833ce17ac12f6df5"
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/1b690d9d5526d38ee7d2a3aec95cb40f8060abe4/Benstore.ipa",
-    "sha256": "4e430821912878cbf52c7a46e95051d061cc8ccf4520708e59bf6f5034abf8ac",
-    "size": 4551702
-   },
-   "patched": true
-  },
-  {
-   "version": "1.4",
-   "build": 5,
-   "date": "2026-11-21T21:59:12-05:00",
-   "notes": "Has a Return to current version button added. On-iPhone RemotePairing fallback, no hang after Trust",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.4.ipa",
-    "sha256": "197bf519932c76aa46388404f1ac011c758d0ea122b2f983ad2d0c023d59726d",
-    "size": 5668771
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/5926a238d3f8cf6db24fc27fd3f001cca8bb8d34/Benstore-Installer.zip",
-    "sha256": "58d5da5d5231026563de45511b0ed21311664835350f83b88fc5a51c6c7d1f86"
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/5926a238d3f8cf6db24fc27fd3f001cca8bb8d34/Benstore.ipa",
-    "sha256": "c91cab3b919b12aa2e24693ff11bfee79c45077929a952495c53da7cda4353ac",
-    "size": 4548930
-   },
-   "patched": true
-  },
-  {
-   "version": "1.3",
-   "build": 4,
-   "date": "2026-11-21T21:47:41-05:00",
-   "notes": "Has a Return to current version button added. RemotePairing for iOS 26.4+",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.3.ipa",
-    "sha256": "5633a0e7ba5cbff1d531103a50033f6c5b0e32282e3f293bd3ef409a3c5437e2",
-    "size": 5668377
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/6988af7828455193803588005a0469d3455a31f4/Benstore-Installer.zip",
-    "sha256": "1cba7b73ffb87bde8e48287ea631a1e2a7ee5bcf195f688dec507b6ab1c1f303"
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/6988af7828455193803588005a0469d3455a31f4/Benstore.ipa",
-    "sha256": "ce49fa1be20964f763f774efb20f04b82230d99425e29e3cff9e91e1b717e8ea",
-    "size": 4549085
-   },
-   "patched": true
-  },
-  {
-   "version": "1.2",
-   "build": 3,
-   "date": "2026-11-21T21:35:08-05:00",
-   "notes": "Has a Return to current version button added. Separate iPhone pairing for LocalDevVPN, auto-reconnect",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.2.ipa",
-    "sha256": "2d8386f13df7f7cd32d527ab3a3dab5c50cfd5f33365aa8136f6bbe6b4bc7584",
-    "size": 2246095
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/7cca0fb24b6977d31940ac131efba208b6f87e40/Benstore-Installer.zip",
-    "sha256": "33297702f3866f5f9aa3744fb51e9c20e530894c0744058617c1c79857cf46fc"
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/7cca0fb24b6977d31940ac131efba208b6f87e40/Benstore.ipa",
-    "sha256": "20c8d9e7bf075014c84c168f406c5d70d2c93123a8ac1e5eabadf1d7d1336749",
-    "size": 1185695
-   },
-   "patched": true
-  },
-  {
-   "version": "1.1",
-   "build": 2,
-   "date": "2026-11-21T21:15:57-05:00",
-   "notes": "Has a Return to current version button added. One-tap updates, certificate fixes",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.1.ipa",
-    "sha256": "c96c8458c18bbd3514f9daa28e9c274a72a3f59e543b69e6c345aed7e3e38ed5",
-    "size": 2244463
-   },
-   "mac": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/02fc2eaad9da77307f49b2d31162eb55f4b95a55/Benstore-Installer.zip",
-    "sha256": "009bcf674e31a91084314f31f62698fe6cbb0f54cdba577a1441b52d3d48c951"
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/02fc2eaad9da77307f49b2d31162eb55f4b95a55/Benstore.ipa",
-    "sha256": "39b466e2f021ec7b88cb38a9bcaf5bb1d6af18bef0db66e7a0549ae5f7099237",
-    "size": 1183983
-   },
-   "patched": true
-  },
-  {
-   "version": "1.0",
-   "build": 1,
-   "date": "2026-11-21T19:35:00-05:00",
-   "notes": "Has a Return to current version button added. The first Benstore. Its own installer can't connect on iOS 26.4 and later.",
-   "ios": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.0.ipa",
-    "sha256": "7f4f46fb39084df5dbed58478e02319c30ca878f421b42fe90dd7f2d484d3673",
-    "size": 1676217
-   },
-   "pure": {
-    "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/fc39d09aa518627d4a21d022848f26593f804f03/pure/Benstore-1.0.ipa",
-    "sha256": "880edab8edb639e7a2aee5d682e17894fc29557a2bc4a9e0508cb50054cbae18",
-    "size": 612979
-   },
-   "patched": true
-  }
- ],
- "versionsPage": "https://benjaminsoble91-eng.github.io/benstore/versions.html"
+  "versions": [
+    {
+      "version": "1.78",
+      "build": 79,
+      "date": "2026-12-12T21:50:00-05:00",
+      "notes": "Settings has a new Apple ID section: Switch Main Apple ID. Make a backup Apple ID your main one, or sign in a different one as main. The old main stays as a backup, and every app keeps refreshing with the Apple ID that installed it.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "9d507ff583a95cd89b46001105648e8fff40c52e54d808e4284d5d57d76f53ba",
+        "size": 3972460
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
+      "version": "1.77",
+      "build": 78,
+      "date": "2026-12-12T21:31:11-05:00",
+      "notes": "Tap an app marked Not from Benstore and choose Refresh with Benstore: Benstore re-signs it and manages it from then on. Apps from your own Apple ID keep their data.",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/998e973/Benstore.ipa",
+        "sha256": "d659df13f59a8a55ddf14dbb18869a4d7240f6969190631b0e160aa3e1e08208",
+        "size": 4029987
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
+      "version": "1.76",
+      "build": 77,
+      "date": "2026-12-12T19:04:04-05:00",
+      "notes": "Export Pairing File: Settings \u2192 Pairing. Save or share this iPhone's pairing file (.mobiledevicepairing for SideStore, StikDebug, Feather and others, or the wireless RemotePairing file).",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/9845726a5c15fc0ceec09b259df5dbb968371569/Benstore.ipa",
+        "sha256": "f626dac941bdb17ac6c4c2e8ce8ee078e92dfb7ec44404de80c0d13a25a227f3",
+        "size": 4022523
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
+      "version": "1.75",
+      "build": 76,
+      "date": "2026-11-26T18:13:56-05:00",
+      "notes": "Admin Panel can send a notification to any phone (or several at once). It shows under the Benstore name. Phones pick it up when Benstore is open, or in the background when iOS lets it refresh.",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/a2493c20a1d20c95312933b46694c0f62c7e3862/Benstore.ipa",
+        "sha256": "6e35c6652d8c998f1c4e28f9353eb1ee3c5b4c5596357cd5a9a09bdc4766343c",
+        "size": 4018316
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
+      "version": "1.74",
+      "build": 75,
+      "date": "2026-11-26T18:00:37-05:00",
+      "notes": "Admin Panel redesign: phone cards with status, a summary of how many phones are active, search, rename phones, an App Library of saved IPAs, and installing one app onto several phones at once.",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/06c9006b1f63da0249183146e383123f2187ecbe/Benstore.ipa",
+        "sha256": "7994e7f2987ff2895d4238ecea83fe214aff8f5be6c1b36985d8dce8eaebf816",
+        "size": 4012878
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
+      "version": "1.73",
+      "build": 74,
+      "date": "2026-11-26T17:42:25-05:00",
+      "notes": "JIT speed fix: on iOS 26+ the app's own memory faults no longer go through Benstore's debugger, which made emulators crawl. The JIT log also shows whether the app asked for JIT memory.",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/0e1c23bd6834e86aa6f0667a320604618820a717/Benstore.ipa",
+        "sha256": "803854078119e6f26fb07b3053b0351ef5653106f5a7d40f3b37505f91c7530d",
+        "size": 3986531
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
+      "version": "1.72",
+      "build": 73,
+      "date": "2026-11-26T17:19:04-05:00",
+      "notes": "JIT: Settings \u2192 JIT \u2192 Enable JIT opens a sideloaded app with JIT on (emulators and similar). Works on iOS 17+, including the iOS 26+ method on newer iPhones. Needs LocalDevVPN and Developer Mode.",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/e602f1e3e3faa052f023702705126c79677c68c5/Benstore.ipa",
+        "sha256": "fea26d6db264d4bcb2ff051b5f7c6dae76e3c8bc9bd87716ea31cf2714ff0237",
+        "size": 3986272
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
+      "version": "1.71",
+      "build": 72,
+      "date": "2026-11-26T15:14:46-05:00",
+      "notes": "Remote install from a file: in a phone's screen in the Admin Panel, tap Choose IPA File to install an IPA from your iPhone. It's uploaded to a temporary host and the phone downloads and verifies it. Pasting an https link still works.",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/464db1909e27d9da756e612efd5ebdfb44ac9782/Benstore.ipa",
+        "sha256": "1a0b3a1e04b17f42702f14b1f6eb7f8b3da17c99221716bbc4368e432377cf40",
+        "size": 2186955
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
+      "version": "1.70",
+      "build": 71,
+      "date": "2026-11-26T15:08:22-05:00",
+      "notes": "Admin Panel now remembers every phone for good: once Benstore is opened on a phone, it stays on your list (showing when it was last seen) instead of dropping off after a day. Swipe a phone to forget it.",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/47dc6104153af823f5a53e6a8b9ebe615714357e/Benstore.ipa",
+        "sha256": "41c343f465a33faa80d86979fc67f7d5293f0f55d8ab270642fd9e6514dc6858",
+        "size": 2179744
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
+      "version": "1.69",
+      "build": 70,
+      "date": "2026-11-26T14:57:18-05:00",
+      "notes": "Admin Panel is now inside Benstore, only on the iPhone that holds your admin key (Settings \u2192 Remote installs). The web panel is gone.",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/ae05ab5a82a999f54d4b51d977e93564dff73501/Benstore.ipa",
+        "sha256": "287618a1f8631ec10b9b94a294677ef3a562ccaa403406f5683f2581053ca649",
+        "size": 2178050
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
+      "version": "1.68",
+      "build": 69,
+      "date": "2026-11-26T14:50:12-05:00",
+      "notes": "New admin panel: every phone with Benstore shows up with its model, iOS version and Benstore version, and you can install an app on any of them. While Benstore is open it now checks for requests every 15 seconds.",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/9fbf2d7ac9aa0ee2061d4beeaf7af24e0a9dc76c/Benstore.ipa",
+        "sha256": "fb10e90ea5feea86aa460ee8c26d6cb4021682c73b68e1554aa537b40ebb179c",
+        "size": 2146746
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
+      "version": "1.67",
+      "build": 68,
+      "date": "2026-11-26T14:46:36-05:00",
+      "notes": "Remote installs now has an off switch (Settings \u2192 Remote installs). It's on by default. Off means this iPhone stops showing up in your admin panel and ignores every request.",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/3b12b23f3ad40264ff0819d903a54e4c347a45d2/Benstore.ipa",
+        "sha256": "ff2058fbb5f02ee093b352ecb870910cc7511b0bbb14a54337ca06a598afaa50",
+        "size": 2145559
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
+      "version": "1.66",
+      "build": 67,
+      "date": "2026-11-26T14:37:27-05:00",
+      "notes": "Remote install + admin panel. Your admin panel (admin.html) can install an app onto this iPhone; Benstore checks the request is from your key and asks you three times before installing. Turn the prompts off in Settings -> Remote installs -> Allow remote downloads.",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/2634644b6f1a691c6fbbea0f79b1849de8512d3e/Benstore.ipa",
+        "sha256": "2628a1321f7288b8350e50fa88b391ae888aa000f414ca9d3201d92f5dc06456",
+        "size": 2144654
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
+      "version": "1.65",
+      "build": 66,
+      "date": "2026-11-25T23:44:06-05:00",
+      "notes": "Your theme's app icon comes back on its own: after returning from an older version, Benstore puts the themed icon back when it opens.",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/bfcb3a42c6c7d215357c42b976d54058e878409f/Benstore.ipa",
+        "sha256": "432c2ca81c4492e709d391d856d8cb8c96996021ba6fd713b21adaef804304d2",
+        "size": 2132937
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
+      "version": "1.64",
+      "build": 65,
+      "date": "2026-11-25T23:39:31-05:00",
+      "notes": "The Return to current version button in older versions (1.0 to 1.36) now follows your theme color. Reinstall an older version from the list to get it.",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/b9549d5e4082cda004f8213c5208b71e1e84ecb3/Benstore.ipa",
+        "sha256": "14a7a924c861edc045c8e75e53b2891421d4697e862b00aa9c4195ca486bd48e",
+        "size": 2131980
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
+      "version": "1.63",
+      "build": 64,
+      "date": "2026-11-25T23:30:11-05:00",
+      "notes": "Themes: Settings \u2192 Appearance \u2192 Theme. Orange, Classic Purple (the 1.0 color), Blue, Green, Pink, Red and Teal, each with a matching app icon. Reopen Benstore after picking one.",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/31825e00cc822c8516827290075593b1aed3e277/Benstore.ipa",
+        "sha256": "31f6fa6c1ab4a697b5e5cd844488116593ac5de3c288b72eb8249f3c0afa55da",
+        "size": 2131980
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
+      "version": "1.62",
+      "build": 63,
+      "date": "2026-11-25T23:24:50-05:00",
+      "notes": "Install Older Version now covers 1.0 to 1.61. Versions 1.0 to 1.36 come with an orange Return to current version button on every screen, and the list shows which ones have it.",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/14d15c94c7736f9876774a80ab6e2a2610165c01/Benstore.ipa",
+        "sha256": "7cacb2f90c87ccf6dcef19c7e4bfcf8ce32afc23e820bfe998ebbd7509e2d90e",
+        "size": 1832839
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
+      "version": "1.61",
+      "build": 62,
+      "date": "2026-11-25T22:55:54-05:00",
+      "notes": "Experimental: Settings \u2192 Experimental \u2192 Install Older Version lists every Benstore build and installs the one you pick. The current version is always at the top so you can come back. Apps, Apple ID and settings stay.",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/e3a6d25c73aab8d1d8da04fde3bf82eb617c2b22/Benstore.ipa",
+        "sha256": "9d7195038a5f4b05fe308bcf29384b833dc4b65d4412fb9bcd77c91b2e421e68",
+        "size": 1832563
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
+      "version": "1.60",
+      "build": 61,
+      "date": "2026-11-25T10:30:00-05:00",
+      "notes": "Refresh applies App Groups: refreshing an app re-signs it fully when its signature is missing its groups, so you don't need to delete and reinstall.",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/364a07b56d7cf456fca0286c0cbca4b84c3feed0/Benstore.ipa",
+        "sha256": "defbfa7a172a1f4e0a4c8ea00aedec9c9ab8632c24f3b06c4b6ed6d22a7717a6",
+        "size": 1821109
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
+      "version": "1.59",
+      "build": 60,
+      "date": "2026-11-25T10:40:00-05:00",
+      "notes": "App Groups fix for free Apple IDs: turn on App Groups the way AltStore does (only that feature), with a fallback to Apple's newer API.",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/c644f9c7a3df5a1346ec4496f9a1458dc2cf4c3f/Benstore.ipa",
+        "sha256": "a756c595aae025dbd0900db5951db22ace17ce14df978a35c04a38f98eb52569",
+        "size": 1820286
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/c644f9c7a3df5a1346ec4496f9a1458dc2cf4c3f/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d"
+      }
+    },
+    {
+      "version": "1.58",
+      "build": 59,
+      "date": "2026-11-25T10:35:00-05:00",
+      "notes": "Fix: App Groups and Auto-strip now find the app's files (1.55-1.57 looked in the wrong folder, so neither kicked in). The log now says exactly what happened with App Groups.",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/b610149f8221c91106dad897c4dcc9286dcc1b0a/Benstore.ipa",
+        "sha256": "d41630866306c15194d27e622ef8850b3647e912764a890eeed19538a7f1e73f",
+        "size": 1818136
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/b610149f8221c91106dad897c4dcc9286dcc1b0a/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d"
+      }
+    },
+    {
+      "version": "1.57",
+      "build": 58,
+      "date": "2026-11-25T10:15:00-05:00",
+      "notes": "Register App Groups: apps that use App Groups (like Erosion) get real groups under your team ID, group.<name>.<team ID>, the same way AltStore does it, including on backup Apple IDs. Toggle it in Settings \u2192 Installing (on by default). If Apple refuses a group, the install still finishes and Sideload Fixes covers it.",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/731a4ea8c329c63ce59e2c784f7b38460c15761f/Benstore.ipa",
+        "sha256": "d039b252ae5156a534eae0013efd5a892a375640dbe2d046262340d3b145e75a",
+        "size": 1817441
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/731a4ea8c329c63ce59e2c784f7b38460c15761f/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d"
+      }
+    },
+    {
+      "version": "1.56",
+      "build": 57,
+      "date": "2026-11-25T09:55:00-05:00",
+      "notes": "Auto-strip switch: turn auto-strip on or off in Settings \u2192 Installing (on by default).",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/4a7ea750e2d14c348b375189cbf2c640e3b87668/Benstore.ipa",
+        "sha256": "2f29cc77dc645b76b4f3d40f84319010ca61d155c3fd62e2128d327d497786a1",
+        "size": 1806918
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/4a7ea750e2d14c348b375189cbf2c640e3b87668/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d"
+      }
+    },
+    {
+      "version": "1.55",
+      "build": 56,
+      "date": "2026-11-24T19:22:06-05:00",
+      "notes": "Auto-strip: if an app won't install because of something inside it (a broken extension, Watch app, App Clip, junk files, device-only limits), Benstore strips the parts it's choking on and retries automatically. Frameworks the app needs and your tweaks are never removed. Each step shows in the log.",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/c24089b7378cd32d260e6f88b903309e237e958a/Benstore.ipa",
+        "sha256": "14f2771e6a52e1e21ba385d7bcfb3638fa6dbe0205bbb0c922e9e6f92019efb7",
+        "size": 1804567
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/c24089b7378cd32d260e6f88b903309e237e958a/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d"
+      }
+    },
+    {
+      "version": "1.54",
+      "build": 55,
+      "date": "2026-11-23T21:00:56-05:00",
+      "notes": "YouTube + Open Tweaks mod, tweak packages, Choose Decrypted IPA",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/18463d7bfeb5053d69ed8352f9c08a5efe8a7d48/Benstore.ipa",
+        "sha256": "f3ac691194f14e3cfc76ddb3d7abd0a726a01f6f72e5db1a1a8cc69d4d28e121",
+        "size": 1767718
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/18463d7bfeb5053d69ed8352f9c08a5efe8a7d48/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d"
+      }
+    },
+    {
+      "version": "1.53",
+      "build": 54,
+      "date": "2026-11-23T20:45:01-05:00",
+      "notes": "Mod Sources (Settings \u2192 Modded), private release optional",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/891cd79aacd4b6a7ed840cbba8fe2a9455b82752/Benstore.ipa",
+        "sha256": "cce6dc7a9d57d3cfea422703c43db7bc1f6648d39a6d511cb06f8f2d40dfe574",
+        "size": 1761570
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/891cd79aacd4b6a7ed840cbba8fe2a9455b82752/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d"
+      }
+    },
+    {
+      "version": "1.52",
+      "build": 53,
+      "date": "2026-11-23T20:32:59-05:00",
+      "notes": "Sideload Fixes (BSFix) for every app + tweak loading for plain IPAs",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/1af8d162e5d2b5ca8da18d4fe8f2d39341439094/Benstore.ipa",
+        "sha256": "871c2229f2403d62efb8d7d206ee3f74410da7df446b07752aa1abcbaa88cfd1",
+        "size": 1752775
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/1af8d162e5d2b5ca8da18d4fe8f2d39341439094/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d"
+      }
+    },
+    {
+      "version": "1.51",
+      "build": 52,
+      "date": "2026-11-23T20:28:16-05:00",
+      "notes": "Modded tab + mods.json catalog",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/fc001291220ed1b24e1780550a39293168e14e1c/Benstore.ipa",
+        "sha256": "75d90492f32965e3cd6f4ba0a5889c614258bbd95290435025a2901b407de4f4",
+        "size": 1745653
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/fc001291220ed1b24e1780550a39293168e14e1c/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d"
+      }
+    },
+    {
+      "version": "1.50",
+      "build": 51,
+      "date": "2026-11-23T20:14:48-05:00",
+      "notes": "Crash Log reads work with Experimental cellular mode",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/7dd7dd9405fe3fa30e7296642f2375c165ef4c91/Benstore.ipa",
+        "sha256": "95038421b7f15eafcb693ac91aea4789a404212612c7c5851d016455aa4690bf",
+        "size": 1736541
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/7dd7dd9405fe3fa30e7296642f2375c165ef4c91/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d"
+      }
+    },
+    {
+      "version": "1.49",
+      "build": 50,
+      "date": "2026-11-23T20:02:19-05:00",
+      "notes": "Install/update Instagram + SCInsta from a private release",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/9e66c2d85fc6aec3dec248dda7fa27cfbbba5c3c/Benstore.ipa",
+        "sha256": "30b7b036d335972801f871b4115caf951752fecde01e7256123c13acdeb1f109",
+        "size": 1735958
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/9e66c2d85fc6aec3dec248dda7fa27cfbbba5c3c/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d"
+      }
+    },
+    {
+      "version": "1.48",
+      "build": 49,
+      "date": "2026-11-23T19:42:42-05:00",
+      "notes": "Crash Log beta + SCInsta crash black box",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/d15f88d6ea65587c7ca9dcc00b121712a22559d2/Benstore.ipa",
+        "sha256": "f845917c24bbdf5eb44dec7f3c3a2dab7d85a28f89f4e6788f05db9877a6ae93",
+        "size": 1723036
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/d15f88d6ea65587c7ca9dcc00b121712a22559d2/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d"
+      }
+    },
+    {
+      "version": "1.47",
+      "build": 48,
+      "date": "2026-11-23T19:30:28-05:00",
+      "notes": "One-tap SCInsta tweak updates",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/9a4c08ad9d3f5e49641a702d0aaf8a7d45587ec2/Benstore.ipa",
+        "sha256": "367ab1fd1115f4bf3146bb4c850e1a5f830d71cd7129a4f037c39613e4a4ed68",
+        "size": 1718969
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/9a4c08ad9d3f5e49641a702d0aaf8a7d45587ec2/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d"
+      }
+    },
+    {
+      "version": "1.46",
+      "build": 47,
+      "date": "2026-11-22T23:23:37-05:00",
+      "notes": "Fix custom icon seal (0xe8008017)",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/6302755a15d8a253c328713a4e941bcff0a748eb/Benstore.ipa",
+        "sha256": "d099be8a5ecc0c97d5a7b3114d4f3970016253a9a821f3866017d3ea3808e9a2",
+        "size": 1710073
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/6302755a15d8a253c328713a4e941bcff0a748eb/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d"
+      }
+    },
+    {
+      "version": "1.45",
+      "build": 46,
+      "date": "2026-11-22T23:17:00-05:00",
+      "notes": "Custom app icons",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/df232c589630de11c1de4a3b35a397ba8b6f01c2/Benstore.ipa",
+        "sha256": "b5d37e6d9eed35f19c63f565d99d725ec82ae2944109f9516f341c0a6f89dacb",
+        "size": 1709694
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/df232c589630de11c1de4a3b35a397ba8b6f01c2/Benstore-Installer.zip",
+        "sha256": "cac5e9895f83a46071eb64e7a69e6afbd2d0d1409414c95acb1da90ab5f6ee12"
+      }
+    },
+    {
+      "version": "1.44",
+      "build": 45,
+      "date": "2026-11-22T19:26:57-05:00",
+      "notes": "Count all dev-signed apps toward the slot limit; drop unreliable on-open install check",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/5a39c6033cabb3ed682cf6178121955f8905ebf3/Benstore.ipa",
+        "sha256": "161bc246562e667b1fa7891f19a28ce628fac01ca6805ac64a402f513d20da0d",
+        "size": 1705770
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/5a39c6033cabb3ed682cf6178121955f8905ebf3/Benstore-Installer.zip",
+        "sha256": "8959c345a8e0f3b113b6ea04ddcf5caa7fa93a094bde5da98479bd9535f494bb"
+      }
+    },
+    {
+      "version": "1.43",
+      "build": 44,
+      "date": "2026-11-22T19:22:31-05:00",
+      "notes": "Delete App IDs from Settings",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/34fc857f84685d7191b018f14406f1018a990b44/Benstore.ipa",
+        "sha256": "3d28b3124a60f59fbee882b999943876bca5391ee4674ff3f9320ac1e81ec638",
+        "size": 1705722
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/34fc857f84685d7191b018f14406f1018a990b44/Benstore-Installer.zip",
+        "sha256": "611614e2dee76a570091c5e2089be3328d7bf7b088ebf2dd3a5dc2b384bf8ce2"
+      }
+    },
+    {
+      "version": "1.42",
+      "build": 43,
+      "date": "2026-11-22T19:13:46-05:00",
+      "notes": "Text-message 2FA option; Mac installer zip rebuilt every build",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/975a99891bc370a93eae34cd00fd8b52be757dcd/Benstore.ipa",
+        "sha256": "9bad4901de630142a451727e6946409ad02ffdead732d693b8ca5a68d0e7c238",
+        "size": 1702969
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/975a99891bc370a93eae34cd00fd8b52be757dcd/Benstore-Installer.zip",
+        "sha256": "9704a7238c8529f9daf65ddf92a8b192a0ee2998661018d6533678754537dea0"
+      }
+    },
+    {
+      "version": "1.41",
+      "build": 42,
+      "date": "2026-11-22T19:08:59-05:00",
+      "notes": "Fix update crash when the update was pre-downloaded",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/bde40eaa044a6dfa36ecc8ce9d1606460d259f4b/Benstore.ipa",
+        "sha256": "5e7ca84788c6d93bba59557c7d9e97340776815655c2496fb2aca1585de6014b",
+        "size": 1702478
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/bde40eaa044a6dfa36ecc8ce9d1606460d259f4b/Benstore-Installer.zip",
+        "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
+      }
+    },
+    {
+      "version": "1.40",
+      "build": 41,
+      "date": "2026-11-22T19:04:30-05:00",
+      "notes": "Certificate replace picker on iPhone; App IDs list without certificate",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/0d5494b834745efa9355983d974e8879609f60e0/Benstore.ipa",
+        "sha256": "020bfabe6374c540e0050533d64d1fbe7e386043fcd9647d9e2f4c13a96764aa",
+        "size": 1702448
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/0d5494b834745efa9355983d974e8879609f60e0/Benstore-Installer.zip",
+        "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
+      }
+    },
+    {
+      "version": "1.39",
+      "build": 40,
+      "date": "2026-11-22T15:33:21-05:00",
+      "notes": "Per-app Increased Memory Limit / Extended Virtual Addressing",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/5c8daad0f03b6fb9730af5de90bd330ce3f21edc/Benstore.ipa",
+        "sha256": "9834ac301e852fec822d3765154fa137c482ec24db54da914d01c19f27126f6b",
+        "size": 1702231
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/5c8daad0f03b6fb9730af5de90bd330ce3f21edc/Benstore-Installer.zip",
+        "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
+      }
+    },
+    {
+      "version": "1.38",
+      "build": 39,
+      "date": "2026-11-22T14:44:52-05:00",
+      "notes": "Log architectures and load dependencies when signing",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/b358bb384fca331596b9978785031164ae88221b/Benstore.ipa",
+        "sha256": "b8b8c31a7115251465a3a818583ef8066f1d8ead278634e14bbaec39ec8ab949",
+        "size": 1698900
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/b358bb384fca331596b9978785031164ae88221b/Benstore-Installer.zip",
+        "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
+      }
+    },
+    {
+      "version": "1.37",
+      "build": 38,
+      "date": "2026-11-22T14:28:39-05:00",
+      "notes": "Don't re-sign binaries inside already-signed frameworks",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/1335fd1eead4bd7fca53b125e28f02eac8e4a2f9/Benstore.ipa",
+        "sha256": "41f5f3adc0b8bb9ef474026d1af56121a559679a9d60e342ed9531ec710e044f",
+        "size": 1697827
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/1335fd1eead4bd7fca53b125e28f02eac8e4a2f9/Benstore-Installer.zip",
+        "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
+      }
+    },
+    {
+      "version": "1.36",
+      "build": 37,
+      "date": "2026-11-22T14:20:06-05:00",
+      "notes": "Has a Return to current version button added. IOS-style resource seals for frameworks and dylibs (fixes 0xe8008001 on iOS 27)",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.36.ipa",
+        "sha256": "6e175279f67cc0a03cea7a246cf9a67c148a4e039787599227f60153f1e9e281",
+        "size": 2772369
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/0c770982ec558cd2fbcf11bc69133245f3ba31f2/Benstore-Installer.zip",
+        "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/0c770982ec558cd2fbcf11bc69133245f3ba31f2/Benstore.ipa",
+        "sha256": "68086bdd96592d1c0844afe1a192ee3f59befd261f16e3f32a25b3aabe580879",
+        "size": 1697767
+      },
+      "patched": true
+    },
+    {
+      "version": "1.35",
+      "build": 36,
+      "date": "2026-11-22T13:38:10-05:00",
+      "notes": "Has a Return to current version button added. Use Backup Apple ID (prefer backup for new installs)",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.35.ipa",
+        "sha256": "94f2145021e1c2a1025ecf6ce7ae2397ee8594add35f813285fd6f26d88a4fcf",
+        "size": 2772863
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/cede4ef49badb9eb29037e1536348a90af800f6a/Benstore-Installer.zip",
+        "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/cede4ef49badb9eb29037e1536348a90af800f6a/Benstore.ipa",
+        "sha256": "dd3f71af89c2090267e64b336ee0e35c786baf3549696e9ee35f22a4a7739edc",
+        "size": 1698055
+      },
+      "patched": true
+    },
+    {
+      "version": "1.34",
+      "build": 35,
+      "date": "2026-11-22T13:34:02-05:00",
+      "notes": "Has a Return to current version button added. Use Backups Automatically switch",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.34.ipa",
+        "sha256": "03b88ace328506bdceef7a34a4a01dbdc126082e8a5d6a2031659f27ff3c6b65",
+        "size": 2772233
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/3ddcbcfba13766f9d83185cf66ea38073c5f9c2e/Benstore-Installer.zip",
+        "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/3ddcbcfba13766f9d83185cf66ea38073c5f9c2e/Benstore.ipa",
+        "sha256": "043d897ec8173824c494484859e2a4080f42fa67c1ce211a666c4ce730c8fccd",
+        "size": 1697601
+      },
+      "patched": true
+    },
+    {
+      "version": "1.33",
+      "build": 34,
+      "date": "2026-11-22T09:45:52-05:00",
+      "notes": "Has a Return to current version button added. Detect deleted apps on-device and on every connection",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.33.ipa",
+        "sha256": "fdd9b9a45c21ab65548628f879e6972f56a9c1d84afbe78dd0d51efd6b3050a4",
+        "size": 2771786
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/09158965dab3fb713d50728f1302da7ed1d555e7/Benstore-Installer.zip",
+        "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/09158965dab3fb713d50728f1302da7ed1d555e7/Benstore.ipa",
+        "sha256": "aaedafc9f939c35b7d1399538185078b066e14bd1bf23fb3db9689bd37abaf37",
+        "size": 1697514
+      },
+      "patched": true
+    },
+    {
+      "version": "1.32",
+      "build": 33,
+      "date": "2026-11-22T09:37:50-05:00",
+      "notes": "Has a Return to current version button added. Shelve apps that were deleted from the phone",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.32.ipa",
+        "sha256": "6bf52631efc95fc7590d32380cfb3b3c8d32d15479ecf8658c80245ba5de4072",
+        "size": 2770222
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/db44e940cc669c5d52123c5dd112daed08438904/Benstore-Installer.zip",
+        "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/db44e940cc669c5d52123c5dd112daed08438904/Benstore.ipa",
+        "sha256": "27e8758f81704e3e9173c2dcd5ea73a62e46e6c2c745a731f4f3f3e2f5b6b119",
+        "size": 1695904
+      },
+      "patched": true
+    },
+    {
+      "version": "1.31",
+      "build": 32,
+      "date": "2026-11-22T09:34:39-05:00",
+      "notes": "Has a Return to current version button added. Park error diagnosis",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.31.ipa",
+        "sha256": "18c7c0006bb9c73482d2835283bd2a18bebe1c111c61a632da0961c8de40e141",
+        "size": 2767944
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/df9aaa8578b69262bda44f50218e825f3c8b6877/Benstore-Installer.zip",
+        "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/df9aaa8578b69262bda44f50218e825f3c8b6877/Benstore.ipa",
+        "sha256": "f9e43aff317a133ad08a8493be6d019515c87ca2fc53c472c5d95385b3758c9e",
+        "size": 1693358
+      },
+      "patched": true
+    },
+    {
+      "version": "1.30",
+      "build": 31,
+      "date": "2026-11-22T09:31:10-05:00",
+      "notes": "Has a Return to current version button added. Resolve installed bundle IDs from the device before park/remove/refresh",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.30.ipa",
+        "sha256": "ccb8e665d77466f2caec71edc83857cfc7f90e9a49f7e3b35cdbc6462960175c",
+        "size": 2766583
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/299250aee31e4b8d66dab36e36e32d02865dc264/Benstore-Installer.zip",
+        "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/299250aee31e4b8d66dab36e36e32d02865dc264/Benstore.ipa",
+        "sha256": "5865ef520ff4d17ee5518ec29ff2f80986fd3167fa8fe4e7ceea8363e7d5bf08",
+        "size": 1692083
+      },
+      "patched": true
+    },
+    {
+      "version": "1.29",
+      "build": 30,
+      "date": "2026-11-22T09:28:19-05:00",
+      "notes": "Has a Return to current version button added. Self-update hands off to iOS instead of hanging",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.29.ipa",
+        "sha256": "6d92291b41247983a17dfaca77489c1fd8390a1e3d22ecd8565b3ae7044a159d",
+        "size": 2765280
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/c4339160a8e05df1d8bf23129c6295566a111ccc/Benstore-Installer.zip",
+        "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/c4339160a8e05df1d8bf23129c6295566a111ccc/Benstore.ipa",
+        "sha256": "c8ba5c2b180ebf496354264f9604768dd320a9835def2b4caf6dfd95e09e8892",
+        "size": 1691436
+      },
+      "patched": true
+    },
+    {
+      "version": "1.28",
+      "build": 29,
+      "date": "2026-11-22T09:23:05-05:00",
+      "notes": "Has a Return to current version button added. Cellular park/unpark/remove, background time and notifications for updates",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.28.ipa",
+        "sha256": "84553ab138c888e76f8dfb17d4dca39d9b89091af77cf1d235655271a0cc39e9",
+        "size": 2764661
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/f53a26e5ae63876e9a7ff3b55b4b20c93a5cdaf8/Benstore-Installer.zip",
+        "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/f53a26e5ae63876e9a7ff3b55b4b20c93a5cdaf8/Benstore.ipa",
+        "sha256": "559eb010e65a57f25741f7440ee6bb0e1b986dea5598f08a86fde2691299e728",
+        "size": 1690956
+      },
+      "patched": true
+    },
+    {
+      "version": "1.27",
+      "build": 28,
+      "date": "2026-11-22T09:15:39-05:00",
+      "notes": "Has a Return to current version button added. Park and unpark apps with their data",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.27.ipa",
+        "sha256": "77fe83f088dd5b96d6a16fe7f104321354a73ba26b21543d100527460ff9b2b6",
+        "size": 2763022
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/98ef2ab9d3f352febf088bfc4f0fc973b72d801d/Benstore-Installer.zip",
+        "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/98ef2ab9d3f352febf088bfc4f0fc973b72d801d/Benstore.ipa",
+        "sha256": "6fb7d4cf69d1072028c610c1bdcc4bee48c7e512c2dc8c66a270448b12c8e7ff",
+        "size": 1690130
+      },
+      "patched": true
+    },
+    {
+      "version": "1.26",
+      "build": 27,
+      "date": "2026-11-22T09:06:33-05:00",
+      "notes": "Has a Return to current version button added. Per-device slot meter, show other sideloaders' apps, background scan",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.26.ipa",
+        "sha256": "cfc3d9ce32bfaf6ac01c5c315f06126313843ca2fe91efb4dbbdb5ff340308c8",
+        "size": 2737621
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/1f1d9b226ebd9b306952f41f660da8c41bf99981/Benstore-Installer.zip",
+        "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/1f1d9b226ebd9b306952f41f660da8c41bf99981/Benstore.ipa",
+        "sha256": "231c6050e13c5e6d763dae86ee89ad93e99fba3898d40c00a9cb89c3ee569f9a",
+        "size": 1663343
+      },
+      "patched": true
+    },
+    {
+      "version": "1.25",
+      "build": 26,
+      "date": "2026-11-22T08:57:56-05:00",
+      "notes": "Has a Return to current version button added. Count apps from other sideloaders in the slot meter",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.25.ipa",
+        "sha256": "4e106df986ca17a49b41316a3f5ef878631568c7417ccb5d5e6f0c501264d2e3",
+        "size": 2735695
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/237c80c170cbb73a9f0673137145340f5a4271ac/Benstore-Installer.zip",
+        "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/237c80c170cbb73a9f0673137145340f5a4271ac/Benstore.ipa",
+        "sha256": "6d84622a8847c9708478c6bcefcf62b3a8c4ac8360312bcc05ae66a07f2de41e",
+        "size": 1661279
+      },
+      "patched": true
+    },
+    {
+      "version": "1.24",
+      "build": 25,
+      "date": "2026-11-22T08:54:59-05:00",
+      "notes": "Has a Return to current version button added. Use backup Apple IDs automatically",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.24.ipa",
+        "sha256": "16932b641b882a782401caf51594c52996fcb7e998a92b8383661519a07fa7db",
+        "size": 2733149
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/b1c2ee01c6a9025ed7777a11e7016329bb69207d/Benstore-Installer.zip",
+        "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/b1c2ee01c6a9025ed7777a11e7016329bb69207d/Benstore.ipa",
+        "sha256": "df81fc5f710e9722dc1cedcfe1e44380e349f31562302777aeb0753c6e968a7a",
+        "size": 1659219
+      },
+      "patched": true
+    },
+    {
+      "version": "1.23",
+      "build": 24,
+      "date": "2026-11-22T08:52:23-05:00",
+      "notes": "Has a Return to current version button added. Catch iOS 27 app-limit error, offer non-Benstore apps",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.23.ipa",
+        "sha256": "846ef1edfca421be166c0e1a8592480e82c7beca302a2cfceaf71db877557bd7",
+        "size": 2732387
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/7c230ccc47d458aee896815acab9382985940246/Benstore-Installer.zip",
+        "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/7c230ccc47d458aee896815acab9382985940246/Benstore.ipa",
+        "sha256": "246b585e12aa25483e8668fa4d05c5527c28976553fa40e29dc9a1cb35544ec1",
+        "size": 1658792
+      },
+      "patched": true
+    },
+    {
+      "version": "1.22",
+      "build": 23,
+      "date": "2026-11-22T08:48:18-05:00",
+      "notes": "Has a Return to current version button added. Plain Settings rows",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.22.ipa",
+        "sha256": "cde9fc25807430791ae19652242209260c09e5c8d5ac99898566becf9342f433",
+        "size": 2731123
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/6cb0cb16a7481f50fbcba360cf3fc049b4c4a709/Benstore-Installer.zip",
+        "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/6cb0cb16a7481f50fbcba360cf3fc049b4c4a709/Benstore.ipa",
+        "sha256": "b9bfa01d9e30771b20a0b1783037d35edeadc42d4e6fb4e4934dcc4584a8aab5",
+        "size": 1657479
+      },
+      "patched": true
+    },
+    {
+      "version": "1.21",
+      "build": 22,
+      "date": "2026-11-22T08:41:06-05:00",
+      "notes": "Has a Return to current version button added. UI polish",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.21.ipa",
+        "sha256": "767daa9c96701e1b673d06531b111bc08079ffbb16cf798c7022a3d77f6a0df6",
+        "size": 2731906
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/89e7074af93a62f7bbf5d85db7e545c7ec92b20b/Benstore-Installer.zip",
+        "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/89e7074af93a62f7bbf5d85db7e545c7ec92b20b/Benstore.ipa",
+        "sha256": "e7e3c8a47e12ba1e918bde913523d97a24bbd782af876599b6b1bdff1b3473bd",
+        "size": 1657810
+      },
+      "patched": true
+    },
+    {
+      "version": "1.20",
+      "build": 21,
+      "date": "2026-11-22T08:16:36-05:00",
+      "notes": "Has a Return to current version button added. Optional Sources (Browse tab)",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.20.ipa",
+        "sha256": "f78a6a04b37b40439604bbf8b8e1bbe4fcfd81ff53cdc4cf27c01b3f2af51e43",
+        "size": 2717364
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/62740f80f4f9f53ad5afaf0a82fffa25d08e920c/Benstore-Installer.zip",
+        "sha256": "3d9c197a917942dd4dd414228bad5cb6fafc2914f5735507cdce9b1750c654d1"
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/62740f80f4f9f53ad5afaf0a82fffa25d08e920c/Benstore.ipa",
+        "sha256": "c45b68c454e7b8224f7bb704507061cea9e3be76dd9a7a4ac2c7f966f30a0f95",
+        "size": 1643481
+      },
+      "patched": true
+    },
+    {
+      "version": "1.19",
+      "build": 20,
+      "date": "2026-11-22T07:59:58-05:00",
+      "notes": "Has a Return to current version button added. Never leave cellular data off after a self-update",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.19.ipa",
+        "sha256": "d877d5db462776685dfca463447bcfae1ce8ed2afffeab12430bd755091bc717",
+        "size": 2705629
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/b6df7fe05f05734839753a7c43743f5787251319/Benstore-Installer.zip",
+        "sha256": "90815e38c59d8e58ae1030d5f48d951491aa749318efd771b69bd614efc76604"
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/b6df7fe05f05734839753a7c43743f5787251319/Benstore.ipa",
+        "sha256": "503330354c446041c4a7d27edc6c8131f23daae5dd5333b87414354d37b63a5a",
+        "size": 1631713
+      },
+      "patched": true
+    },
+    {
+      "version": "1.18",
+      "build": 19,
+      "date": "2026-11-22T07:56:39-05:00",
+      "notes": "Has a Return to current version button added. App ID tracker",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.18.ipa",
+        "sha256": "548eb1229bfc08b35c24adc28fd641f399e9e8a94e55c2b2a7515865727ba4b3",
+        "size": 2704907
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/f0f0ab35c9a9910ab7692d2c9a5d7bae6589eff8/Benstore-Installer.zip",
+        "sha256": "20cd9703d1ffe883e3df09655857029d100eb244070720032d10c1a6ad060c70"
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/f0f0ab35c9a9910ab7692d2c9a5d7bae6589eff8/Benstore.ipa",
+        "sha256": "9f4e9c8f9601b2c3539a4c4aef71466a67fca233ba5503b1a2fa6bf263621153",
+        "size": 1631006
+      },
+      "patched": true
+    },
+    {
+      "version": "1.17",
+      "build": 18,
+      "date": "2026-11-21T23:51:09-05:00",
+      "notes": "Has a Return to current version button added. Cellular installs via brief data-off (guided or Shortcuts)",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.17.ipa",
+        "sha256": "baafd59f483309189e25e4b92ef798ba824d1d846218c4fa6089bd3df74986da",
+        "size": 2701018
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/6c2ed5abe0cdc1d430745cba7cf280c4ffadf23b/Benstore-Installer.zip",
+        "sha256": "a84bf949d5731d536f3ff6d990cf9f7ca38b0d014104c84c7fb476940750d5e9"
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/6c2ed5abe0cdc1d430745cba7cf280c4ffadf23b/Benstore.ipa",
+        "sha256": "0011a845142fc3eaeaab776a7595c6bce9455c0afb18b867f49481da05504d39",
+        "size": 1627375
+      },
+      "patched": true
+    },
+    {
+      "version": "1.16",
+      "build": 17,
+      "date": "2026-11-21T23:35:58-05:00",
+      "notes": "Has a Return to current version button added. Smaller binaries, update prefetch, safe sign-in, cellular probing",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.16.ipa",
+        "sha256": "9c4b23f805395b1c19409f5f806747d0200e89a5629c302652250858938be1e3",
+        "size": 2697295
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/cc1d84b009f549f4e87fc133e99b42068616704d/Benstore-Installer.zip",
+        "sha256": "6292da7e25349f10ab4f8180b85dddd56b3c158b5811ab1e9a83bcd952a383c0"
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/cc1d84b009f549f4e87fc133e99b42068616704d/Benstore.ipa",
+        "sha256": "bc840198000948241784ca98a4179c5be767936d18e8d456593053ea45c69256",
+        "size": 1622430
+      },
+      "patched": true
+    },
+    {
+      "version": "1.15",
+      "build": 16,
+      "date": "2026-11-21T23:27:23-05:00",
+      "notes": "Has a Return to current version button added. Experimental wording",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.15.ipa",
+        "sha256": "894f9de642dc9365a2a182744a6a546dafa248ec4ed13b0460fe3d5f6ec3ebee",
+        "size": 5687124
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/8a6b13b4e8fc2f25b7bbd5ebe769142c33464547/Benstore-Installer.zip",
+        "sha256": "0d4ba7a862e437deda53544442f5c5d0b594d675bedd63af72d26caba7fcc58f"
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/8a6b13b4e8fc2f25b7bbd5ebe769142c33464547/Benstore.ipa",
+        "sha256": "3ff63c6af68015303f520deafc686d9b000b2e1eb842b70ae0ccc5bb61131899",
+        "size": 4565249
+      },
+      "patched": true
+    },
+    {
+      "version": "1.14",
+      "build": 15,
+      "date": "2026-11-21T23:25:38-05:00",
+      "notes": "Has a Return to current version button added. Experimental cellular installs (pin to VPN interface)",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.14.ipa",
+        "sha256": "fb8f416f60f738d414e340a708a97ee623b3b1806018eb36c12d7a2dfc8a382e",
+        "size": 5687127
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/03acf881f84f2af0d8b21b47c37541ab2600faef/Benstore-Installer.zip",
+        "sha256": "174a15f70e5ae862f099430e4df4406bff9a29c087817791668ad3b8d3cb4a4a"
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/03acf881f84f2af0d8b21b47c37541ab2600faef/Benstore.ipa",
+        "sha256": "974c7db7167d6dfa0416734b1c5ab3f47c52115e0e7993971b5e5f02919063b2",
+        "size": 4564786
+      },
+      "patched": true
+    },
+    {
+      "version": "1.13",
+      "build": 14,
+      "date": "2026-11-21T23:19:19-05:00",
+      "notes": "Has a Return to current version button added. Beta tag on backup IDs; correct message on cellular",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.13.ipa",
+        "sha256": "5de00e36a22e743cc3a6feb87f420d4110d13f34353385249db11363f6e62498",
+        "size": 5684320
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/94c1fcdb0321b4fb7068a90ccf7cb577427df44d/Benstore-Installer.zip",
+        "sha256": "d9cb57dd50d42c40fc250c122933b1fef7b104884655c7a5e1a2d4364680ec83"
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/94c1fcdb0321b4fb7068a90ccf7cb577427df44d/Benstore.ipa",
+        "sha256": "236ca32c012d08589ee672c90c1753b3f2513fc159766714206ccd5304a22e25",
+        "size": 4564186
+      },
+      "patched": true
+    },
+    {
+      "version": "1.12",
+      "build": 13,
+      "date": "2026-11-21T23:13:13-05:00",
+      "notes": "Has a Return to current version button added. Backup Apple IDs",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.12.ipa",
+        "sha256": "67c68182b381270312b8ed7e24086f2d43977cd9b1a33f9b9ec08ce2acf80a01",
+        "size": 5683953
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/a9ce8cd23b3293bf447afc1ca68579c1c6abd2c5/Benstore-Installer.zip",
+        "sha256": "ed281d9737794e7709ed61339b8ab1cf558e6cee47480b9320c771424dec6a41"
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/a9ce8cd23b3293bf447afc1ca68579c1c6abd2c5/Benstore.ipa",
+        "sha256": "c3ede6e77d1d44de57d3a6e6e694ab94b1d1ef0d7296a634dd78c904be1e0e2c",
+        "size": 4564066
+      },
+      "patched": true
+    },
+    {
+      "version": "1.11",
+      "build": 12,
+      "date": "2026-11-21T23:08:28-05:00",
+      "notes": "Has a Return to current version button added. Swap-out picker at the 3-app limit",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.11.ipa",
+        "sha256": "8c79af73f81b0dbbc8436bc12c8b9dce3277d5649ab36ce10737a05952c2395d",
+        "size": 5674810
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/94b91357977442c32b158fc5ab26006db82a1f16/Benstore-Installer.zip",
+        "sha256": "df5ca84ae39b0070b4ac82b30e5c438a5d84ccc9e8eb2c5a38351ac5a7d98942"
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/94b91357977442c32b158fc5ab26006db82a1f16/Benstore.ipa",
+        "sha256": "19baba7a6c1feba2267bb5c7d3ab3f71ee4ca0e3aaa072c33f74edf4c8098a9b",
+        "size": 4557285
+      },
+      "patched": true
+    },
+    {
+      "version": "1.10",
+      "build": 11,
+      "date": "2026-11-21T23:02:19-05:00",
+      "notes": "Has a Return to current version button added. IOS 27 RemotePairing order (verify before setup, one connection)",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.10.ipa",
+        "sha256": "40260f4e434287e377832a8dddec82a8703b5117c6f1759c6507f7530f47421f",
+        "size": 5672083
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/38b90bb971b3d9df7f10686082e9b0cf0b1de024/Benstore-Installer.zip",
+        "sha256": "5a12db1d84813867d4773d62a9c8ab81c1b1e38250eb1ab146e59e0a04f22094"
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/38b90bb971b3d9df7f10686082e9b0cf0b1de024/Benstore.ipa",
+        "sha256": "db4aa5ac0e8844516f2a3344e3de1581f6825f0643a078d224f367e65818b6bf",
+        "size": 4555864
+      },
+      "patched": true
+    },
+    {
+      "version": "1.9",
+      "build": 10,
+      "date": "2026-11-21T22:50:39-05:00",
+      "notes": "Has a Return to current version button added. Fixes from 5-agent review; unique RemotePairing label",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.9.ipa",
+        "sha256": "af277f3bb4bbc969b7a678bafe2c0f1cae7fae6b4f428653943925b732e4bdcb",
+        "size": 5672551
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/2a881b46b8ed93cebe5bed7899114853b1bdda53/Benstore-Installer.zip",
+        "sha256": "863dbe5700281c088173305a87b82d7a08cfa2e0357d84634c4e0be5ce137532"
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/2a881b46b8ed93cebe5bed7899114853b1bdda53/Benstore.ipa",
+        "sha256": "66532c8712c415f019d6446431316d11f91046368c7e227d04a1319c876b6b7a",
+        "size": 4556504
+      },
+      "patched": true
+    },
+    {
+      "version": "1.8",
+      "build": 9,
+      "date": "2026-11-21T22:35:39-05:00",
+      "notes": "Has a Return to current version button added. Idevice debug log for wireless pairing; 60s limit",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.8.ipa",
+        "sha256": "3e681e2e2385258e481d3cd6d4b23b8466865fc58b533e9a7810cd3c718192e2",
+        "size": 5671575
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/c12b60c29760001fb277285285670143becb3959/Benstore-Installer.zip",
+        "sha256": "ea1ed89631daf0ccbcceda748e39bebeb4485a3d857192b0aad17a78745f4ef9"
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/c12b60c29760001fb277285285670143becb3959/Benstore.ipa",
+        "sha256": "0eb91651c6ae8499dd804bdcebd6a0901e5aacaa6875fd3a257a9061fbada50f",
+        "size": 4552770
+      },
+      "patched": true
+    },
+    {
+      "version": "1.7",
+      "build": 8,
+      "date": "2026-11-21T22:24:25-05:00",
+      "notes": "Has a Return to current version button added. Faster re-runs (sign cache, pairing reuse), step timings",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.7.ipa",
+        "sha256": "ee0dc090e6f7d13d2548e59863d318b23ecf5043b9eb33eb0f559590ee7b739a",
+        "size": 5671555
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/4be158e82e90cf29f964e51095aec83408368b58/Benstore-Installer.zip",
+        "sha256": "552c0e464b117692918d4be4fb8f950bcf3339b361bc10e2e27d74bda86d7898"
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/4be158e82e90cf29f964e51095aec83408368b58/Benstore.ipa",
+        "sha256": "4b8b1839050549698b11be0633da146536ca99134988c629b5c83f26bf5959b6",
+        "size": 4553194
+      },
+      "patched": true
+    },
+    {
+      "version": "1.6",
+      "build": 7,
+      "date": "2026-11-21T22:19:40-05:00",
+      "notes": "Has a Return to current version button added. Handshake before RemotePairing; no VPN pairing",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.6.ipa",
+        "sha256": "b5d61c399dd32ac1aa57d2c468bc9a3d02a15a59b1b275eb3d9be0e8de3744bb",
+        "size": 5671319
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/954a2fa87f5734b5f89b6af0c408e0c1c6f18d8c/Benstore-Installer.zip",
+        "sha256": "b3095f05176e5571582d78d6214831ee6cf492a0750719de5ceb83913159d31b"
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/954a2fa87f5734b5f89b6af0c408e0c1c6f18d8c/Benstore.ipa",
+        "sha256": "22cef28101b3b1669dd0a3f7c36964832ce0370f23c73c35e2d547ef48651e3c",
+        "size": 4551525
+      },
+      "patched": true
+    },
+    {
+      "version": "1.5",
+      "build": 6,
+      "date": "2026-11-21T22:09:06-05:00",
+      "notes": "Has a Return to current version button added. Discover RemotePairing port via Bonjour",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.5.ipa",
+        "sha256": "a30013a264047320104feb15376b68b72a2c82ee3eb6a7bec35890e9c6ff7139",
+        "size": 5671385
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/1b690d9d5526d38ee7d2a3aec95cb40f8060abe4/Benstore-Installer.zip",
+        "sha256": "01540052a3063d1c23545c8e1e06a79374047ac798932ee5833ce17ac12f6df5"
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/1b690d9d5526d38ee7d2a3aec95cb40f8060abe4/Benstore.ipa",
+        "sha256": "4e430821912878cbf52c7a46e95051d061cc8ccf4520708e59bf6f5034abf8ac",
+        "size": 4551702
+      },
+      "patched": true
+    },
+    {
+      "version": "1.4",
+      "build": 5,
+      "date": "2026-11-21T21:59:12-05:00",
+      "notes": "Has a Return to current version button added. On-iPhone RemotePairing fallback, no hang after Trust",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.4.ipa",
+        "sha256": "197bf519932c76aa46388404f1ac011c758d0ea122b2f983ad2d0c023d59726d",
+        "size": 5668771
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/5926a238d3f8cf6db24fc27fd3f001cca8bb8d34/Benstore-Installer.zip",
+        "sha256": "58d5da5d5231026563de45511b0ed21311664835350f83b88fc5a51c6c7d1f86"
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/5926a238d3f8cf6db24fc27fd3f001cca8bb8d34/Benstore.ipa",
+        "sha256": "c91cab3b919b12aa2e24693ff11bfee79c45077929a952495c53da7cda4353ac",
+        "size": 4548930
+      },
+      "patched": true
+    },
+    {
+      "version": "1.3",
+      "build": 4,
+      "date": "2026-11-21T21:47:41-05:00",
+      "notes": "Has a Return to current version button added. RemotePairing for iOS 26.4+",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.3.ipa",
+        "sha256": "5633a0e7ba5cbff1d531103a50033f6c5b0e32282e3f293bd3ef409a3c5437e2",
+        "size": 5668377
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/6988af7828455193803588005a0469d3455a31f4/Benstore-Installer.zip",
+        "sha256": "1cba7b73ffb87bde8e48287ea631a1e2a7ee5bcf195f688dec507b6ab1c1f303"
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/6988af7828455193803588005a0469d3455a31f4/Benstore.ipa",
+        "sha256": "ce49fa1be20964f763f774efb20f04b82230d99425e29e3cff9e91e1b717e8ea",
+        "size": 4549085
+      },
+      "patched": true
+    },
+    {
+      "version": "1.2",
+      "build": 3,
+      "date": "2026-11-21T21:35:08-05:00",
+      "notes": "Has a Return to current version button added. Separate iPhone pairing for LocalDevVPN, auto-reconnect",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.2.ipa",
+        "sha256": "2d8386f13df7f7cd32d527ab3a3dab5c50cfd5f33365aa8136f6bbe6b4bc7584",
+        "size": 2246095
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/7cca0fb24b6977d31940ac131efba208b6f87e40/Benstore-Installer.zip",
+        "sha256": "33297702f3866f5f9aa3744fb51e9c20e530894c0744058617c1c79857cf46fc"
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/7cca0fb24b6977d31940ac131efba208b6f87e40/Benstore.ipa",
+        "sha256": "20c8d9e7bf075014c84c168f406c5d70d2c93123a8ac1e5eabadf1d7d1336749",
+        "size": 1185695
+      },
+      "patched": true
+    },
+    {
+      "version": "1.1",
+      "build": 2,
+      "date": "2026-11-21T21:15:57-05:00",
+      "notes": "Has a Return to current version button added. One-tap updates, certificate fixes",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.1.ipa",
+        "sha256": "c96c8458c18bbd3514f9daa28e9c274a72a3f59e543b69e6c345aed7e3e38ed5",
+        "size": 2244463
+      },
+      "mac": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/02fc2eaad9da77307f49b2d31162eb55f4b95a55/Benstore-Installer.zip",
+        "sha256": "009bcf674e31a91084314f31f62698fe6cbb0f54cdba577a1441b52d3d48c951"
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/02fc2eaad9da77307f49b2d31162eb55f4b95a55/Benstore.ipa",
+        "sha256": "39b466e2f021ec7b88cb38a9bcaf5bb1d6af18bef0db66e7a0549ae5f7099237",
+        "size": 1183983
+      },
+      "patched": true
+    },
+    {
+      "version": "1.0",
+      "build": 1,
+      "date": "2026-11-21T19:35:00-05:00",
+      "notes": "Has a Return to current version button added. The first Benstore. Its own installer can't connect on iOS 26.4 and later.",
+      "ios": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/26c45d04a7b3ea7398455c9adf812e2a532c8b3d/returnable/Benstore-1.0.ipa",
+        "sha256": "7f4f46fb39084df5dbed58478e02319c30ca878f421b42fe90dd7f2d484d3673",
+        "size": 1676217
+      },
+      "pure": {
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/fc39d09aa518627d4a21d022848f26593f804f03/pure/Benstore-1.0.ipa",
+        "sha256": "880edab8edb639e7a2aee5d682e17894fc29557a2bc4a9e0508cb50054cbae18",
+        "size": 612979
+      },
+      "patched": true
+    }
+  ],
+  "versionsPage": "https://benjaminsoble91-eng.github.io/benstore/versions.html"
 }
