@@ -1,10 +1,10 @@
 {
-  "version": "1.91",
-  "build": "92/x",
-  "notes": "Liquid Glass for real: Snowstore now tells iOS it's an iOS 26 app, so the system glass design turns on. New main screen: a glass This iPhone card with your slots, Apple ID, Add App and Refresh All; every app is a big glass card with its icon, a days-left bar and its own Refresh button; a new empty state.",
+  "version": "1.92",
+  "build": "93/x",
+  "notes": "Redesigned app sheet: tap an app to get a glass sheet with a big centered icon and name, one row of round actions (Refresh, Park, Crash Log, Update Tweak, Remove) right under it, and glass cards for the details, memory options and app icon.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "afc879de68470c08a705cafa8e7d4101d8812d5378cc4883742c225e12701ffe"
+    "sha256": "2f442f22ef3f360413c8b32a3b61256b4e1a38156be95ec6f0b48d1aef48b678"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "1.92",
+      "build": 93,
+      "date": "2026-12-13T00:54:41-05:00",
+      "notes": "Redesigned app sheet: tap an app to get a glass sheet with a big centered icon and name, one row of round actions (Refresh, Park, Crash Log, Update Tweak, Remove) right under it, and glass cards for the details, memory options and app icon.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "2f442f22ef3f360413c8b32a3b61256b4e1a38156be95ec6f0b48d1aef48b678",
+        "size": 4595363
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
       "version": "1.91",
       "build": 92,
       "date": "2026-12-13T00:51:16-05:00",
       "notes": "Liquid Glass for real: Snowstore now tells iOS it's an iOS 26 app, so the system glass design turns on. New main screen: a glass This iPhone card with your slots, Apple ID, Add App and Refresh All; every app is a big glass card with its icon, a days-left bar and its own Refresh button; a new empty state.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/7bd735c/Benstore.ipa",
         "sha256": "afc879de68470c08a705cafa8e7d4101d8812d5378cc4883742c225e12701ffe",
         "size": 4591048
       },
