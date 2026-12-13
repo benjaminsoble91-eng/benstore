@@ -1,10 +1,10 @@
 {
-  "version": "1.94",
-  "build": "95/x",
-  "notes": "Parked apps get the new sheet too: big icon, name, Parked status, round Bring Back and Delete buttons, and a glass card with the version, data saved and when it was parked.",
+  "version": "1.95",
+  "build": "96/x",
+  "notes": "Tap feedback: cards shrink slightly while you press them and spring back when you let go, so every tap visibly lands, even quick ones that open a sheet.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "5ecbc002cbecedcfeafbe319886749c87a8eead2f675ae1fac84409b7cfc4d78"
+    "sha256": "8da106fe8eec5557e1affe4ef1446ae5a27354361937edf7bb137559dcb4e9f9"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "1.95",
+      "build": 96,
+      "date": "2026-12-13T01:01:50-05:00",
+      "notes": "Tap feedback: cards shrink slightly while you press them and spring back when you let go, so every tap visibly lands, even quick ones that open a sheet.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "8da106fe8eec5557e1affe4ef1446ae5a27354361937edf7bb137559dcb4e9f9",
+        "size": 4606386
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
       "version": "1.94",
       "build": 95,
       "date": "2026-12-13T00:58:16-05:00",
       "notes": "Parked apps get the new sheet too: big icon, name, Parked status, round Bring Back and Delete buttons, and a glass card with the version, data saved and when it was parked.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/f6b5357/Benstore.ipa",
         "sha256": "5ecbc002cbecedcfeafbe319886749c87a8eead2f675ae1fac84409b7cfc4d78",
         "size": 4605599
       },
