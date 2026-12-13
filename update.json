@@ -1,10 +1,10 @@
 {
-  "version": "2.18",
-  "build": "119/x",
-  "notes": "Fix profile-installed icons opening to a black screen - use the app's URL scheme as the WebClip URL instead of about:blank. Covers existing icons on next respring too, and hides the original by default on profile installs (tap Restore Original to put it back).",
+  "version": "2.19",
+  "build": "120/x",
+  "notes": "Near-instant admin-panel notifications. Replaces the 15 s foreground poll with a persistent SSE stream to ntfy.sh so notifications land in under a second when Snowstore is open. Background refresh still fills in when the app is closed.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "ec50cc0c3ca66e9e824db4160f3ee6acfa82fe942eb9edc026367b581be30512"
+    "sha256": "8dce1ac006733c2d4a0d5b8cc7c7d4e5e5645bc8da0914e34e71a8428579f7a6"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "2.19",
+      "build": 120,
+      "date": "2026-12-13T09:57:41-05:00",
+      "notes": "Near-instant admin-panel notifications. Replaces the 15 s foreground poll with a persistent SSE stream to ntfy.sh so notifications land in under a second when Snowstore is open. Background refresh still fills in when the app is closed.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "8dce1ac006733c2d4a0d5b8cc7c7d4e5e5645bc8da0914e34e71a8428579f7a6",
+        "size": 4688242
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
       "version": "2.18",
       "build": 119,
       "date": "2026-12-13T03:36:16-05:00",
       "notes": "Fix profile-installed icons opening to a black screen - use the app's URL scheme as the WebClip URL instead of about:blank. Covers existing icons on next respring too, and hides the original by default on profile installs (tap Restore Original to put it back).",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/a28575e/Benstore.ipa",
         "sha256": "ec50cc0c3ca66e9e824db4160f3ee6acfa82fe942eb9edc026367b581be30512",
         "size": 4688243
       },
