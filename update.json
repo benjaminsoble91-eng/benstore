@@ -1,10 +1,10 @@
 {
-  "version": "2.04",
-  "build": "105/x",
-  "notes": "Icon Theme: clearer 'NAME UNDER THE ICON' field label (yes, that sets the home-screen name), and the respring prompt now says 'Respring to see your new icon' with a Respring Now button marked as the default.",
+  "version": "2.05",
+  "build": "106/x",
+  "notes": "Fix: Icon Theme WebClips use about:blank as their URL instead of snowstore.local, so on iOS builds that open the WebClip's URL alongside the app, you no longer get redirected to a domain.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "c4f704b76bff79cedbea7f49ac21d5bf08e400e4ccb39c846571ec164b06bb34"
+    "sha256": "49ac6aaeed6a856f4a39a8341a3cc561e6413ef506a42822364a9847c20534a1"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "2.05",
+      "build": 106,
+      "date": "2026-12-13T01:58:48-05:00",
+      "notes": "Fix: Icon Theme WebClips use about:blank as their URL instead of snowstore.local, so on iOS builds that open the WebClip's URL alongside the app, you no longer get redirected to a domain.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "49ac6aaeed6a856f4a39a8341a3cc561e6413ef506a42822364a9847c20534a1",
+        "size": 4667087
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
       "version": "2.04",
       "build": 105,
       "date": "2026-12-13T01:56:52-05:00",
       "notes": "Icon Theme: clearer 'NAME UNDER THE ICON' field label (yes, that sets the home-screen name), and the respring prompt now says 'Respring to see your new icon' with a Respring Now button marked as the default.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/f0ced7b/Benstore.ipa",
         "sha256": "c4f704b76bff79cedbea7f49ac21d5bf08e400e4ccb39c846571ec164b06bb34",
         "size": 4667066
       },
