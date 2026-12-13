@@ -1,10 +1,10 @@
 {
-  "version": "1.80",
-  "build": "81/x",
-  "notes": "Remote installs download more reliably: retries on network hiccups, longer timeouts, and the exact reason when a download fails. The admin panel marks uploads that expired after 72 hours.",
+  "version": "1.81",
+  "build": "82/x",
+  "notes": "LiveContainer is built into Benstore: Settings > LiveContainer runs apps inside Benstore without installing them, so they don't use your 3 app slots. Benstore is now open source under AGPL-3.0.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "84240ff6085f2917a680cf6245e6369ea47b74cd973e30a9b8c73256b1bbf16b"
+    "sha256": "939c41365d5be546e0cd3f3267c0a433c184342ff7b6f5944e33c309b28d6d2d"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "1.81",
+      "build": 82,
+      "date": "2026-12-12T22:55:00-05:00",
+      "notes": "LiveContainer is built into Benstore: Settings > LiveContainer runs apps inside Benstore without installing them, so they don't use your 3 app slots. Benstore is now open source under AGPL-3.0.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "939c41365d5be546e0cd3f3267c0a433c184342ff7b6f5944e33c309b28d6d2d",
+        "size": 4474057
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
       "version": "1.80",
       "build": 81,
       "date": "2026-12-12T22:27:00-05:00",
       "notes": "Remote installs download more reliably: retries on network hiccups, longer timeouts, and the exact reason when a download fails. The admin panel marks uploads that expired after 72 hours.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/3dd979c/Benstore.ipa",
         "sha256": "84240ff6085f2917a680cf6245e6369ea47b74cd973e30a9b8c73256b1bbf16b",
         "size": 3973991
       },

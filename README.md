@@ -9,3 +9,7 @@ Both apps check `update.json` here and update themselves with one tap.
 
 **Downgrade:** [all past versions](https://benjaminsoble91-eng.github.io/benstore/versions.html). Open the page in Safari, tap Get, then Share → Benstore. `update.json` → `versions` lists every build with its checksum.
 
+
+## Source and license
+
+Benstore 1.81 and later include [LiveContainer](https://github.com/LiveContainer/LiveContainer) (AGPL-3.0), so Benstore is offered under AGPL-3.0. Source: [source/](https://benjaminsoble91-eng.github.io/benstore/source/)
