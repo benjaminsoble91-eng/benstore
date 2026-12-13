@@ -1,10 +1,10 @@
 {
-  "version": "1.92",
-  "build": "93/x",
-  "notes": "Redesigned app sheet: tap an app to get a glass sheet with a big centered icon and name, one row of round actions (Refresh, Park, Crash Log, Update Tweak, Remove) right under it, and glass cards for the details, memory options and app icon.",
+  "version": "1.93",
+  "build": "94/x",
+  "notes": "The Modded tab is now off by default. Turn it on in Settings > Appearance > Modded Tab. Mod Sources and mod updates keep working either way.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "2f442f22ef3f360413c8b32a3b61256b4e1a38156be95ec6f0b48d1aef48b678"
+    "sha256": "3738bcd8e890e690c537aa62caea4acf55e8eed4e3c9e80137f2f88fabef2fe9"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "1.93",
+      "build": 94,
+      "date": "2026-12-13T00:56:13-05:00",
+      "notes": "The Modded tab is now off by default. Turn it on in Settings > Appearance > Modded Tab. Mod Sources and mod updates keep working either way.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "3738bcd8e890e690c537aa62caea4acf55e8eed4e3c9e80137f2f88fabef2fe9",
+        "size": 4598115
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
       "version": "1.92",
       "build": 93,
       "date": "2026-12-13T00:54:41-05:00",
       "notes": "Redesigned app sheet: tap an app to get a glass sheet with a big centered icon and name, one row of round actions (Refresh, Park, Crash Log, Update Tweak, Remove) right under it, and glass cards for the details, memory options and app icon.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/a7620c5/Benstore.ipa",
         "sha256": "2f442f22ef3f360413c8b32a3b61256b4e1a38156be95ec6f0b48d1aef48b678",
         "size": 4595363
       },
