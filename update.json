@@ -1,10 +1,10 @@
 {
-  "version": "2.15",
-  "build": "116/x",
-  "notes": "Icon Theme look: new glass hero card at the top, large app rows with icons and status pills (Themed, Permanent, Temporary), the picker uses a clean Permanent/Temporary segmented control instead of two switches, and the icon preview gets a soft cyan glow.",
+  "version": "2.16",
+  "build": "117/x",
+  "notes": "Icon Theme: fixes the black-screen bug on profile-installed icons (Snowstore now patches each installed WebClip to launch the target app instead of Safari about:blank) and adds a Keep original icon toggle in the picker, so you can rename an app without replacing its icon.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "8d75d0c8ed17c1c3af1157fcb6092c72275e4d2c55a6ed8aeff4ae22f6eaea5c"
+    "sha256": "27145d4808d2734f5a3ad33b21b0eeac2050165d145dcb5661d57827cbcbc2d7"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "2.16",
+      "build": 117,
+      "date": "2026-12-13T03:22:40-05:00",
+      "notes": "Icon Theme: fixes the black-screen bug on profile-installed icons (Snowstore now patches each installed WebClip to launch the target app instead of Safari about:blank) and adds a Keep original icon toggle in the picker, so you can rename an app without replacing its icon.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "27145d4808d2734f5a3ad33b21b0eeac2050165d145dcb5661d57827cbcbc2d7",
+        "size": 4687420
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
       "version": "2.15",
       "build": 116,
       "date": "2026-12-13T03:13:34-05:00",
       "notes": "Icon Theme look: new glass hero card at the top, large app rows with icons and status pills (Themed, Permanent, Temporary), the picker uses a clean Permanent/Temporary segmented control instead of two switches, and the icon preview gets a soft cyan glow.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/fbad8db/Benstore.ipa",
         "sha256": "8d75d0c8ed17c1c3af1157fcb6092c72275e4d2c55a6ed8aeff4ae22f6eaea5c",
         "size": 4684993
       },
