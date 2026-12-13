@@ -1,0 +1,232 @@
+diff --git a/Benstore-2.22-source/base-1.46/ios/App.m b/Benstore-2.22-source/base-1.46/ios/App.m
+index 9a39659..2f90f23 100644
+--- a/Benstore-2.22-source/base-1.46/ios/App.m
++++ b/Benstore-2.22-source/base-1.46/ios/App.m
+@@ -1,4 +1,5 @@
+ // Benstore (iOS) — UI
++#import <arpa/inet.h>
+ #import <UIKit/UIKit.h>
+ #import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
+ #import "BSStore.h"
+@@ -7,6 +8,8 @@
+ 
+ static UIColor *Accent(void) { return [UIColor colorWithRed:1.0 green:0.58 blue:0.16 alpha:1]; }
+ static NSString *const BSChanged = @"BSChanged";
++#define BS_RELAY_GUIDE @"https://github.com/benjaminsoble91-eng/benstore/blob/main/no-vpn/README.md"
++static void OpenRelayGuide(void) { [UIApplication.sharedApplication openURL:[NSURL URLWithString:BS_RELAY_GUIDE] options:@{} completionHandler:nil]; }
+ static void OpenLocalDevVPN(void) {
+   [UIApplication.sharedApplication openURL:[NSURL URLWithString:@"localdevvpn://"] options:@{} completionHandler:^(BOOL ok) {
+     if (!ok) [UIApplication.sharedApplication openURL:[NSURL URLWithString:@"itms-apps://search.itunes.apple.com/WebObjects/MZSearch.woa/wa/search?media=software&term=LocalDevVPN"] options:@{} completionHandler:nil];
+@@ -366,7 +369,9 @@ static UIView *SlotCard(NSString *title, NSString *who, NSInteger used, UIColor
+   UIProgressView *prog = [[UIProgressView alloc] initWithProgressViewStyle:UIProgressViewStyleDefault]; prog.progress = doneCount / 3.0; prog.progressTintColor = Accent();
+   UIView *r1 = [self setupRow:@"Paired with your Mac" done:p detail:p ? @"Pairing file installed" : @"Run Benstore Installer on your Mac with this iPhone plugged in." button:@"How?" action:@selector(howPair)];
+   UIView *r2 = [self setupRow:@"Signed in" done:a detail:a ? s.appleID : @"Use any Apple ID. Free works." button:@"Sign in" action:@selector(goSignIn)];
+-  UIView *r3 = [self setupRow:@"LocalDevVPN connected" done:v detail:v ? (!s.onWiFi ? @"Reachable on cellular (Experimental)" : @"Benstore can install apps by itself")
++  UIView *r3 = s.noVPN
++    ? [self setupRow:@"Network relay reachable" done:v detail:v ? @"No-VPN mode: Benstore can install apps by itself" : (!s.onWiFi ? @"No-VPN mode needs your home Wi-Fi." : [NSString stringWithFormat:@"Start bsrelay on your Mac (or sidestore-vpn) and route %@ to it.", s.deviceAddress]) button:@"How?" action:@selector(openRelayGuide)]
++    : [self setupRow:@"LocalDevVPN connected" done:v detail:v ? (!s.onWiFi ? @"Reachable on cellular (Experimental)" : @"Benstore can install apps by itself")
+                      : (!s.onWiFi ? (s.cellularInstalls ? @"On cellular: Benstore will ask you to turn data off for a few seconds (Experimental)." : @"Needs Wi-Fi: iOS blocks it on cellular data.") : @"Free on the App Store. Open it and tap Connect.") button:@"Open" action:@selector(openVPN)];
+   UIStackView *st = [[UIStackView alloc] initWithArrangedSubviews:@[h, sub, prog, r1, r2, r3]]; st.axis = UILayoutConstraintAxisVertical; st.spacing = 14;
+   [st setCustomSpacing:4 afterView:h]; [st setCustomSpacing:10 afterView:sub]; [st setCustomSpacing:18 afterView:prog];
+@@ -420,6 +425,7 @@ static UIView *SlotCard(NSString *title, NSString *who, NSInteger used, UIColor
+ - (void)goSignIn { UINavigationController *n = self.tabBarController.viewControllers.lastObject; self.tabBarController.selectedViewController = n;
+   if ([n.viewControllers.firstObject respondsToSelector:@selector(signIn)]) [n.viewControllers.firstObject performSelector:@selector(signIn)]; }
+ - (void)openVPN { OpenLocalDevVPN(); }
++- (void)openRelayGuide { OpenRelayGuide(); }
+ - (void)changed { [self updateSetupCard]; [self.tableView reloadData]; }
+ - (void)changedSoon {   // log lines fire this a lot during installs: redraw at most ~6x a second
+   [NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(changed) object:nil];
+@@ -913,9 +919,9 @@ static UIImage *SettingsIcon(NSString *symbol, UIColor *bg) {
+ - (NSInteger)numberOfSectionsInTableView:(UITableView *)t { return 7; }
+ - (NSInteger)tableView:(UITableView *)t numberOfRowsInSection:(NSInteger)s {
+   s = [self map:s]; if (s == SEC_BACKUP) { NSUInteger n = BSStore.shared.backupAppleIDs.count; return n + 1 + (n ? 1 : 0); }   // backups, [auto switch], Add
+-  switch (s) { case 0: return BSStore.shared.signedIn ? 4 : 1; case 1: return 4; case 2: return 1; case 3: return 1; case 4: return BSStore.shared.cellularInstalls ? 5 : 3; default: return 4; }
++  switch (s) { case 0: return BSStore.shared.signedIn ? 4 : 1; case 1: return 4; case 2: return BSStore.shared.noVPN ? 3 : 2; case 3: return 1; case 4: return BSStore.shared.cellularInstalls ? 5 : 3; default: return 4; }
+ }
+-- (NSString *)tableView:(UITableView *)t titleForHeaderInSection:(NSInteger)s { s = [self map:s]; if (s == SEC_BACKUP) return @"Backup Apple IDs (Beta)"; return @[@"Apple ID", @"This iPhone", @"Loopback VPN", @"Appearance", @"Advanced", @"Benstore"][s]; }
++- (NSString *)tableView:(UITableView *)t titleForHeaderInSection:(NSInteger)s { s = [self map:s]; if (s == SEC_BACKUP) return @"Backup Apple IDs (Beta)"; return @[@"Apple ID", @"This iPhone", @"Connection", @"Appearance", @"Advanced", @"Benstore"][s]; }
+ - (NSString *)tableView:(UITableView *)t titleForFooterInSection:(NSInteger)s {
+   s = [self map:s];
+   if (s == SEC_BACKUP) return @"Each Apple ID can create 10 new App IDs a week. When the one in use runs out, Benstore switches to another automatically. Turn on Use Backup Apple ID to sign new installs with your backup first and keep your main one free. Backups don't add app slots: iOS allows 3 free-ID apps per iPhone in total. Tap one to remove it.";
+@@ -923,7 +929,9 @@ static UIImage *SettingsIcon(NSString *symbol, UIColor *bg) {
+   if (s == 1) return @"The pairing file and certificate are put here by Benstore Installer on your Mac. If they're missing, run it again.";
+   if (s == 5) return [NSString stringWithFormat:@"Updates come from %@. Updating keeps your apps, sign-in and settings. Sources adds a Browse tab for installing apps from AltStore-style sources.", [NSURL URLWithString:BSStore.shared.updateURL].host ?: BSStore.shared.updateURL];
+   if (s == 4) return @"Cellular installs (Experimental): on cellular, Benstore turns data off for a few seconds during the install (you toggle it, or your Shortcuts do).";
+-  if (s == 2) return @"Benstore installs apps by talking to this iPhone through a local VPN loop (nothing leaves your phone). Install LocalDevVPN from the App Store and connect it before installing or refreshing.";
++  if (s == 2) return BSStore.shared.noVPN
++    ? [NSString stringWithFormat:@"No-VPN mode: a relay on your Wi-Fi network (bsrelay on your Mac, or sidestore-vpn on Linux/your router) loops %@ back to this iPhone, so no VPN app is needed. Works on that Wi-Fi only. Turn it off to go back to LocalDevVPN.", BSStore.shared.deviceAddress]
++    : @"Benstore installs apps by talking to this iPhone through a local VPN loop (nothing leaves your phone). Install LocalDevVPN from the App Store and connect it before installing or refreshing. No VPN app? Turn on No-VPN mode and run the relay on your Wi-Fi network instead.";
+   return nil;
+ }
+ - (UITableViewCell *)cell:(NSString *)title detail:(NSString *)d { UITableViewCell *c = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:nil];
+@@ -956,7 +964,17 @@ static UIImage *SettingsIcon(NSString *symbol, UIColor *bg) {
+       else if (ip.row == 2) c = [self cell:@"UDID" detail:s.udid ?: @"—"];
+       else { c = [self cell:@"Test Connection" detail:nil]; c.textLabel.textColor = Accent(); }
+       break;
+-    case 2: c = [self cell:@"Get LocalDevVPN" detail:@"App Store"]; c.textLabel.textColor = Accent(); break;
++    case 2:
++      if (ip.row == 0) {
++        c = [self cell:@"No-VPN mode (Wi-Fi relay)" detail:nil]; c.detailTextLabel.text = nil; c.textLabel.adjustsFontSizeToFitWidth = YES;
++        UISwitch *sw = [UISwitch new]; sw.on = s.noVPN; sw.onTintColor = Accent();
++        [sw addTarget:self action:@selector(toggleNoVPN:) forControlEvents:UIControlEventValueChanged];
++        c.accessoryView = sw; c.selectionStyle = UITableViewCellSelectionStyleNone;
++      }
++      else if (!s.noVPN) { c = [self cell:@"Get LocalDevVPN" detail:@"App Store"]; c.textLabel.textColor = Accent(); }
++      else if (ip.row == 1) { c = [self cell:@"Relay Address" detail:s.deviceAddress]; c.accessoryType = UITableViewCellAccessoryDisclosureIndicator; }
++      else { c = [self cell:@"Relay Setup" detail:@"Guide"]; c.textLabel.textColor = Accent(); }
++      break;
+     case 3: {
+       c = [self cell:@"App Icon" detail:CurrentIconLabel()]; c.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+       NSString *cur = UIApplication.sharedApplication.alternateIconName;
+@@ -998,7 +1016,7 @@ static UIImage *SettingsIcon(NSString *symbol, UIColor *bg) {
+     case 0: if (!s.signedIn) return @[@"person.crop.circle.fill", blue];
+       return @[@[@"person.crop.circle.fill", blue], @[@"person.2.fill", UIColor.systemIndigoColor], @[@"list.bullet.rectangle.fill", UIColor.systemTealColor], @[@"arrow.right.square.fill", UIColor.systemRedColor]][MIN(row, 3)];
+     case 1: return @[@[@"link", green], @[@"checkmark.seal.fill", green], @[@"number", gray], @[@"bolt.horizontal.fill", Accent()]][MIN(row, 3)];
+-    case 2: return @[@"network", blue];
++    case 2: return @[@[@"wifi", green], @[@"network", blue], @[@"questionmark.circle.fill", blue]][MIN(row, 2)];
+     case 4: return @[@[@"server.rack", gray], @[@"doc.text.fill", gray], @[@"antenna.radiowaves.left.and.right", green], @[@"square.stack.3d.up.fill", UIColor.systemPinkColor], @[@"square.stack.3d.up.fill", UIColor.systemPinkColor]][MIN(row, 4)];
+     case 5: return @[@[@"info.circle.fill", Accent()], @[@"arrow.down.circle.fill", blue], @[@"link", gray], @[@"bag.fill", Accent()]][MIN(row, 3)];
+   }
+@@ -1017,7 +1035,10 @@ static UIImage *SettingsIcon(NSString *symbol, UIColor *bg) {
+     p.delegate = self; [self presentViewController:p animated:YES completion:nil];
+   }
+   else if (sec == 1 && ip.row == 3) [s testConnection];
+-  else if (sec == 2) [UIApplication.sharedApplication openURL:[NSURL URLWithString:@"itms-apps://search.itunes.apple.com/WebObjects/MZSearch.woa/wa/search?media=software&term=LocalDevVPN"] options:@{} completionHandler:nil];
++  else if (sec == 2 && ip.row == 0) return;                // the switch row
++  else if (sec == 2 && !s.noVPN) [UIApplication.sharedApplication openURL:[NSURL URLWithString:@"itms-apps://search.itunes.apple.com/WebObjects/MZSearch.woa/wa/search?media=software&term=LocalDevVPN"] options:@{} completionHandler:nil];
++  else if (sec == 2 && ip.row == 1) [self editRelayAddress];
++  else if (sec == 2) OpenRelayGuide();
+   else if (sec == 3) [self.navigationController pushViewController:[BSIconPickerVC new] animated:YES];
+   else if (sec == 4 && ip.row == 0) [self editAnisette];
+   else if (sec == 4 && ip.row == 1) [self.navigationController pushViewController:[BSLogVC new] animated:YES];
+@@ -1048,6 +1069,21 @@ static UIImage *SettingsIcon(NSString *symbol, UIColor *bg) {
+   [NSUserDefaults.standardUserDefaults setBool:sw.on forKey:@"SourcesEnabled"];
+   [NSNotificationCenter.defaultCenter postNotificationName:BSSourcesChanged object:nil];
+ }
++- (void)toggleNoVPN:(UISwitch *)sw {
++  BSStore.shared.noVPN = sw.on; [self.tableView reloadData];
++  [BSStore.shared checkVPN:^(BOOL ok) { [self.tableView reloadData]; }];
++  if (sw.on) [(BSTabs *)self.tabBarController alert:@"No-VPN mode" text:[NSString stringWithFormat:@"Benstore will reach this iPhone through a relay on your Wi-Fi network instead of LocalDevVPN. Run bsrelay on your Mac (or sidestore-vpn on a Linux box or your router) and make %@ route to it. Tap Relay Setup for the steps.", BSStore.shared.deviceAddress]];
++}
++- (void)editRelayAddress {
++  UIAlertController *a = [UIAlertController alertControllerWithTitle:@"Relay Address" message:@"The address the relay loops back to this iPhone. Leave 10.7.0.1 unless you set bsrelay up with another one." preferredStyle:UIAlertControllerStyleAlert];
++  [a addTextFieldWithConfigurationHandler:^(UITextField *f) { f.text = BSStore.shared.deviceAddress; f.placeholder = @"10.7.0.1"; f.keyboardType = UIKeyboardTypeDecimalPad; }];
++  [a addAction:[UIAlertAction actionWithTitle:@"Reset" style:UIAlertActionStyleDestructive handler:^(id x) { BSStore.shared.deviceAddress = @""; [self.tableView reloadData]; }]];
++  [a addAction:[UIAlertAction actionWithTitle:@"Save" style:UIAlertActionStyleDefault handler:^(id x) {
++    NSString *v = [a.textFields[0].text stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceCharacterSet]; struct in_addr ia;
++    if (v.length && inet_pton(AF_INET, v.UTF8String, &ia) != 1) { [(BSTabs *)self.tabBarController alert:@"Relay Address" text:@"That isn't an IPv4 address."]; return; }
++    BSStore.shared.deviceAddress = v; [self.tableView reloadData]; }]];
++  [self presentViewController:a animated:YES completion:nil];
++}
+ - (void)toggleCellular:(UISwitch *)sw {
+   BSStore.shared.cellularInstalls = sw.on; [self.tableView reloadData];
+   if (sw.on) [(BSTabs *)self.tabBarController alert:@"Cellular installs (Experimental)" text:@"With Wi-Fi off, iOS only allows installs when there's no network at all. So on cellular, Benstore signs the app first, then asks you to turn off Cellular Data for a few seconds while it installs. Optional: add Shortcuts below to do the toggling for you."];
+diff --git a/Benstore-2.22-source/base-1.46/ios/BSStore.h b/Benstore-2.22-source/base-1.46/ios/BSStore.h
+index 3d4d8fd..869ac1e 100644
+--- a/Benstore-2.22-source/base-1.46/ios/BSStore.h
++++ b/Benstore-2.22-source/base-1.46/ios/BSStore.h
+@@ -30,6 +30,7 @@ NS_ASSUME_NONNULL_BEGIN
+ @property (readonly) NSString *docs;          // private state dir (Library/Application Support/Benstore)
+ @property (readonly) BOOL vpnConnected;        // last known LocalDevVPN state
+ @property (readonly) BOOL onWiFi;
++@property BOOL noVPN;                         // No-VPN mode: a relay on the Wi-Fi network (bsrelay / sidestore-vpn) reflects deviceAddress back to this iPhone, so LocalDevVPN isn't needed
+ @property BOOL cellularInstalls;              // Experimental: on cellular, briefly turn cellular data off for the install step
+ @property NSString *cellOffShortcut, *cellOnShortcut;
+ @property BOOL selfInstalling;                // Benstore is installing over itself (it will be closed)
+diff --git a/Benstore-2.22-source/base-1.46/ios/BSStore.m b/Benstore-2.22-source/base-1.46/ios/BSStore.m
+index 155de7d..d377489 100644
+--- a/Benstore-2.22-source/base-1.46/ios/BSStore.m
++++ b/Benstore-2.22-source/base-1.46/ios/BSStore.m
+@@ -302,7 +302,7 @@ static BOOL quick_reach(const char *host, int port, int ms) {
+ }
+ - (void)checkVPN:(void (^)(BOOL))done {
+   if (self.busy) { if (done) done(self.vpnConnected); return; }      // don't disturb a running install
+-  NSString *host = self.deviceAddress; BOOL cellExp = self.cellularInstalls && !OnWiFi();
++  NSString *host = self.deviceAddress; BOOL cellExp = self.cellularInstalls && !OnWiFi() && !self.noVPN;
+   if (!cellExp) [self applyCellularPin];
+   dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+     BOOL ok = cellExp ? NO : quick_reach(host.UTF8String, [self probePort], 800);
+@@ -358,6 +358,11 @@ static BOOL OnCellularData(void) {   // a cellular interface (pdp_ip*) is up wit
+   [NSUserDefaults.standardUserDefaults removeObjectForKey:@"CellularDataOffPending"];
+   if (self.cellOnShortcut.length) { sl_log("Cellular installs (Experimental): running Shortcut '%s'", self.cellOnShortcut.UTF8String); [self runShortcut:self.cellOnShortcut]; }
+ }
++// No-VPN mode: instead of LocalDevVPN, a relay on the local network (tools/no-vpn/bsrelay or xddxdd/sidestore-vpn) swaps the
++// source/destination of packets sent to deviceAddress (10.7.0.1 by default) and sends them back, so this iPhone's pairing
++// service sees a connection arriving over Wi-Fi from 10.7.0.1, the same trick the VPN plays, done one hop away.
++- (BOOL)noVPN { return [NSUserDefaults.standardUserDefaults boolForKey:@"NoVPNMode"]; }
++- (void)setNoVPN:(BOOL)on { [NSUserDefaults.standardUserDefaults setBool:on forKey:@"NoVPNMode"]; }
+ - (BOOL)cellularInstalls { return [NSUserDefaults.standardUserDefaults boolForKey:@"CellularInstalls"]; }
+ - (void)setCellularInstalls:(BOOL)on { [NSUserDefaults.standardUserDefaults setBool:on forKey:@"CellularInstalls"]; }
+ // experiment: on cellular, pin connections to the iPhone onto LocalDevVPN's interface (returns YES if it's active)
+@@ -370,6 +375,12 @@ static BOOL OnCellularData(void) {   // a cellular interface (pdp_ip*) is up wit
+ }
+ - (BOOL)waitForVPN {
+   int port = [self probePort];
++  if (self.noVPN) {   // No-VPN mode: nothing to connect on the phone; the relay is either answering or it isn't
++    const char *h = self.deviceAddress.UTF8String;
++    BOOL ok = OnWiFi() && (quick_reach(h, port, 1500) || quick_reach(h, port, 3000));
++    if (!ok) sl_log("No-VPN mode: no answer from %s:%d through the network relay", h, port);
++    self.vpnConnected = ok; return ok;
++  }
+   BOOL pinned = [self applyCellularPin];
+   if (!OnWiFi() && !pinned) { BOOL ok = quick_reach(self.deviceAddress.UTF8String, port, 1500); self.vpnConnected = ok; return ok; }   // cellular: no point asking to connect the VPN
+   if (quick_reach(self.deviceAddress.UTF8String, port, 800)) { self.vpnConnected = YES; return YES; }
+@@ -419,7 +430,7 @@ static void rp_save(const void *d, size_t n, void *ctx) {
+   c->dev.open = sl_tcp_open; c->dev.open_ctx = (void *)strdup(self.deviceAddress.UTF8String);
+   const char *u = sl_dict_str(c->dev.pair_record, "UDID"); if (u) snprintf(c->dev.udid, sizeof c->dev.udid, "%s", u);
+   NSString *host = self.deviceAddress;
+-  BOOL cellExp = self.cellularInstalls && !OnWiFi();
++  BOOL cellExp = self.cellularInstalls && !OnWiFi() && !self.noVPN;   // the relay lives on Wi-Fi: no cellular trick in No-VPN mode
+   // iOS 17+: RemotePairing tunnel (required on iOS 26.4+, where lockdown over LocalDevVPN is blocked)
+   if (NSProcessInfo.processInfo.operatingSystemVersion.majorVersion >= 17) {
+     NSData *rp = [NSData dataWithContentsOfFile:[self path:@"rpPairing.plist"]];
+@@ -432,6 +443,7 @@ static void rp_save(const void *d, size_t n, void *ctx) {
+     c->deferred = 1; return nil;
+   }
+   if (![self waitForVPN]) {
++    if (self.noVPN) return [self noVPNHelp];
+     if (!OnWiFi() && self.cellularInstalls) return @"Cellular installs (Experimental) couldn't reach this iPhone through LocalDevVPN on cellular. Make sure LocalDevVPN is connected, or connect to Wi-Fi. (Settings → Logs has details.)";
+     if (!OnWiFi()) return @"You're on cellular data. iOS doesn't let LocalDevVPN reach this iPhone while cellular data is in use, so installing needs Wi-Fi. You can also try Settings → Advanced → Cellular installs (Experimental).";
+     return @"Benstore needs LocalDevVPN connected to install apps. Open LocalDevVPN, tap Connect, then try again.";
+@@ -444,9 +456,14 @@ static void rp_save(const void *d, size_t n, void *ctx) {
+     int port = [self findRemotePairingPort];
+     if (port > 0 && port != was) { sl_device_close(&c->dev); sl_rp_set_port(&c->dev, (uint16_t)port); failed = sl_device_connect(&c->dev); }
+   }
+-  if (failed) return [S(sl_err()) stringByAppendingString:@"\n\nMake sure LocalDevVPN is installed and connected (green), then try again."];
++  if (failed) return [S(sl_err()) stringByAppendingString:self.noVPN ? @"\n\nNo-VPN mode: make sure the relay (bsrelay or sidestore-vpn) is running on your network, then try again."
++                                                                  : @"\n\nMake sure LocalDevVPN is installed and connected (green), then try again."];
+   c->connected = 1; [self noteDeviceApps:c]; return nil;
+ }
++- (NSString *)noVPNHelp {
++  if (!OnWiFi()) return @"No-VPN mode needs Wi-Fi: the relay that loops the connection back to this iPhone runs on your home network. Connect to that Wi-Fi, or turn No-VPN mode off (Settings → Connection) to use LocalDevVPN.";
++  return [NSString stringWithFormat:@"No-VPN mode: nothing answered at %@. Make sure bsrelay (or sidestore-vpn) is running on a computer on this Wi-Fi network and your router sends %@ to it (see Settings → Connection → Relay setup). Or turn No-VPN mode off to use LocalDevVPN.", self.deviceAddress, self.deviceAddress];
++}
+ // Apps on this iPhone signed with the main Apple ID's team that Benstore didn't install (e.g. an old SideStore).
+ // iOS counts them toward the 3-app limit, so the slot meter has to as well.
+ - (void)noteDeviceApps:(ctx_t *)c {
+@@ -720,7 +737,7 @@ static NSData *IconPNG(UIImage *img, CGFloat px) {   // square, opaque (iOS show
+     sl_log("Connection hiccup (%s) — reconnecting and retrying (%d/3)", e.UTF8String, t + 1);
+     [self status:@"Connection dropped for a moment — reconnecting" progress:0];
+     sl_device_close(&c->dev); usleep(800000);
+-    if (![self waitForVPN]) return @"LocalDevVPN disconnected. Open LocalDevVPN, tap Connect, then try again.";
++    if (![self waitForVPN]) return self.noVPN ? [self noVPNHelp] : @"LocalDevVPN disconnected. Open LocalDevVPN, tap Connect, then try again.";
+     if (sl_device_connect(&c->dev)) return [self onPhone:S(sl_err())];
+   }
+   if (app) { app.bundleID = S(obid); app.name = S(name); app.version = S(ver);
+@@ -731,6 +748,7 @@ static NSData *IconPNG(UIImage *img, CGFloat px) {   // square, opaque (iOS show
+ - (NSString *)onPhone:(NSString *)e {
+   if ([e containsString:@"connection to device lost"] || [e containsString:@"AFC send failed"] || [e containsString:@"AFC receive failed"] ||
+       [e containsString:@"couldn't connect to com.apple"] || [e containsString:@"can't reach the iPhone"] || [e containsString:@"iPhone isn't connected"] || [e containsString:@"timed out"])
++    if (self.noVPN) return [NSString stringWithFormat:@"Lost the connection through the network relay a few times in a row. Stay on the same Wi-Fi, keep Benstore open until it finishes, and try again.\n\n(%@)", e];
+     return [NSString stringWithFormat:@"Lost the LocalDevVPN connection a few times in a row. Make sure LocalDevVPN shows Connected, keep Benstore open until it finishes, and try again.\n\n(%@)", e];
+   return e;
+ }
+@@ -1256,7 +1274,7 @@ static NSString *SHA256Hex(NSString *path) {
+       plist_t v; NSString *ver = UIDevice.currentDevice.systemVersion, *nm = UIDevice.currentDevice.name;   // it's this iPhone
+       if (!sl_device_value(&c.dev, NULL, "ProductVersion", &v)) { ver = S(plist_get_string_ptr(v, NULL) ?: "?"); plist_free(v); }
+       if (!sl_device_value(&c.dev, NULL, "DeviceName", &v)) { nm = S(plist_get_string_ptr(v, NULL) ?: "iPhone"); plist_free(v); }
+-      *msg = [NSString stringWithFormat:@"Connected to %@ (iOS %@) ✓\nLocalDevVPN and the pairing are working.", nm, ver];
++      *msg = [NSString stringWithFormat:@"Connected to %@ (iOS %@) ✓\n%@ and the pairing are working.", nm, ver, self.noVPN ? @"The network relay (No-VPN mode)" : @"LocalDevVPN"];
+     }
+     [self cleanup:&c]; return err;
+   }];
