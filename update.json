@@ -1,10 +1,10 @@
 {
-  "version": "2.13",
-  "build": "114/x",
-  "notes": "Icon Theme: diagnostic. On every Snowstore launch, Snowstore checks each themed WebClip's files before touching them and shows a line under the Themed section with what it found (intact / emptied / deleted / changed). After a reboot this tells us whether iOS is deleting the files or keeping them, which decides the next fix.",
+  "version": "2.14",
+  "build": "115/x",
+  "notes": "Icon Theme: tries to prevent iOS from deleting hotd0g-installed WebClips on boot by marking them IsManaged + ProfileIdentifier (mimicking MDM-installed WebClips, which iOS keeps). Diagnostic now names the specific apps that survived or were deleted so we can see what's working.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "6886a5e7250430062d2f0ab134708d401261e519411676feddd5dba9e436019b"
+    "sha256": "a63fbbdff496df8283e7ec9554305fa75ade5b90840d4f325c5231d0c20119f7"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "2.14",
+      "build": 115,
+      "date": "2026-12-13T03:01:08-05:00",
+      "notes": "Icon Theme: tries to prevent iOS from deleting hotd0g-installed WebClips on boot by marking them IsManaged + ProfileIdentifier (mimicking MDM-installed WebClips, which iOS keeps). Diagnostic now names the specific apps that survived or were deleted so we can see what's working.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "a63fbbdff496df8283e7ec9554305fa75ade5b90840d4f325c5231d0c20119f7",
+        "size": 4679602
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
       "version": "2.13",
       "build": 114,
       "date": "2026-12-13T02:55:24-05:00",
       "notes": "Icon Theme: diagnostic. On every Snowstore launch, Snowstore checks each themed WebClip's files before touching them and shows a line under the Themed section with what it found (intact / emptied / deleted / changed). After a reboot this tells us whether iOS is deleting the files or keeping them, which decides the next fix.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/a5b2a11/Benstore.ipa",
         "sha256": "6886a5e7250430062d2f0ab134708d401261e519411676feddd5dba9e436019b",
         "size": 4679313
       },
