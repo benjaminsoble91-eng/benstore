@@ -1,10 +1,10 @@
 {
-  "version": "2.07",
-  "build": "108/x",
-  "notes": "Icon Theme: tapping an already-themed app in the Themed section opens the picker with the current icon and name preloaded, plus a red Restore Original Icon button at the bottom.",
+  "version": "2.08",
+  "build": "109/x",
+  "notes": "Icon Theme: tries harder to keep icons through reboots. The icon PNG is now embedded in Info.plist (what MDM-installed WebClips use, so iOS caches it in its icon database), and icon.png / icon@2x.png / icon@3x.png / icon-precomposed.png are all written so HiDPI resolution always finds something. Re-apply any icons that went blank.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "766cda420bb533dc597832ade83e98eb6c0c36a74092a970e9f6e80b5112b62b"
+    "sha256": "06bb734b4ae4e2fc33baf15370f8840a0b7e7cb1f78cefcba5264eeac610e789"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "2.08",
+      "build": 109,
+      "date": "2026-12-13T02:20:52-05:00",
+      "notes": "Icon Theme: tries harder to keep icons through reboots. The icon PNG is now embedded in Info.plist (what MDM-installed WebClips use, so iOS caches it in its icon database), and icon.png / icon@2x.png / icon@3x.png / icon-precomposed.png are all written so HiDPI resolution always finds something. Re-apply any icons that went blank.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "06bb734b4ae4e2fc33baf15370f8840a0b7e7cb1f78cefcba5264eeac610e789",
+        "size": 4670322
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
       "version": "2.07",
       "build": 108,
       "date": "2026-12-13T02:07:16-05:00",
       "notes": "Icon Theme: tapping an already-themed app in the Themed section opens the picker with the current icon and name preloaded, plus a red Restore Original Icon button at the bottom.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/6d565a4/Benstore.ipa",
         "sha256": "766cda420bb533dc597832ade83e98eb6c0c36a74092a970e9f6e80b5112b62b",
         "size": 4670121
       },
