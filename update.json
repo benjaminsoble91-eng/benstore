@@ -1,10 +1,10 @@
 {
-  "version": "2.01",
-  "build": "102/x",
-  "notes": "Icon Theme: Settings > Icon Theme lets you set a custom icon for any app on your home screen. Snowstore reads the home screen with the hotd0g sandbox escape, writes a WebClip pointing at the app, then swaps the WebClip into the original's spot in SpringBoard's IconState so the real app moves to the App Library. A respring button is built in. Based on Facet (GPL-3.0) and hotd0g (Simon M\u00fcnch, GPL-3.0); Snowstore stays AGPL-3.0.",
+  "version": "2.02",
+  "build": "103/x",
+  "notes": "Fix: Icon Theme now actually creates the WebClips folder (and the per-icon .webclip folder) before writing, and reports the real mkdir error if it fails. 2.01 would hit 'No such file or directory' when WebClips didn't exist yet on your iPhone.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "f4d48f5c1c7f19991f0d9947e053e8cbc5f1b4afc71d07fd2b8ccab303c8fbbc"
+    "sha256": "c3193b1e3a8395b0d9d37c124d06cc9d0d6c2136ea05a019cfc29f4b78aab9b0"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "2.02",
+      "build": 103,
+      "date": "2026-12-13T01:50:14-05:00",
+      "notes": "Fix: Icon Theme now actually creates the WebClips folder (and the per-icon .webclip folder) before writing, and reports the real mkdir error if it fails. 2.01 would hit 'No such file or directory' when WebClips didn't exist yet on your iPhone.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "c3193b1e3a8395b0d9d37c124d06cc9d0d6c2136ea05a019cfc29f4b78aab9b0",
+        "size": 4666571
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
       "version": "2.01",
       "build": 102,
       "date": "2026-12-13T01:47:40-05:00",
       "notes": "Icon Theme: Settings > Icon Theme lets you set a custom icon for any app on your home screen. Snowstore reads the home screen with the hotd0g sandbox escape, writes a WebClip pointing at the app, then swaps the WebClip into the original's spot in SpringBoard's IconState so the real app moves to the App Library. A respring button is built in. Based on Facet (GPL-3.0) and hotd0g (Simon M\u00fcnch, GPL-3.0); Snowstore stays AGPL-3.0.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/2568e12/Benstore.ipa",
         "sha256": "f4d48f5c1c7f19991f0d9947e053e8cbc5f1b4afc71d07fd2b8ccab303c8fbbc",
         "size": 4665681
       },
