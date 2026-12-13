@@ -1,7 +1,7 @@
 {
   "version": "1.88",
   "build": "89/x",
-  "notes": "Benstore is now Snowstore: new name, a cyan snowflake icon and Snow Cyan as the default theme. The old orange key icon is still there as the Orange theme. Updates, your apps and your Apple IDs carry over untouched.",
+  "notes": "New name: Snowstore. A cyan snowflake icon and Snow Cyan as the default theme. The old orange key icon is still there as the Orange theme. Updates, your apps and your Apple IDs carry over untouched.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
     "sha256": "53138943c25b00b1a4a1774c4bcee81656f9085b1a1b62580d20393d27e1a408"
@@ -16,7 +16,7 @@
       "version": "1.88",
       "build": 89,
       "date": "2026-12-13T00:34:26-05:00",
-      "notes": "Benstore is now Snowstore: new name, a cyan snowflake icon and Snow Cyan as the default theme. The old orange key icon is still there as the Orange theme. Updates, your apps and your Apple IDs carry over untouched.",
+      "notes": "New name: Snowstore. A cyan snowflake icon and Snow Cyan as the default theme. The old orange key icon is still there as the Orange theme. Updates, your apps and your Apple IDs carry over untouched.",
       "ios": {
         "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
         "sha256": "53138943c25b00b1a4a1774c4bcee81656f9085b1a1b62580d20393d27e1a408",
