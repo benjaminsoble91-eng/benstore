@@ -1,10 +1,10 @@
 {
-  "version": "1.82",
-  "build": "83/x",
-  "notes": "LiveContainer apps now open: they're signed the way iOS expects code loaded inside Benstore. If Benstore was signed with an older certificate, it tells you to refresh Benstore first.",
+  "version": "1.83",
+  "build": "84/x",
+  "notes": "Delete apps from LiveContainer: tap Edit, long-press an app, or swipe it left. You can keep or delete its data.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "dbc495353789562d08528a6c13148156a4f03428f0d19e38904957cd1356b038"
+    "sha256": "d2316043da165942ef1a2cc413948e0311d41dc704bd865775b053842dfdc0f2"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "1.83",
+      "build": 84,
+      "date": "2026-12-12T23:05:00-05:00",
+      "notes": "Delete apps from LiveContainer: tap Edit, long-press an app, or swipe it left. You can keep or delete its data.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "d2316043da165942ef1a2cc413948e0311d41dc704bd865775b053842dfdc0f2",
+        "size": 4475716
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore-Installer.zip",
+        "sha256": "c8701d5d7e6be9ac15097650645c194188aa76d582674d1b5063f816bb8ef49d",
+        "build": 47
+      }
+    },
+    {
       "version": "1.82",
       "build": 83,
       "date": "2026-12-12T23:00:00-05:00",
       "notes": "LiveContainer apps now open: they're signed the way iOS expects code loaded inside Benstore. If Benstore was signed with an older certificate, it tells you to refresh Benstore first.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/59fd854/Benstore.ipa",
         "sha256": "dbc495353789562d08528a6c13148156a4f03428f0d19e38904957cd1356b038",
         "size": 4474913
       },
