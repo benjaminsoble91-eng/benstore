@@ -132,6 +132,39 @@ int main(int argc, char **argv) {
     // same explicit profile with its own bundle ID (what BSCerts.m passes as forced_bid): signs
     r = bscert_install_cached(&s2, &dev, ipa, cache2, "com.other.app", NULL, NULL, bid, sizeof bid, name, sizeof name, ver, sizeof ver, &exp);
     CHECK(r == 0 && !strcmp(bid, "com.other.app"), "explicit profile with its bundle ID: %s", r ? sl_err() : bid);
+
+    // ---- 2.27: install 5 apps in certificate mode, all with the SAME original bundle ID (worst case: tweaked copies of one
+    // app). Models Snowstore: its app list drops any entry whose bundle ID a new install reuses (installIPA dedupe), and
+    // the "phone" replaces an installed app with the same bundle ID, like iOS. Nothing may ever be removed or replaced.
+    bscert_profile_parse(prof.p, prof.n, &pr, err, sizeof err);   // the wildcard profile again
+    { const char *list[8]; int nlist = 0; char ids[8][600]; const char *phone[8]; int nphone = 0;
+      for (int k = 0; k < 5; k++) {
+        char ck[1024], pick[600]; snprintf(ck, sizeof ck, "%s/sim%d", W, k);
+        int pr2 = bscert_pick_bundle_id(pr.app_id, pr.team, "com.example.demo", list, nlist, pick, sizeof pick);
+        CHECK(pr2 == 0, "sim %d: pick %d", k, pr2);
+        r = bscert_install_cached(&s, &dev, ipa, ck, pick, NULL, NULL, bid, sizeof bid, name, sizeof name, ver, sizeof ver, &exp);
+        CHECK(r == 0 && !strcmp(bid, pick), "sim %d: install as %s: %s", k, pick, r ? sl_err() : bid);
+        int before = nlist, kept = 0;
+        for (int i = 0; i < nlist; i++) if (strcmp(list[i], bid)) list[kept++] = list[i];   // installIPA's dedupe
+        nlist = kept; snprintf(ids[k], sizeof ids[k], "%s", bid); list[nlist++] = ids[k];
+        int on = 0; for (int i = 0; i < nphone; i++) if (!strcmp(phone[i], bid)) on = 1;     // iOS: same ID = replace
+        if (!on) phone[nphone++] = ids[k];
+        CHECK(nlist == before + 1 && nphone == k + 1, "sim %d: %s replaced an app (list %d -> %d, phone %d)", k, bid, before, nlist, nphone);
+      }
+      CHECK(!strcmp(ids[0], "com.example.demo.ABCDE12345") && !strcmp(ids[1], "com.example.demo.copy2.ABCDE12345") && !strcmp(ids[4], "com.example.demo.copy5.ABCDE12345"),
+            "sim ids %s %s %s", ids[0], ids[1], ids[4]);
+      for (int i = 0; i < 5; i++) CHECK(bscert_appid_matches(pr.app_id, ids[i]), "sim id %s covered by the profile", ids[i]);
+      // explicit App ID profile: the first app gets its one ID; a second app is refused instead of replacing the first
+      const char *ex[1] = {"com.other.app"}; char pick[600];
+      CHECK(bscert_pick_bundle_id("ABCDE12345.com.other.app", "ABCDE12345", "com.example.demo", NULL, 0, pick, sizeof pick) == 0 && !strcmp(pick, "com.other.app"), "explicit first %s", pick);
+      CHECK(bscert_pick_bundle_id("ABCDE12345.com.other.app", "ABCDE12345", "com.example.demo", ex, 1, pick, sizeof pick) == 1, "explicit second refused");
+      // prefix wildcard: prefix + original ID, copies after it
+      const char *pw2[1] = {"com.x.com.example.demo"};
+      CHECK(bscert_pick_bundle_id("ABCDE12345.com.x.*", "ABCDE12345", "com.example.demo", NULL, 0, pick, sizeof pick) == 0 && !strcmp(pick, "com.x.com.example.demo"), "prefix pick %s", pick);
+      CHECK(bscert_pick_bundle_id("ABCDE12345.com.x.*", "ABCDE12345", "com.example.demo", pw2, 1, pick, sizeof pick) == 0 && !strcmp(pick, "com.x.com.example.demo.copy2") && bscert_appid_matches("ABCDE12345.com.x.*", pick), "prefix copy %s", pick);
+      // an app that already ends in the team ID keeps it
+      CHECK(bscert_pick_bundle_id("ABCDE12345.*", "ABCDE12345", "com.y.ABCDE12345", NULL, 0, pick, sizeof pick) == 0 && !strcmp(pick, "com.y.ABCDE12345"), "already ours %s", pick);
+    }
     bscert_p12_free(&p); sl_buf_free(&p12);
   }
   sl_buf_free(&prof); sl_buf_free(&leaf); sl_buf_free(&other); sl_buf_free(&explicit_prof);

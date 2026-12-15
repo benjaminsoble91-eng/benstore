@@ -53,6 +53,12 @@ typedef struct {
 } bscert_zip;
 int bscert_zip_scan(const char *zip_path, const char *out_dir, bscert_zip *out, char *err, size_t errn);
 // Password candidates from a text file ("Password: abc", "pass = abc", or a line that is just the password).
+// Bundle ID for a NEW app signed with a profile whose App ID is app_id ("TEAM.*", "TEAM.com.x.*" or explicit "TEAM.com.x.y").
+// Never one in taken[] (bundle IDs of apps Snowstore already has): iOS replaces an installed app that has the same bundle ID,
+// so reusing one would silently replace that app. Wildcard: original ID + ".TEAM" (like the Apple ID path), then
+// ".copy2", ".copy3"... before the team suffix if that's taken. Explicit: the profile's one ID.
+// Returns 0 (out set), 1 = explicit App ID already taken (out = that ID, nothing to install), -1 = no free ID.
+int bscert_pick_bundle_id(const char *app_id, const char *team, const char *obid, const char *const *taken, int ntaken, char *out, size_t n);
 int bscert_password_candidates(const char *text, size_t n, char out[][128], int max);
 
 #endif

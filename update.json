@@ -1,10 +1,10 @@
 {
-  "version": "2.26",
-  "build": "127/x",
-  "notes": "Certificates: no 3-app limit. While a certificate is selected the slot meter shows ∞ instead of x of 3 and installs never ask you to park an app; apps signed with a certificate don't count toward your Apple ID's 3 slots. Their life bar runs over a year and shows the real certificate expiry, and Refresh All leaves them alone until 30 days before expiry (never re-signing them with the Apple ID). Includes 2.25's certificate manager.",
+  "version": "2.27",
+  "build": "128/x",
+  "notes": "Certificate fixes: installing with a certificate never replaces, parks or removes another app anymore. Every new app gets its own bundle ID (a second copy of the same app installs alongside as .copy2), and a single-App-ID profile refuses a second app instead of overwriting the first. The slot meter reads like \"3/∞ apps\" (apps signed with your certificate) and updates as soon as you pick or clear a certificate. In Apple ID mode the Out of room picker no longer offers certificate apps.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "c1596a401701a65ae48ddb6ce3a2361810beb4b55bcc0e0815d613cce5d209a6"
+    "sha256": "6097bf895506bf9a336e87ec3464e7c4cfaeeca21560fa84b1590c1a6bb8e93d"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "2.27",
+      "build": 128,
+      "date": "2026-12-15T15:35:00-05:00",
+      "notes": "Certificate fixes: installing with a certificate never replaces, parks or removes another app anymore. Every new app gets its own bundle ID (a second copy of the same app installs alongside as .copy2), and a single-App-ID profile refuses a second app instead of overwriting the first. The slot meter reads like \"3/∞ apps\" (apps signed with your certificate) and updates as soon as you pick or clear a certificate. In Apple ID mode the Out of room picker no longer offers certificate apps.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "6097bf895506bf9a336e87ec3464e7c4cfaeeca21560fa84b1590c1a6bb8e93d",
+        "size": 5165240
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
+        "sha256": "3af5453e4493f44a6ca53c28c3e62b5c3e501d95711f9977aa19a0e8f6c8889d",
+        "build": 48
+      }
+    },
+    {
       "version": "2.26",
       "build": 127,
       "date": "2026-12-15T15:20:00-05:00",
       "notes": "Certificates: no 3-app limit. While a certificate is selected the slot meter shows ∞ instead of x of 3 and installs never ask you to park an app; apps signed with a certificate don't count toward your Apple ID's 3 slots. Their life bar runs over a year and shows the real certificate expiry, and Refresh All leaves them alone until 30 days before expiry (never re-signing them with the Apple ID). Includes 2.25's certificate manager.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/3ca55ac/Benstore.ipa",
         "sha256": "c1596a401701a65ae48ddb6ce3a2361810beb4b55bcc0e0815d613cce5d209a6",
         "size": 5160610
       },

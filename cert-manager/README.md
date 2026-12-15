@@ -52,3 +52,12 @@ Ship like BSZipIPA: `python3 addon/tools/inject.py <2.24 binary> <out> @executab
 - -[BSStore makeRoom:ctx:installing:retry:backup:] (3-app limit / park picker) is skipped for certificate installs.
 - -[BSApp lifeFraction] runs over 365 days for certificate apps; the text already uses the real expiry.
 - -[BSStore refreshOne:ctx:]: Refresh All (and background refresh) skips certificate apps until 30 days before expiry; they are never re-signed with the Apple ID.
+
+## 2.27: never replaces an app
+
+- Root cause of 2.26's 'a 4th app replaces one': Snowstore and iOS key apps by bundle ID, and installing with an ID that's already used overwrites that app on the phone. Snowstore's installIPA then drops the old entry, or later shelves it as 'isn't on this iPhone anymore'. 2.26 only skipped makeRoom, but no limit error or picker is involved here. It happened when a certificate install reused an ID: a single-App-ID profile gives every app the same ID, and so do two copies of the same app under a wildcard profile.
+- New apps signed with a certificate get an unused ID (bscert_pick_bundle_id): original ID + team, then .copy2, .copy3 and so on. A single-App-ID profile refuses a second app with a clear message.
+- No silent fallback: if a certificate is selected but can't be used (ctx layout check failed), installs stop with an error instead of using the Apple ID.
+- Apple ID mode: the 'Out of room' picker (-[ui storeChooseApp:message:options:] during makeRoom) hides certificate apps.
+- The meter reads like '3/∞ apps' (the number of apps signed with a certificate). It redraws on BSChanged, which fires when you pick, clear or delete a certificate.
+- Tests: installs 5 copies of the same app in certificate mode, models Snowstore's dedupe and iOS replacement, and asserts nothing is removed.

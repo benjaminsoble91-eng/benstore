@@ -35,6 +35,8 @@ static void (*m_close)(sl_device *);
 static const char *(*m_err)(void);
 static void (*m_log)(const char *, ...);
 static int g_layout_bad;
+static BOOL hook(Class c, const char *sel, IMP imp, void *orig);
+static __thread int g_cert_job;   // this job's install was signed with a certificate (set per installSource call)
 
 static void clog_(const char *fmt, ...) {
   char buf[1024]; va_list ap; va_start(ap, fmt); vsnprintf(buf, sizeof buf, fmt, ap); va_end(ap);
@@ -78,7 +80,10 @@ static NSArray<NSDictionary *> *all_certs(void) {
   return a;
 }
 static NSString *active_id(void) { NSString *a = [NSUserDefaults.standardUserDefaults stringForKey:ACTIVE_KEY]; return cert_info(a) ? a : nil; }
-static void set_active(NSString *cid) { [NSUserDefaults.standardUserDefaults setObject:cid forKey:ACTIVE_KEY]; }   // the Apps tab rebuilds its header in viewWillAppear
+static void post_changed(void) {   // Apps tab redraws its slot meter (BSAppsVC listens for BSChanged)
+  dispatch_async(dispatch_get_main_queue(), ^{ [NSNotificationCenter.defaultCenter postNotificationName:@"BSChanged" object:nil]; });
+}
+static void set_active(NSString *cid) { [NSUserDefaults.standardUserDefaults setObject:cid forKey:ACTIVE_KEY]; post_changed(); }
 static NSDictionary *app_map(void) { return [NSUserDefaults.standardUserDefaults dictionaryForKey:APPS_KEY] ?: @{}; }
 static void map_app(NSString *cacheDir, NSString *cid) {
   if (!cacheDir.length) return; NSMutableDictionary *m = [app_map() mutableCopy]; m[cacheDir] = cid;
@@ -149,6 +154,7 @@ static void cert_delete(NSString *cid) {
   SecItemDelete((__bridge CFDictionaryRef)kc_query(cid));
   [NSFileManager.defaultManager removeItemAtPath:[certs_dir() stringByAppendingPathComponent:cid] error:nil];
   if ([[NSUserDefaults.standardUserDefaults stringForKey:ACTIVE_KEY] isEqual:cid]) set_active(nil);
+  post_changed();
 }
 // Identity for Benstore's signer (key only in memory). Caller frees idn->cert_der / idn->key_pem.
 static NSString *cert_identity(NSString *cid, sl_identity *idn, NSData **prof) {
@@ -173,6 +179,7 @@ static void (*orig_cleanup)(id, SEL, bs_ctx *);
 static NSMutableDictionary *g_pending;   // ctx pointer -> Apple ID whose sign-in was deferred ("" = main)
 
 static NSString *h_connect(id self, SEL _c, bs_ctx *c) {
+  g_cert_job = 0;   // a new job starts with connect:
   NSString *e = orig_connect(self, _c, c);
   if (!e && !g_layout_bad) {   // connect: sets exactly one of connected / deferred; anything else = different ctx_t layout
     BOOL ok = ((c->connected == 1) != (c->deferred == 1)) && (c->connected | c->deferred | c->logged | c->noCert | c->batch) <= 1;
@@ -195,6 +202,42 @@ static BOOL dropped(NSString *e) {
     if ([e containsString:k]) return YES;
   return NO;
 }
+
+// ---------- 2.27: a certificate install never replaces another app ----------
+// Snowstore (and iOS) know apps by bundle ID: installing with an ID another app already has overwrites that app on the
+// phone, and Snowstore then drops the old entry (installIPA dedupe / "isn't on this iPhone anymore"). So a new app always
+// gets an ID nothing else uses.
+static NSArray *on_main(NSArray *(^b)(void)) { if (NSThread.isMainThread) return b(); __block NSArray *r; dispatch_sync(dispatch_get_main_queue(), ^{ r = b(); }); return r; }
+static NSArray *store_user_apps(void) {
+  return on_main(^NSArray *{ id s = store(); return [s respondsToSelector:sel_registerName("userApps")] ? [((id (*)(id, SEL))objc_msgSend)(s, sel_registerName("userApps")) copy] : @[]; });
+}
+static NSString *new_app_bid(id self, NSString *cacheDir, NSString *src, NSString *cache, const bscert_profile *pr, NSString **out) {
+  NSFileManager *fm = NSFileManager.defaultManager; BOOL isDir = NO; char appdir[4096] = "", obid[512] = "", nm[256] = "", ver[64] = "";
+  if (!src.length || ![fm fileExistsAtPath:src isDirectory:&isDir]) return @"This app's files are missing. Add it again.";
+  if (isDir) snprintf(appdir, sizeof appdir, "%s", src.fileSystemRepresentation);
+  else {
+    NSString *payload = [cache stringByAppendingPathComponent:@"Payload"];
+    for (NSString *f in [fm contentsOfDirectoryAtPath:payload error:nil]) if ([f.pathExtension isEqual:@"app"]) snprintf(appdir, sizeof appdir, "%s", [payload stringByAppendingPathComponent:f].fileSystemRepresentation);
+    if (!appdir[0]) {   // unpack now (the signer sees Payload/ and skips its own unpack)
+      [fm createDirectoryAtPath:cache withIntermediateDirectories:YES attributes:nil error:nil];
+      if (sl_ipa_extract(src.fileSystemRepresentation, cache.fileSystemRepresentation, appdir, sizeof appdir)) return [NSString stringWithFormat:@"Couldn't unpack the app: %s", sl_err()];
+    }
+  }
+  if (sl_ipa_info(appdir, obid, sizeof obid, nm, sizeof nm, ver, sizeof ver)) return [NSString stringWithFormat:@"Couldn't read the app: %s", sl_err()];
+  NSMutableArray *taken = [NSMutableArray arrayWithObject:NSBundle.mainBundle.bundleIdentifier ?: @""]; NSMutableDictionary *names = [NSMutableDictionary dictionary];
+  for (id a in store_user_apps()) {
+    NSString *b = [a valueForKey:@"bundleID"], *d = [a valueForKey:@"cacheDir"];
+    if (b.length && ![d isEqual:cacheDir]) { [taken addObject:b]; names[b] = [a valueForKey:@"name"] ?: b; }
+  }
+  id st = store(); NSArray *parked = [st respondsToSelector:sel_registerName("parkedApps")] ? ((id (*)(id, SEL))objc_msgSend)(st, sel_registerName("parkedApps")) : @[];
+  for (NSDictionary *p in parked) if ([p[@"bundleID"] length] && ![p[@"cacheDir"] isEqual:cacheDir]) { [taken addObject:p[@"bundleID"]]; names[p[@"bundleID"]] = p[@"name"] ?: p[@"bundleID"]; }
+  const char **t = calloc(taken.count, sizeof *t); for (NSUInteger i = 0; i < taken.count; i++) t[i] = [taken[i] UTF8String];
+  char bid[600]; int r = bscert_pick_bundle_id(pr->app_id, pr->team, obid, t, (int)taken.count, bid, sizeof bid); free(t);
+  if (r == 1) return [NSString stringWithFormat:@"This certificate's profile only covers one App ID (%s), and %@ already uses it. Installing would replace %@, so nothing was changed. A certificate with a wildcard (*) profile can install any number of apps.", bid, names[S(bid)] ?: @"another app", names[S(bid)] ?: @"it"];
+  if (r) return @"Couldn't find a free bundle ID for this app.";
+  if (strstr(bid, ".copy")) clog_("Certificates: %s is already used by another app, so this one installs as %s (nothing gets replaced)", obid, bid);
+  *out = S(bid); return nil;
+}
 static NSString *cert_install(id self, NSString *cid, NSString *src, NSString *cacheDir, NSString *forced, bs_ctx *c, id app) {
   if (c->deferred && !c->connected) return @"Installing with an imported certificate needs Wi-Fi for now. Connect to Wi-Fi (or turn off Cellular installs) and try again.";
   NSDictionary *info = cert_info(cid);
@@ -203,13 +246,15 @@ static NSString *cert_install(id self, NSString *cid, NSString *src, NSString *c
   if (!usable) return [NSString stringWithFormat:@"Can't sign with \"%@\": %@.", info[@"name"], st];
   sl_identity ident; NSData *prof; NSString *e = cert_identity(cid, &ident, &prof); if (e) return e;
   bscert_profile pr; char err[256]; bscert_profile_parse(prof.bytes, prof.length, &pr, err, sizeof err);
-  if (!pr.wildcard) {   // explicit App ID: only that bundle ID can be signed
-    NSString *only = [S(pr.app_id) substringFromIndex:[S(pr.app_id) rangeOfString:@"."].location + 1];
-    if (forced.length && ![forced isEqual:only]) { free(ident.cert_der); free(ident.key_pem); return [NSString stringWithFormat:@"This certificate's profile only covers %@.", only]; }
-    forced = only;
+  NSString *cache = ((id (*)(id, SEL, id))objc_msgSend)(self, sel_registerName("cachePath:"), cacheDir);
+  if (!forced.length && !src.length && app) forced = [app valueForKey:@"bundleID"];   // bring back a parked app: same ID as before
+  if (forced.length) {   // refresh / re-sign: keeps the app's own bundle ID
+    if (!bscert_appid_matches(pr.app_id, forced.UTF8String)) { free(ident.cert_der); free(ident.key_pem); return [NSString stringWithFormat:@"This certificate's profile (%s) doesn't cover %@.", pr.app_id, forced]; }
+  } else if (src.length) {   // new app: a bundle ID no other app uses, so iOS never replaces one
+    NSString *pe = new_app_bid(self, cacheDir, src, cache, &pr, &forced);
+    if (pe) { free(ident.cert_der); free(ident.key_pem); return pe; }
   }
   bscert_signer s = {&ident, prof.bytes, prof.length, pr.team, pr.team_name};
-  NSString *cache = ((id (*)(id, SEL, id))objc_msgSend)(self, sel_registerName("cachePath:"), cacheDir);
   clog_("Signing with certificate %s (team %s)", [info[@"name"] UTF8String], pr.team);
   char obid[600], name[256], ver[64]; int64_t exp = 0; int r;
   for (int t = 0; ; t++) {
@@ -248,8 +293,9 @@ static BOOL is_cert_app(id app) {
 static NSUInteger cert_app_count(void) {
   NSUInteger n = 0; for (id a in ((id (*)(id, SEL))objc_msgSend)(store(), sel_registerName("apps"))) if (is_cert_app(a)) n++; return n;
 }
+#define METER_TAG 0xB5CE
 static void collect(UIView *v, NSMutableArray *labels, NSMutableArray *bars) {
-  if ([v isKindOfClass:UILabel.class]) { NSString *t = ((UILabel *)v).text ?: @""; if ([t containsString:@"of 3 slots"] || [t isEqualToString:@"Full"]) [labels addObject:v]; }
+  if ([v isKindOfClass:UILabel.class]) { NSString *t = ((UILabel *)v).text ?: @""; if (v.tag == METER_TAG || [t containsString:@"of 3 slots"] || [t isEqualToString:@"Full"]) [labels addObject:v]; }
   if ([v isKindOfClass:UIStackView.class]) {   // the 3 segment bars: a stack of exactly 3 plain views
     NSArray *s = ((UIStackView *)v).arrangedSubviews; BOOL plain = s.count == 3;
     for (UIView *x in s) if (x.class != UIView.class || x.subviews.count) plain = NO;
@@ -269,13 +315,14 @@ static void fix_meter(UIView *root) {
   for (UILabel *l in labels) {
     NSDictionary *a1 = l.attributedText.length ? [l.attributedText attributesAtIndex:0 effectiveRange:NULL] : @{};
     NSDictionary *a2 = l.attributedText.length ? [l.attributedText attributesAtIndex:l.attributedText.length - 1 effectiveRange:NULL] : @{};
-    NSMutableAttributedString *t = [[NSMutableAttributedString alloc] initWithString:inf ? @"∞" : [NSString stringWithFormat:@"%ld", (long)MIN(used, 99)] attributes:a1];
-    [t appendAttributedString:[[NSAttributedString alloc] initWithString:inf ? @" apps · certificate" : @" of 3 slots" attributes:a2]];
+    l.tag = METER_TAG;
+    NSMutableAttributedString *t = [[NSMutableAttributedString alloc] initWithString:[NSString stringWithFormat:@"%ld", (long)MIN(inf ? (NSInteger)cert_app_count() : used, 999)] attributes:a1];
+    [t appendAttributedString:[[NSAttributedString alloc] initWithString:inf ? @"/∞ apps" : @" of 3 slots" attributes:a2]];   // certificate: "3/∞ apps" = apps signed with a certificate
     if (!inf && used >= 3) t = [[NSMutableAttributedString alloc] initWithString:@"Full" attributes:a1];
     l.attributedText = t;
   }
   for (UIStackView *b in bars) {
-    if (inf) { b.hidden = YES; continue; }
+    b.hidden = inf; if (inf) continue;
     UIColor *on = nil, *off = nil; NSArray *segs = b.arrangedSubviews; NSInteger was = MIN(used + (NSInteger)cert_app_count(), 3);   // what the original meter filled
     for (NSInteger i = 0; i < (NSInteger)segs.count; i++) { if (i < was) on = on ?: ((UIView *)segs[i]).backgroundColor; else off = off ?: ((UIView *)segs[i]).backgroundColor; }
     on = on ?: [UIColor colorWithRed:1.0 green:0.58 blue:0.16 alpha:1]; off = off ?: UIColor.tertiarySystemFillColor;
@@ -303,11 +350,30 @@ static NSString *h_refresh_one(id self, SEL _c, id app, bs_ctx *c) {
   return orig_refresh_one(self, _c, app, c);
 }
 // The 3-app limit and its park/remove picker are a free Apple ID thing: never for an install signed with a certificate.
-static __thread int g_cert_job;
 static NSString *(*orig_make_room)(id, SEL, NSString *, bs_ctx *, NSString *, id, NSString **);
+// Apple ID mode: the "Out of room" picker doesn't offer certificate apps (they don't use Apple ID slots, so parking one frees nothing).
+static __thread __unsafe_unretained NSArray *g_room_apps;   // Benstore's userApps, in the order makeRoom lists them
+static NSInteger (*orig_choose)(id, SEL, NSString *, NSString *, NSArray *);
+static NSInteger h_choose(id self, SEL _c, NSString *title, NSString *msg, NSArray *names) {
+  NSArray *apps = g_room_apps;
+  if (g_cert_job && [title isEqual:@"Out of room"]) return -1;   // belt and braces: never for a certificate install
+  if (!apps || ![title isEqual:@"Out of room"]) return orig_choose(self, _c, title, msg, names);
+  NSMutableArray *idx = [NSMutableArray array], *shown = [NSMutableArray array];
+  for (NSUInteger i = 0; i < names.count; i++) { if (i < apps.count && is_cert_app(apps[i])) continue; [idx addObject:@(i)]; [shown addObject:names[i]]; }
+  if (shown.count == names.count) return orig_choose(self, _c, title, msg, names);
+  clog_("Out of room: not offering %lu app(s) signed with a certificate (they don't use Apple ID slots)", (unsigned long)(names.count - shown.count));
+  if (!shown.count) return -1;
+  NSInteger p = orig_choose(self, _c, title, msg, shown);
+  return (p < 0 || p >= (NSInteger)shown.count) ? -1 : [idx[p] integerValue];
+}
 static NSString *h_make_room(id self, SEL _c, NSString *err, bs_ctx *c, NSString *bid, id retry, NSString **backup) {
-  if (g_cert_job) { g_cert_job = 0; return err; }
-  return orig_make_room(self, _c, err, c, bid, retry, backup);
+  if (g_cert_job) { clog_("Certificates: no 3-app limit for this install, nothing parked or removed"); return err; }
+  static BOOL hooked;
+  if (!hooked) { id ui = [self respondsToSelector:sel_registerName("ui")] ? ((id (*)(id, SEL))objc_msgSend)(self, sel_registerName("ui")) : nil;
+    if (ui) hooked = hook(object_getClass(ui), "storeChooseApp:message:options:", (IMP)h_choose, &orig_choose); }
+  NSArray *apps = store_user_apps(); g_room_apps = apps;
+  NSString *r = orig_make_room(self, _c, err, c, bid, retry, backup);
+  g_room_apps = nil; (void)apps; return r;
 }
 static NSString *h_src(id self, SEL _c, NSString *src, NSString *cacheDir, NSString *bid, bs_ctx *c, id app) {
   NSString *cid = nil;
@@ -317,6 +383,8 @@ static NSString *h_src(id self, SEL _c, NSString *src, NSString *cacheDir, NSStr
   }
   g_cert_job = cid != nil;
   if (cid) return cert_install(self, cid, src, cacheDir, bid, c, app);
+  if (g_layout_bad && src.length && cacheDir.length && ![cacheDir isEqual:@"_self"] && active_id())   // never fall back to the Apple ID (and its 3-app limit) behind your back
+    return @"A certificate is selected, but this Snowstore build can't sign with it (Settings → Logs has details). Nothing was installed or removed. Pick Apple ID under Certificates to install with your Apple ID instead.";
   NSString *pending; @synchronized (g_pending) { pending = g_pending[@((uintptr_t)c)]; [g_pending removeObjectForKey:@((uintptr_t)c)]; }
   if (pending) { NSString *le = orig_login(self, sel_registerName("login:as:"), c, pending.length ? pending : nil); if (le) return le; }
   return orig_src(self, _c, src, cacheDir, bid, c, app);

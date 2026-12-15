@@ -421,3 +421,26 @@ int bscert_zip_scan(const char *zip_path, const char *out_dir, bscert_zip *o, ch
   mz_zip_reader_end(&z);
   return rc;
 }
+
+static int bid_taken(const char *b, const char *const *taken, int nt) { for (int i = 0; i < nt; i++) if (taken[i] && !strcmp(taken[i], b)) return 1; return 0; }
+int bscert_pick_bundle_id(const char *app_id, const char *team, const char *obid, const char *const *taken, int ntaken, char *out, size_t n) {
+  const char *dot = app_id ? strchr(app_id, '.') : NULL; const char *pat = dot ? dot + 1 : (app_id ? app_id : "");
+  size_t pl = strlen(pat); if (!obid || !*obid || !out || n < 2) return -1;
+  if (!pl || pat[pl - 1] != '*') { snprintf(out, n, "%s", pat); return bid_taken(out, taken, ntaken) ? 1 : 0; }
+  char prefix[300]; snprintf(prefix, sizeof prefix, "%.*s", (int)(pl - 1), pat);
+  const char *t = team ? team : ""; size_t tl = strlen(t), ol = strlen(obid);
+  char base[600]; int team_suffix = 0;
+  if (!prefix[0]) {
+    if (!tl || (ol > tl && !strcmp(obid + ol - tl, t))) snprintf(base, sizeof base, "%s", obid);
+    else { snprintf(base, sizeof base, "%s.%s", obid, t); team_suffix = 1; }
+  } else if (!strncmp(obid, prefix, strlen(prefix))) snprintf(base, sizeof base, "%s", obid);
+  else snprintf(base, sizeof base, "%s%s", prefix, obid);
+  if (!bid_taken(base, taken, ntaken)) { snprintf(out, n, "%s", base); return 0; }
+  for (int k = 2; k < 100; k++) {
+    char cand[700];
+    if (team_suffix) snprintf(cand, sizeof cand, "%.*s.copy%d.%s", (int)(strlen(base) - tl - 1), base, k, t);
+    else snprintf(cand, sizeof cand, "%s.copy%d", base, k);
+    if (!bid_taken(cand, taken, ntaken)) { snprintf(out, n, "%s", cand); return 0; }
+  }
+  return -1;
+}
