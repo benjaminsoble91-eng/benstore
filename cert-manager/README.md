@@ -44,3 +44,11 @@ Ship like BSZipIPA: `python3 addon/tools/inject.py <2.24 binary> <out> @executab
 - An app already on the phone from a different team must be deleted before it can be installed with the certificate.
 - Snowstore itself keeps using the Apple ID (re-signing it with another team would lose its Keychain).
 - Revocation isn't checked yet (the list says "revocation not checked").
+
+## 2.26: no 3-app limit
+
+- While a certificate is selected, the Apps tab slot meter shows ∞ (the meter is rewritten after -[BSAppsVC updateSetupCard]); otherwise it counts only Apple ID apps.
+- Apps signed with a certificate never count toward the Apple ID's 3 slots.
+- -[BSStore makeRoom:ctx:installing:retry:backup:] (3-app limit / park picker) is skipped for certificate installs.
+- -[BSApp lifeFraction] runs over 365 days for certificate apps; the text already uses the real expiry.
+- -[BSStore refreshOne:ctx:]: Refresh All (and background refresh) skips certificate apps until 30 days before expiry; they are never re-signed with the Apple ID.

@@ -78,7 +78,7 @@ static NSArray<NSDictionary *> *all_certs(void) {
   return a;
 }
 static NSString *active_id(void) { NSString *a = [NSUserDefaults.standardUserDefaults stringForKey:ACTIVE_KEY]; return cert_info(a) ? a : nil; }
-static void set_active(NSString *cid) { [NSUserDefaults.standardUserDefaults setObject:cid forKey:ACTIVE_KEY]; }
+static void set_active(NSString *cid) { [NSUserDefaults.standardUserDefaults setObject:cid forKey:ACTIVE_KEY]; }   // the Apps tab rebuilds its header in viewWillAppear
 static NSDictionary *app_map(void) { return [NSUserDefaults.standardUserDefaults dictionaryForKey:APPS_KEY] ?: @{}; }
 static void map_app(NSString *cacheDir, NSString *cid) {
   if (!cacheDir.length) return; NSMutableDictionary *m = [app_map() mutableCopy]; m[cacheDir] = cid;
@@ -239,12 +239,83 @@ static NSString *cert_install(id self, NSString *cid, NSString *src, NSString *c
   map_app(cacheDir, cid);
   return nil;
 }
+
+// ---------- 2.26: no 3-app limit with a certificate; certificate apps don't use Apple ID slots ----------
+static BOOL is_cert_app(id app) {
+  NSString *dir = [app respondsToSelector:sel_registerName("cacheDir")] ? ((id (*)(id, SEL))objc_msgSend)(app, sel_registerName("cacheDir")) : nil;
+  return dir.length && cert_info(app_map()[dir]) != nil;
+}
+static NSUInteger cert_app_count(void) {
+  NSUInteger n = 0; for (id a in ((id (*)(id, SEL))objc_msgSend)(store(), sel_registerName("apps"))) if (is_cert_app(a)) n++; return n;
+}
+static void collect(UIView *v, NSMutableArray *labels, NSMutableArray *bars) {
+  if ([v isKindOfClass:UILabel.class]) { NSString *t = ((UILabel *)v).text ?: @""; if ([t containsString:@"of 3 slots"] || [t isEqualToString:@"Full"]) [labels addObject:v]; }
+  if ([v isKindOfClass:UIStackView.class]) {   // the 3 segment bars: a stack of exactly 3 plain views
+    NSArray *s = ((UIStackView *)v).arrangedSubviews; BOOL plain = s.count == 3;
+    for (UIView *x in s) if (x.class != UIView.class || x.subviews.count) plain = NO;
+    if (plain) [bars addObject:v];
+  }
+  for (UIView *x in v.subviews) collect(x, labels, bars);
+}
+// Rewrites the slot meter (Benstore's SlotCard or BSHome's hero card) after it's built.
+static void fix_meter(UIView *root) {
+  if (!root) return;
+  NSMutableArray *labels = [NSMutableArray array], *bars = [NSMutableArray array]; collect(root, labels, bars);
+  if (!labels.count) return;
+  id s = store(); BOOL inf = active_id() != nil;
+  NSInteger used = (NSInteger)[((id (*)(id, SEL))objc_msgSend)(s, sel_registerName("apps")) count] +
+                   (NSInteger)[((id (*)(id, SEL))objc_msgSend)(s, sel_registerName("otherAppsOnMainID")) count] - (NSInteger)cert_app_count();
+  if (used < 0) used = 0;
+  for (UILabel *l in labels) {
+    NSDictionary *a1 = l.attributedText.length ? [l.attributedText attributesAtIndex:0 effectiveRange:NULL] : @{};
+    NSDictionary *a2 = l.attributedText.length ? [l.attributedText attributesAtIndex:l.attributedText.length - 1 effectiveRange:NULL] : @{};
+    NSMutableAttributedString *t = [[NSMutableAttributedString alloc] initWithString:inf ? @"∞" : [NSString stringWithFormat:@"%ld", (long)MIN(used, 99)] attributes:a1];
+    [t appendAttributedString:[[NSAttributedString alloc] initWithString:inf ? @" apps · certificate" : @" of 3 slots" attributes:a2]];
+    if (!inf && used >= 3) t = [[NSMutableAttributedString alloc] initWithString:@"Full" attributes:a1];
+    l.attributedText = t;
+  }
+  for (UIStackView *b in bars) {
+    if (inf) { b.hidden = YES; continue; }
+    UIColor *on = nil, *off = nil; NSArray *segs = b.arrangedSubviews; NSInteger was = MIN(used + (NSInteger)cert_app_count(), 3);   // what the original meter filled
+    for (NSInteger i = 0; i < (NSInteger)segs.count; i++) { if (i < was) on = on ?: ((UIView *)segs[i]).backgroundColor; else off = off ?: ((UIView *)segs[i]).backgroundColor; }
+    on = on ?: [UIColor colorWithRed:1.0 green:0.58 blue:0.16 alpha:1]; off = off ?: UIColor.tertiarySystemFillColor;
+    for (NSUInteger i = 0; i < segs.count; i++) ((UIView *)segs[i]).backgroundColor = (NSInteger)i < used ? on : off;
+  }
+}
+static void (*orig_setup_card)(id, SEL);
+static void h_setup_card(UITableViewController *self, SEL _c) { orig_setup_card(self, _c); fix_meter(self.tableView.tableHeaderView); }
+
+// Certificate apps: the life bar/ring runs over a year, not 7 days (text already comes from the real expiry date).
+static double (*orig_life)(id, SEL);
+static double h_life(id self, SEL _c) {
+  if (!is_cert_app(self)) return orig_life(self, _c);
+  NSDate *e = ((id (*)(id, SEL))objc_msgSend)(self, sel_registerName("expiry")); if (!e) return 0;
+  return MAX(0, MIN(1, [e timeIntervalSinceNow] / (365 * 86400.0)));
+}
+// Refresh All (manual or background): certificate apps aren't re-signed until they're within 30 days of expiry,
+// and never with the Apple ID. Refreshing one app by hand still re-signs it with its certificate.
+static NSString *(*orig_refresh_one)(id, SEL, id, bs_ctx *);
+static NSString *h_refresh_one(id self, SEL _c, id app, bs_ctx *c) {
+  if (!g_layout_bad && c->batch && is_cert_app(app)) {
+    NSDate *e = ((id (*)(id, SEL))objc_msgSend)(app, sel_registerName("expiry"));
+    if (e && [e timeIntervalSinceNow] > 30 * 86400) return nil;
+  }
+  return orig_refresh_one(self, _c, app, c);
+}
+// The 3-app limit and its park/remove picker are a free Apple ID thing: never for an install signed with a certificate.
+static __thread int g_cert_job;
+static NSString *(*orig_make_room)(id, SEL, NSString *, bs_ctx *, NSString *, id, NSString **);
+static NSString *h_make_room(id self, SEL _c, NSString *err, bs_ctx *c, NSString *bid, id retry, NSString **backup) {
+  if (g_cert_job) { g_cert_job = 0; return err; }
+  return orig_make_room(self, _c, err, c, bid, retry, backup);
+}
 static NSString *h_src(id self, SEL _c, NSString *src, NSString *cacheDir, NSString *bid, bs_ctx *c, id app) {
   NSString *cid = nil;
   if (!g_layout_bad && cacheDir.length && ![cacheDir isEqual:@"_self"]) {   // Snowstore itself always uses the Apple ID
     cid = app_map()[cacheDir];
     if (!cid && src.length) cid = active_id();   // a new app while a certificate is selected
   }
+  g_cert_job = cid != nil;
   if (cid) return cert_install(self, cid, src, cacheDir, bid, c, app);
   NSString *pending; @synchronized (g_pending) { pending = g_pending[@((uintptr_t)c)]; [g_pending removeObjectForKey:@((uintptr_t)c)]; }
   if (pending) { NSString *le = orig_login(self, sel_registerName("login:as:"), c, pending.length ? pending : nil); if (le) return le; }
@@ -468,8 +539,12 @@ __attribute__((constructor)) static void bs_certs_init(void) {
       hook(st, "login:as:", (IMP)h_login, &orig_login);
       hook(st, "cleanup:", (IMP)h_cleanup, &orig_cleanup);
       hook(st, "connect:", (IMP)h_connect, &orig_connect);
+      hook(st, "makeRoom:ctx:installing:retry:backup:", (IMP)h_make_room, &orig_make_room);
+      hook(st, "refreshOne:ctx:", (IMP)h_refresh_one, &orig_refresh_one);
     } else { clog_("Certificates: BSStore methods missing; signing with imported certificates is off"); g_layout_bad = 1; }
     hook(st, "installIPA:", (IMP)h_installIPA, &orig_installIPA);
+    hook(objc_getClass("BSApp"), "lifeFraction", (IMP)h_life, &orig_life);
+    hook(objc_getClass("BSAppsVC"), "updateSetupCard", (IMP)h_setup_card, &orig_setup_card);
     hook(objc_getClass("BSAppDelegate"), "application:openURL:options:", (IMP)h_open, &orig_open);
     if (vc) {
       Method hm = class_getInstanceMethod(vc, @selector(tableView:titleForHeaderInSection:));

@@ -1,10 +1,10 @@
 {
-  "version": "2.25",
-  "build": "126/x",
-  "notes": "Certificate manager: use a signing certificate you bought (e.g. from Flarestore) instead of your Apple ID. Settings -> Apple ID -> Certificates (.p12) -> Import Certificate, pick the .zip from the shop (or the .p12 + .mobileprovision); a password .txt in the zip is tried automatically, otherwise enter the password. Select the certificate and new apps are signed with it (usually valid for a year, no 3-app limit). Apps installed with your Apple ID, and Snowstore itself, keep using the Apple ID. Includes 2.24's zip installs and 2.23's No-VPN mode.",
+  "version": "2.26",
+  "build": "127/x",
+  "notes": "Certificates: no 3-app limit. While a certificate is selected the slot meter shows ∞ instead of x of 3 and installs never ask you to park an app; apps signed with a certificate don't count toward your Apple ID's 3 slots. Their life bar runs over a year and shows the real certificate expiry, and Refresh All leaves them alone until 30 days before expiry (never re-signing them with the Apple ID). Includes 2.25's certificate manager.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "7031e5f642bad4759c61cd52ede984329a0411f7346161a55028cdd2076de6ad"
+    "sha256": "c1596a401701a65ae48ddb6ce3a2361810beb4b55bcc0e0815d613cce5d209a6"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "2.26",
+      "build": 127,
+      "date": "2026-12-15T15:20:00-05:00",
+      "notes": "Certificates: no 3-app limit. While a certificate is selected the slot meter shows ∞ instead of x of 3 and installs never ask you to park an app; apps signed with a certificate don't count toward your Apple ID's 3 slots. Their life bar runs over a year and shows the real certificate expiry, and Refresh All leaves them alone until 30 days before expiry (never re-signing them with the Apple ID). Includes 2.25's certificate manager.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "c1596a401701a65ae48ddb6ce3a2361810beb4b55bcc0e0815d613cce5d209a6",
+        "size": 5160610
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
+        "sha256": "3af5453e4493f44a6ca53c28c3e62b5c3e501d95711f9977aa19a0e8f6c8889d",
+        "build": 48
+      }
+    },
+    {
       "version": "2.25",
       "build": 126,
       "date": "2026-12-15T15:10:00-05:00",
       "notes": "Certificate manager: use a signing certificate you bought (e.g. from Flarestore) instead of your Apple ID. Settings -> Apple ID -> Certificates (.p12) -> Import Certificate, pick the .zip from the shop (or the .p12 + .mobileprovision); a password .txt in the zip is tried automatically, otherwise enter the password. Select the certificate and new apps are signed with it (usually valid for a year, no 3-app limit). Apps installed with your Apple ID, and Snowstore itself, keep using the Apple ID. Includes 2.24's zip installs and 2.23's No-VPN mode.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/ebaeb24/Benstore.ipa",
         "sha256": "7031e5f642bad4759c61cd52ede984329a0411f7346161a55028cdd2076de6ad",
         "size": 5157319
       },
