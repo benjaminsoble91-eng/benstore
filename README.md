@@ -15,6 +15,12 @@ Both apps check `update.json` here and update themselves with one tap.
 - **No-VPN mode (2.23+):** install without LocalDevVPN through a relay on your Wi-Fi. See [no-vpn/README.md](no-vpn/README.md).
 - **Zip files (2.24+):** add a .zip instead of an .ipa (Files picker or Share → Snowstore) as long as it is an app: it has Payload/<Name>.app inside, or wraps a single .ipa.
 
+## Certificate manager (2.25, in review)
+
+Bought a certificate (e.g. from Flarestore)? Settings → Apple ID → **Certificates (.p12)** → **Import Certificate…**, pick the
+.zip it came in (or the .p12 + .mobileprovision) and enter the password if Snowstore doesn't find it in the zip. Select the
+certificate and new apps are signed with it instead of your Apple ID. Details: [cert-manager/README.md](cert-manager/README.md).
+
 ## Source and license
 
 Benstore 1.81 and later include [LiveContainer](https://github.com/LiveContainer/LiveContainer) (AGPL-3.0), so Benstore is offered under AGPL-3.0.
