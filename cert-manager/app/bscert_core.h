@@ -66,4 +66,16 @@ int bscert_pick_bundle_id(const char *app_id, const char *team, const char *obid
 int bscert_sniff_ipa(const uint8_t *head, size_t hn, const uint8_t *tail, size_t tn, long long size, char *why, size_t wn);
 int bscert_password_candidates(const char *text, size_t n, char out[][128], int max);
 
+// ---- app extensions (2.30) ----
+// Entitlements a Mach-O (thin or fat) was signed with (the fake-signed IPA's request); NULL if none. Caller frees.
+plist_t bscert_macho_entitlements(const uint8_t *b, size_t n);
+// Entitlements for an app extension: what the extension asks for (requested), limited to what the profile grants
+// (array values intersected, so networkextension = [packet-tunnel-provider] stays exactly that), plus
+// application-identifier (wildcard filled in with bid), team-identifier and get-task-allow from the profile.
+// requested NULL = the whole profile (like the main app). dropped: what the profile doesn't grant (for the log). Caller frees.
+plist_t bscert_appex_entitlements(plist_t requested, plist_t profile_ents, const char *bid, char *dropped, size_t dn);
+// New bundle ID of an extension when the app goes from old_main to new_main: "<old_main>.X" -> "<new_main>.X"
+// (apps such as LocalDevVPN find their extension as Bundle.main.bundleIdentifier + ".TunnelProv"); others -> "<new_main>.<last part>".
+void bscert_nested_bundle_id(const char *old_main, const char *new_main, const char *cur, char *out, size_t n);
+
 #endif

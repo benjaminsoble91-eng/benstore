@@ -1,10 +1,10 @@
 {
-  "version": "2.29",
-  "build": "130/x",
-  "notes": "Clear install errors: if a file or download isn't really an IPA, Snowstore now says what it is instead of \"not a valid IPA (zip)\". That covers a .deb tweak package, a web page (HTML), a JSON error, a Git LFS pointer, a cut-off download, an empty file and a bare Mach-O. This works in Apple ID and certificate mode.",
+  "version": "2.30",
+  "build": "131/x",
+  "notes": "VPN and other app extensions now work with a certificate: Snowstore used to strip every app extension (PlugIns) when signing, so LocalDevVPN installed without its packet-tunnel extension and couldn't connect. Extensions are now kept, renamed under the app's new bundle ID (LocalDevVPN finds its tunnel as <app ID>.TunnelProv), get the certificate's profile and only the entitlements they ask for (e.g. Network Extension: packet-tunnel-provider), and are signed before the app. Delete LocalDevVPN and install it again from the IPA.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "ef38c51a1e2e9ea9611b1c7a94ed143fd99fa54e9008ce9a32652d542f54fce5"
+    "sha256": "e99fc73d69a9fc701fd5d7b4b724ec4d91107a049714963732b3a9d2f560dda3"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "2.30",
+      "build": 131,
+      "date": "2026-12-15T18:30:00-05:00",
+      "notes": "VPN and other app extensions now work with a certificate: Snowstore used to strip every app extension (PlugIns) when signing, so LocalDevVPN installed without its packet-tunnel extension and couldn't connect. Extensions are now kept, renamed under the app's new bundle ID (LocalDevVPN finds its tunnel as <app ID>.TunnelProv), get the certificate's profile and only the entitlements they ask for (e.g. Network Extension: packet-tunnel-provider), and are signed before the app. Delete LocalDevVPN and install it again from the IPA.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "e99fc73d69a9fc701fd5d7b4b724ec4d91107a049714963732b3a9d2f560dda3",
+        "size": 5171796
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
+        "sha256": "3af5453e4493f44a6ca53c28c3e62b5c3e501d95711f9977aa19a0e8f6c8889d",
+        "build": 48
+      }
+    },
+    {
       "version": "2.29",
       "build": 130,
       "date": "2026-12-15T16:40:00-05:00",
       "notes": "Clear install errors: if a file or download isn't really an IPA, Snowstore now says what it is instead of \"not a valid IPA (zip)\". That covers a .deb tweak package, a web page (HTML), a JSON error, a Git LFS pointer, a cut-off download, an empty file and a bare Mach-O. This works in Apple ID and certificate mode.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/024f1c3/Benstore.ipa",
         "sha256": "ef38c51a1e2e9ea9611b1c7a94ed143fd99fa54e9008ce9a32652d542f54fce5",
         "size": 5168348
       },

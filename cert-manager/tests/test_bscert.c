@@ -191,7 +191,36 @@ int main(int argc, char **argv) {
           CHECK(rr == 0 && !strcmp(bid, pick), "real IPA signs + installs as %s: %s", pick, rr ? sl_err() : bid);
           printf("real IPA: %s %s %s -> %s\n", nm, vr, ob, bid); }
       } }
+    // ---- 2.30: an app with a packet-tunnel extension (LocalDevVPN): the extension is kept and signed ----
+    { const char *pf[2] = {"ne.mobileprovision", "ne-explicit.mobileprovision"}, *outn[2] = {"installed-vpn.ipa", "installed-vpn-explicit.ipa"};
+      char vipa[1024]; snprintf(vipa, sizeof vipa, "%s/vpn.ipa", D);
+      for (int k = 0; k < 2; k++) {
+        sl_buf np = rd(pf[k]); bscert_signer s3 = {&id, np.p, np.n, "ABCDE12345", "Test Co"};
+        char vc[1024]; snprintf(vc, sizeof vc, "%s/cache-vpn%d", W, k); snprintf(g_installed, sizeof g_installed, "%s/%s", W, outn[k]);
+        r = bscert_install_cached(&s3, &dev, vipa, vc, NULL, NULL, NULL, bid, sizeof bid, name, sizeof name, ver, sizeof ver, &exp);
+        CHECK(r == 0 && !strcmp(bid, "com.jkcoxson.LocalDevVPN.ABCDE12345"), "NE app (%s): %s", pf[k], r ? sl_err() : bid);
+        char again[600]; snprintf(again, sizeof again, "%s", bid);   // refresh (fast path) keeps the extension too
+        char keep[1024]; snprintf(keep, sizeof keep, "%s", g_installed); snprintf(g_installed, sizeof g_installed, "%s/refresh-vpn%d.ipa", W, k);
+        r = bscert_install_cached(&s3, &dev, NULL, vc, again, NULL, NULL, bid, sizeof bid, name, sizeof name, ver, sizeof ver, &exp);
+        CHECK(r == 0, "NE app refresh: %s", r ? sl_err() : "");
+        char ax[1200]; snprintf(ax, sizeof ax, "%s/Payload/VPN.app/PlugIns/TunnelProv.appex/TunnelProv", vc);
+        sl_buf xb = {0}; CHECK(!sl_read_file(ax, &xb), "extension still there after refresh");
+        plist_t xe = bscert_macho_entitlements(xb.p, xb.n); plist_t ne = xe ? plist_dict_get_item(xe, "com.apple.developer.networking.networkextension") : NULL;
+        CHECK(ne && plist_array_get_size(ne) == 1 && !strcmp(plist_get_string_ptr(plist_array_get_item(ne, 0), NULL), "packet-tunnel-provider"), "extension entitlements read back");
+        if (xe) plist_free(xe); sl_buf_free(&xb); sl_buf_free(&np); snprintf(g_installed, sizeof g_installed, "%s", keep);
+      }
+      char nb[700];
+      bscert_nested_bundle_id("com.jkcoxson.LocalDevVPN", "com.jkcoxson.LocalDevVPN.T1", "com.jkcoxson.LocalDevVPN.TunnelProv", nb, sizeof nb);
+      CHECK(!strcmp(nb, "com.jkcoxson.LocalDevVPN.T1.TunnelProv"), "appex id %s", nb);
+      bscert_nested_bundle_id("com.jkcoxson.LocalDevVPN", "com.jkcoxson.LocalDevVPN.T1", "com.jkcoxson.LocalDevVPN.T1.TunnelProv", nb, sizeof nb);
+      CHECK(!strcmp(nb, "com.jkcoxson.LocalDevVPN.T1.TunnelProv"), "appex id idempotent %s", nb);
+      bscert_nested_bundle_id("com.a.app", "com.a.app.copy2.T1", "com.a.app.Widget", nb, sizeof nb);
+      CHECK(!strcmp(nb, "com.a.app.copy2.T1.Widget"), "appex id with copy suffix %s", nb);
+      bscert_nested_bundle_id("com.a.app", "com.a.app.T1", "org.other.Share", nb, sizeof nb);
+      CHECK(!strcmp(nb, "com.a.app.T1.Share"), "unprefixed appex id %s", nb);
+    }
     bscert_p12_free(&p); sl_buf_free(&p12);
+
   }
   // ---- 2.29: files that should be an IPA but aren't get a clear reason ----
   { char why[512]; uint8_t empty[1] = {0};

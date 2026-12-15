@@ -10,8 +10,9 @@ Both apps check `update.json` here and update themselves with one tap.
 **Downgrade:** [all past versions](https://benjaminsoble91-eng.github.io/benstore/versions.html). Open the page in Safari, tap Get, then Share → Benstore. `update.json` → `versions` lists every build with its checksum.
 
 
-## New in 2.23 to 2.29
+## New in 2.23 to 2.30
 
+- **VPN apps with a certificate (2.30):** app extensions (like LocalDevVPN's packet tunnel) are kept, renamed under the app's new bundle ID and signed with their own entitlements, so VPN, widget and share extensions work. Delete LocalDevVPN and install it again.
 - **Clear install errors (2.29):** a download that isn't really an IPA (a .deb tweak, a web page, a JSON error, an LFS pointer or a cut-off download) gets a plain explanation instead of 'not a valid IPA (zip)'.
 - **Single-App-ID certificates (2.28):** certificates whose profile has one fixed App ID (like FlareStore's) install any number of apps. Each app keeps its own bundle ID, like ESign and Feather. The certificate counter counts every installed app.
 - **Certificate installs never replace an app (2.27):** each new app gets its own bundle ID, the meter reads like 3/∞ apps, and the Apple ID Out of room picker skips certificate apps.

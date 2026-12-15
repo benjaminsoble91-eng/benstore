@@ -473,3 +473,109 @@ int bscert_sniff_ipa(const uint8_t *head, size_t hn, const uint8_t *tail, size_t
   snprintf(why, wn, "it isn't an IPA (zip): it starts with bytes %02X %02X %02X %02X (%.1f MB)", head[0], hn > 1 ? head[1] : 0, hn > 2 ? head[2] : 0, hn > 3 ? head[3] : 0, mb);
   return 1;
 }
+
+// ---------------- app extensions (2.30) ----------------
+static uint32_t rd32(const uint8_t *p, int be) {
+  return be ? ((uint32_t)p[0] << 24 | (uint32_t)p[1] << 16 | (uint32_t)p[2] << 8 | p[3]) : (p[0] | (uint32_t)p[1] << 8 | (uint32_t)p[2] << 16 | (uint32_t)p[3] << 24);
+}
+static plist_t slice_ents(const uint8_t *b, size_t n) {
+  if (n < 32) return NULL;
+  uint32_t magic = rd32(b, 0); if (magic != 0xfeedfacf && magic != 0xfeedface) return NULL;
+  size_t p = magic == 0xfeedfacf ? 32 : 28; uint32_t ncmds = rd32(b + 16, 0);
+  for (uint32_t i = 0; i < ncmds && p + 8 <= n; i++) {
+    uint32_t cmd = rd32(b + p, 0), sz = rd32(b + p + 4, 0); if (sz < 8) break;
+    if (cmd == 0x1d && p + 16 <= n) {   // LC_CODE_SIGNATURE -> SuperBlob -> entitlements blob (0xfade7171)
+      uint32_t off = rd32(b + p + 8, 0), len = rd32(b + p + 12, 0);
+      if ((size_t)off + len > n || len < 12) return NULL;
+      const uint8_t *sb = b + off; if (rd32(sb, 1) != 0xfade0cc0) return NULL;
+      uint32_t cnt = rd32(sb + 8, 1);
+      for (uint32_t j = 0; j < cnt && 12 + 8 * (size_t)j + 8 <= len; j++) {
+        uint32_t o = rd32(sb + 12 + 8 * j + 4, 1); if ((size_t)o + 8 > len) continue;
+        if (rd32(sb + o, 1) == 0xfade7171) {
+          uint32_t l = rd32(sb + o + 4, 1); if (l < 8 || (size_t)o + l > len) return NULL;
+          plist_t pl = NULL; plist_from_memory((const char *)sb + o + 8, l - 8, &pl, NULL);
+          if (pl && plist_get_node_type(pl) != PLIST_DICT) { plist_free(pl); pl = NULL; }
+          return pl;
+        }
+      }
+      return NULL;
+    }
+    p += sz;
+  }
+  return NULL;
+}
+plist_t bscert_macho_entitlements(const uint8_t *b, size_t n) {
+  if (n >= 8 && rd32(b, 1) == 0xcafebabe) {
+    uint32_t nf = rd32(b + 4, 1);
+    for (uint32_t i = 0; i < nf && 8 + 20 * (size_t)i + 20 <= n; i++) {
+      uint32_t off = rd32(b + 8 + 20 * i + 8, 1), sz = rd32(b + 8 + 20 * i + 12, 1);
+      if ((size_t)off + sz > n) continue;
+      plist_t e = slice_ents(b + off, sz); if (e) return e;
+    }
+    return NULL;
+  }
+  return slice_ents(b, n);
+}
+static int pat_ok(const char *pat, const char *v) {
+  if (!pat || !v) return 0;
+  size_t pl = strlen(pat);
+  return !strcmp(pat, v) || !strcmp(pat, "*") || (pl && pat[pl - 1] == '*' && !strncmp(pat, v, pl - 1));
+}
+static int any_ok(plist_t arr, const char *v) {
+  for (uint32_t i = 0; i < plist_array_get_size(arr); i++) {
+    plist_t it = plist_array_get_item(arr, i);
+    if (plist_get_node_type(it) == PLIST_STRING && pat_ok(plist_get_string_ptr(it, NULL), v)) return 1;
+  }
+  return 0;
+}
+static void addnote(char *note, size_t nn, const char *k) {
+  if (!note || !nn) return; size_t l = strlen(note);
+  snprintf(note + l, nn - l, "%s%s", l ? ", " : "", k);
+}
+plist_t bscert_appex_entitlements(plist_t requested, plist_t profile_ents, const char *bid, char *dropped, size_t dn) {
+  if (dropped && dn) dropped[0] = 0;
+  if (!profile_ents || plist_get_node_type(profile_ents) != PLIST_DICT) return NULL;
+  plist_t base = plist_copy(profile_ents); bscert_patch_entitlements(base, bid);
+  if (!requested || plist_get_node_type(requested) != PLIST_DICT) return base;   // nothing to go by: like the main app
+  plist_t out = plist_new_dict();
+  const char *always[] = {"application-identifier", "com.apple.developer.team-identifier", "get-task-allow", NULL};
+  for (int i = 0; always[i]; i++) { plist_t v = plist_dict_get_item(base, always[i]); if (v) plist_dict_set_item(out, always[i], plist_copy(v)); }
+  plist_dict_iter it = NULL; plist_dict_new_iter(requested, &it);
+  for (;;) {
+    char *k = NULL; plist_t rv = NULL; plist_dict_next_item(requested, it, &k, &rv); if (!k) break;
+    int skip = 0; for (int i = 0; always[i]; i++) if (!strcmp(k, always[i])) skip = 1;
+    plist_t pv = skip ? NULL : plist_dict_get_item(base, k);
+    if (skip) { free(k); continue; }
+    if (!pv) { addnote(dropped, dn, k); free(k); continue; }   // the profile doesn't grant it
+    plist_type pt = plist_get_node_type(pv), rt = plist_get_node_type(rv);
+    if (!strcmp(k, "keychain-access-groups")) plist_dict_set_item(out, k, plist_copy(pv));   // the original team's groups can't be signed
+    else if (pt == PLIST_ARRAY && rt == PLIST_ARRAY) {   // e.g. networkextension: only the values the binary asks for
+      plist_t a = plist_new_array();
+      for (uint32_t i = 0; i < plist_array_get_size(rv); i++) {
+        plist_t x = plist_array_get_item(rv, i);
+        if (plist_get_node_type(x) == PLIST_STRING && any_ok(pv, plist_get_string_ptr(x, NULL))) plist_array_append_item(a, plist_copy(x));
+        else if (plist_get_node_type(x) == PLIST_STRING) { char t[600]; snprintf(t, sizeof t, "%s=%s", k, plist_get_string_ptr(x, NULL)); addnote(dropped, dn, t); }
+      }
+      if (plist_array_get_size(a)) plist_dict_set_item(out, k, a); else plist_free(a);
+    } else if (pt == PLIST_ARRAY && rt == PLIST_STRING) {
+      if (any_ok(pv, plist_get_string_ptr(rv, NULL))) plist_dict_set_item(out, k, plist_copy(rv)); else addnote(dropped, dn, k);
+    } else if (pt == PLIST_STRING && rt == PLIST_STRING) {
+      plist_dict_set_item(out, k, plist_copy(pat_ok(plist_get_string_ptr(pv, NULL), plist_get_string_ptr(rv, NULL)) ? rv : pv));
+    } else if (pt == PLIST_STRING && rt == PLIST_ARRAY) {   // profile "*" vs. a list
+      const char *ps = plist_get_string_ptr(pv, NULL); plist_t a = plist_new_array();
+      for (uint32_t i = 0; i < plist_array_get_size(rv); i++) { plist_t x = plist_array_get_item(rv, i);
+        if (plist_get_node_type(x) == PLIST_STRING && pat_ok(ps, plist_get_string_ptr(x, NULL))) plist_array_append_item(a, plist_copy(x)); }
+      if (plist_array_get_size(a)) plist_dict_set_item(out, k, a); else { plist_free(a); addnote(dropped, dn, k); }
+    } else plist_dict_set_item(out, k, plist_copy(pv));   // bools and anything else: what the profile says
+    free(k);
+  }
+  free(it); plist_free(base);
+  return out;
+}
+void bscert_nested_bundle_id(const char *old_main, const char *new_main, const char *cur, char *out, size_t n) {
+  size_t nl = new_main ? strlen(new_main) : 0, ol = old_main ? strlen(old_main) : 0;
+  if (!cur || !*cur) { snprintf(out, n, "%s", new_main ? new_main : ""); return; }
+  if (nl && !strncmp(cur, new_main, nl) && cur[nl] == '.') { snprintf(out, n, "%s", cur); return; }   // already renamed
+  if (ol && !strncmp(cur, old_main, ol) && cur[ol] == '.') { snprintf(out, n, "%s%s", new_main, cur + ol); return; }
+  const char *last = strrchr(cur, '.'); snprintf(out, n, "%s.%s", new_main, last ? last + 1 : cur);
+}
