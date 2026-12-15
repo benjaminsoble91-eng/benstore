@@ -66,3 +66,9 @@ Ship like BSZipIPA: `python3 addon/tools/inject.py <2.24 binary> <out> @executab
 
 - FlareStore-style profiles have one fixed App ID (e.g. TEAM.net.elephant5983.ursama-jor4178). It was parsed correctly from Entitlements/application-identifier, but 2.25-2.26 forced every app to that bundle ID, and 2.27 refused a second app. ESign, Feather and zsign keep the app's own bundle ID and use the profile's entitlements as they are. iOS installs that, though features tied to the App ID (alternate icons, keychain groups, push) may not work in apps whose bundle ID differs from it. 2.28 does the same: sl_dev_profile only checks wildcard profiles, and bscert_pick_bundle_id names apps for explicit profiles like for '*'.
 - Counter: in certificate mode N = every app Snowstore installed that's on the phone (userApps, not counting Snowstore itself).
+
+## 2.29: files that aren't IPAs
+
+- 'Couldn't unpack the app: not a valid IPA (zip)' is miniz's mz_zip_reader_init_file failing: the file has no zip end record, or it couldn't be opened. The Apple ID path fails the same way. bscert_sniff_ipa reads the first 4 KB and the last 66 KB and names what the file really is: HTML, JSON, Git LFS pointer, .deb, Mach-O, gzip/7z/rar/xar, plist, a cut-off zip, or empty.
+- -[BSStore installIPA:] (every install entry point: Files, share sheet, Sources downloads, zip/remote installs) refuses such a file with that reason. The certificate unpack step also reports it, plus errno if the file couldn't be opened.
+- Tests: the sniffer against a real zip, a cut-off copy, HTML, an LFS pointer, GitHub JSON, a .deb, a Mach-O and an empty file. Optional env BSCERT_REAL_IPA / BSCERT_REAL_DEB run real files (RainTweak.ipa v1.2.0 and its .deb were checked).

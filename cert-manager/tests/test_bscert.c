@@ -178,7 +178,44 @@ int main(int argc, char **argv) {
       // an app that already ends in the team ID keeps it
       CHECK(bscert_pick_bundle_id("ABCDE12345.*", "ABCDE12345", "com.y.ABCDE12345", NULL, 0, pick, sizeof pick) == 0 && !strcmp(pick, "com.y.ABCDE12345"), "already ours %s", pick);
     }
+    // optional: a real-world IPA (BSCERT_REAL_IPA), through the same steps as a new install in certificate mode
+    { const char *real = getenv("BSCERT_REAL_IPA");
+      if (real && *real) {
+        char ck[1024], appdir[4096], ob[512], nm[256], vr[64], pick[600]; snprintf(ck, sizeof ck, "%s/real", W);
+        int rr = sl_ipa_extract(real, ck, appdir, sizeof appdir);
+        CHECK(rr == 0, "real IPA unpacks: %s", rr ? sl_err() : appdir);
+        if (!rr) { rr = sl_ipa_info(appdir, ob, sizeof ob, nm, sizeof nm, vr, sizeof vr); CHECK(rr == 0, "real IPA info");
+          CHECK(bscert_pick_bundle_id(pr.app_id, pr.team, ob, NULL, 0, pick, sizeof pick) == 0, "real IPA pick");
+          snprintf(g_installed, sizeof g_installed, "%s/real-installed.ipa", W);
+          rr = bscert_install_cached(&s, &dev, real, ck, pick, NULL, NULL, bid, sizeof bid, name, sizeof name, ver, sizeof ver, &exp);
+          CHECK(rr == 0 && !strcmp(bid, pick), "real IPA signs + installs as %s: %s", pick, rr ? sl_err() : bid);
+          printf("real IPA: %s %s %s -> %s\n", nm, vr, ob, bid); }
+      } }
     bscert_p12_free(&p); sl_buf_free(&p12);
+  }
+  // ---- 2.29: files that should be an IPA but aren't get a clear reason ----
+  { char why[512]; uint8_t empty[1] = {0};
+    sl_buf ipa = rd("app.ipa");
+    size_t tn = ipa.n < 66 * 1024 ? ipa.n : 66 * 1024;
+    CHECK(bscert_sniff_ipa(ipa.p, ipa.n < 4096 ? ipa.n : 4096, ipa.p + ipa.n - tn, tn, ipa.n, why, sizeof why) == 0, "real zip passes");
+    size_t half = ipa.n / 2;   // cut-off download
+    CHECK(bscert_sniff_ipa(ipa.p, 4096 < half ? 4096 : half, ipa.p, half, half, why, sizeof why) == 1 && strstr(why, "cut off"), "truncated: %s", why);
+    sl_buf_free(&ipa);
+    const char *html = "\n<!DOCTYPE html><html><head><title>Sign in</title>";
+    CHECK(bscert_sniff_ipa((const uint8_t *)html, strlen(html), (const uint8_t *)html, strlen(html), strlen(html), why, sizeof why) == 1 && strstr(why, "web page"), "html: %s", why);
+    const char *lfs = "version https://git-lfs.github.com/spec/v1\noid sha256:abc\nsize 107065935\n";
+    CHECK(bscert_sniff_ipa((const uint8_t *)lfs, strlen(lfs), (const uint8_t *)lfs, strlen(lfs), strlen(lfs), why, sizeof why) == 1 && strstr(why, "LFS"), "lfs: %s", why);
+    const char *js = "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com\"}";
+    CHECK(bscert_sniff_ipa((const uint8_t *)js, strlen(js), (const uint8_t *)js, strlen(js), strlen(js), why, sizeof why) == 1 && strstr(why, "Not Found"), "json: %s", why);
+    const char *deb = "!<arch>\ndebian-binary   1700000000  0     0     100644  4         QQ\n2.0\n";
+    CHECK(bscert_sniff_ipa((const uint8_t *)deb, strlen(deb), (const uint8_t *)deb, strlen(deb), strlen(deb), why, sizeof why) == 1 && strstr(why, ".deb"), "deb: %s", why);
+    const uint8_t macho[8] = {0xCF, 0xFA, 0xED, 0xFE, 12, 0, 0, 1};
+    CHECK(bscert_sniff_ipa(macho, 8, macho, 8, 8, why, sizeof why) == 1 && strstr(why, "Mach-O"), "macho: %s", why);
+    CHECK(bscert_sniff_ipa(empty, 0, empty, 0, 0, why, sizeof why) == 1 && strstr(why, "empty"), "empty: %s", why);
+    const char *real = getenv("BSCERT_REAL_DEB");
+    if (real && *real) { sl_buf b = {0}; sl_read_file(real, &b);
+      CHECK(bscert_sniff_ipa(b.p, b.n < 4096 ? b.n : 4096, b.p, b.n < 66 * 1024 ? b.n : 66 * 1024, b.n, why, sizeof why) == 1 && strstr(why, ".deb"), "real deb: %s", why);
+      printf("real .deb: %s\n", why); sl_buf_free(&b); }
   }
   sl_buf_free(&prof); sl_buf_free(&leaf); sl_buf_free(&other); sl_buf_free(&explicit_prof);
   printf("%d checks, %d failed\n", checks, fails);

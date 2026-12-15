@@ -60,6 +60,10 @@ int bscert_zip_scan(const char *zip_path, const char *out_dir, bscert_zip *out, 
 // entitlements are signed in unchanged, so the bundle ID doesn't have to equal it. Prefix wildcard: prefix + original ID.
 // Returns 0 (out set) or -1 = no free ID.
 int bscert_pick_bundle_id(const char *app_id, const char *team, const char *obid, const char *const *taken, int ntaken, char *out, size_t n);
+// Is a file that should be an IPA really a zip? head = its first bytes, tail = its last (up to 66 KB), size = file size.
+// 0 = looks like a zip (has an end-of-central-directory record). 1 = not installable; why = what it actually is
+// (web page, JSON error, Git LFS pointer, .deb tweak, bare Mach-O, cut-off download, ...).
+int bscert_sniff_ipa(const uint8_t *head, size_t hn, const uint8_t *tail, size_t tn, long long size, char *why, size_t wn);
 int bscert_password_candidates(const char *text, size_t n, char out[][128], int max);
 
 #endif

@@ -1,10 +1,10 @@
 {
-  "version": "2.28",
-  "build": "129/x",
-  "notes": "Certificate fixes: certificates whose profile has a single App ID (like FlareStore's) now install any number of apps. Each app keeps its own bundle ID and the profile's entitlements are signed in unchanged, the same way ESign, Feather and zsign do it. With a certificate selected, the counter now counts every app Snowstore installed (\"3/∞ apps\"), not only the ones signed with the certificate.",
+  "version": "2.29",
+  "build": "130/x",
+  "notes": "Clear install errors: if a file or download isn't really an IPA, Snowstore now says what it is instead of \"not a valid IPA (zip)\". That covers a .deb tweak package, a web page (HTML), a JSON error, a Git LFS pointer, a cut-off download, an empty file and a bare Mach-O. This works in Apple ID and certificate mode.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "7c4ccfff0f77e0a46f04cc86b61d49ca87c0dda3d047751bdf8a33559b814be0"
+    "sha256": "ef38c51a1e2e9ea9611b1c7a94ed143fd99fa54e9008ce9a32652d542f54fce5"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "2.29",
+      "build": 130,
+      "date": "2026-12-15T16:40:00-05:00",
+      "notes": "Clear install errors: if a file or download isn't really an IPA, Snowstore now says what it is instead of \"not a valid IPA (zip)\". That covers a .deb tweak package, a web page (HTML), a JSON error, a Git LFS pointer, a cut-off download, an empty file and a bare Mach-O. This works in Apple ID and certificate mode.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "ef38c51a1e2e9ea9611b1c7a94ed143fd99fa54e9008ce9a32652d542f54fce5",
+        "size": 5168348
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
+        "sha256": "3af5453e4493f44a6ca53c28c3e62b5c3e501d95711f9977aa19a0e8f6c8889d",
+        "build": 48
+      }
+    },
+    {
       "version": "2.28",
       "build": 129,
       "date": "2026-12-15T15:50:00-05:00",
       "notes": "Certificate fixes: certificates whose profile has a single App ID (like FlareStore's) now install any number of apps. Each app keeps its own bundle ID and the profile's entitlements are signed in unchanged, the same way ESign, Feather and zsign do it. With a certificate selected, the counter now counts every app Snowstore installed (\"3/∞ apps\"), not only the ones signed with the certificate.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/8fe4586/Benstore.ipa",
         "sha256": "7c4ccfff0f77e0a46f04cc86b61d49ca87c0dda3d047751bdf8a33559b814be0",
         "size": 5165343
       },

@@ -445,3 +445,31 @@ int bscert_pick_bundle_id(const char *app_id, const char *team, const char *obid
   }
   return -1;
 }
+
+static int starts(const uint8_t *h, size_t n, const char *m, size_t ml) { return n >= ml && !memcmp(h, m, ml); }
+int bscert_sniff_ipa(const uint8_t *head, size_t hn, const uint8_t *tail, size_t tn, long long size, char *why, size_t wn) {
+  double mb = size / 1e6;
+  if (size <= 0 || !hn) { snprintf(why, wn, "the file is empty (0 bytes). The download didn't finish or the link is broken"); return 1; }
+  int eocd = 0; for (size_t i = tn >= 22 ? tn - 22 + 1 : 0; i-- > 0;) if (tail[i] == 'P' && tail[i + 1] == 'K' && tail[i + 2] == 5 && tail[i + 3] == 6) { eocd = 1; break; }
+  if (eocd) return 0;   // a zip miniz can find its directory in (a stub in front is fine too)
+  if (starts(head, hn, "PK\x03\x04", 4)) { snprintf(why, wn, "the file is cut off: it starts like an IPA but its end is missing (only %.1f MB arrived). Download it again", mb); return 1; }
+  size_t s = 0; while (s < hn && (head[s] == ' ' || head[s] == '\n' || head[s] == '\r' || head[s] == '\t' || head[s] == 0xEF || head[s] == 0xBB || head[s] == 0xBF)) s++;
+  const uint8_t *t = head + s; size_t tl = hn - s;
+  if (tl >= 5 && (!strncasecmp((const char *)t, "<!doc", 5) || !strncasecmp((const char *)t, "<html", 5) || !strncasecmp((const char *)t, "<head", 5)))
+    { snprintf(why, wn, "it's a web page (HTML), not an app. The link opens a page instead of the .ipa file itself (%.1f KB)", size / 1e3); return 1; }
+  if (starts(t, tl, "version https://git-lfs", 23)) { snprintf(why, wn, "it's a Git LFS pointer (a small text stand-in), not the app. Use the repo's release download or the LFS media link"); return 1; }
+  if (tl && (t[0] == '{' || t[0] == '[')) {
+    char ex[121]; size_t k = 0; for (size_t i = 0; i < tl && k < 120; i++) ex[k++] = (t[i] >= 32 && t[i] < 127) ? (char)t[i] : ' '; ex[k] = 0;
+    snprintf(why, wn, "the server sent a JSON message instead of the app: %s", ex); return 1; }
+  if (starts(head, hn, "!<arch>\ndebian", 14) || starts(head, hn, "!<arch>", 7))
+    { snprintf(why, wn, "it's a .deb jailbreak tweak package, not an app. Snowstore installs .ipa apps: get the .ipa build (one with the tweak already inside)"); return 1; }
+  if (hn >= 4 && ((head[0] == 0xCF && head[1] == 0xFA && head[2] == 0xED && head[3] == 0xFE) || (head[0] == 0xCA && head[1] == 0xFE && head[2] == 0xBA && head[3] == 0xBE)))
+    { snprintf(why, wn, "it's a bare program or tweak library (Mach-O), not an app. Tweak .dylib files go in the Modded tab, apps need to be an .ipa"); return 1; }
+  if (starts(head, hn, "\x1f\x8b", 2)) { snprintf(why, wn, "it's a .tar.gz/.gz archive, not an IPA. Unpack it and install the .ipa inside"); return 1; }
+  if (starts(head, hn, "7z\xBC\xAF\x27\x1C", 6)) { snprintf(why, wn, "it's a 7-Zip archive, not an IPA. Unpack it and install the .ipa inside"); return 1; }
+  if (starts(head, hn, "Rar!", 4)) { snprintf(why, wn, "it's a RAR archive, not an IPA. Unpack it and install the .ipa inside"); return 1; }
+  if (starts(head, hn, "xar!", 4)) { snprintf(why, wn, "it's a Mac installer package (.pkg/xar), not an iPhone app"); return 1; }
+  if (starts(head, hn, "bplist", 6) || starts(t, tl, "<?xml", 5)) { snprintf(why, wn, "it's a plist/XML file, not an app"); return 1; }
+  snprintf(why, wn, "it isn't an IPA (zip): it starts with bytes %02X %02X %02X %02X (%.1f MB)", head[0], hn > 1 ? head[1] : 0, hn > 2 ? head[2] : 0, hn > 3 ? head[3] : 0, mb);
+  return 1;
+}

@@ -203,6 +203,23 @@ static BOOL dropped(NSString *e) {
   return NO;
 }
 
+
+// ---------- 2.29: say what a file that isn't an IPA really is ----------
+// nil = fine (or can't tell); otherwise a sentence for the user. Reads only the first 4 KB and the last 66 KB.
+static NSString *sniff_file(NSString *path) {
+  BOOL dir = NO; NSFileManager *fm = NSFileManager.defaultManager;
+  if (![fm fileExistsAtPath:path isDirectory:&dir]) return @"the file is gone (it was removed before Snowstore could read it). Try again";
+  if (dir) return nil;
+  FILE *f = fopen(path.fileSystemRepresentation, "rb");
+  if (!f) return [NSString stringWithFormat:@"Snowstore couldn't open the file (%s)", strerror(errno)];
+  uint8_t head[4096]; size_t hn = fread(head, 1, sizeof head, f);
+  fseeko(f, 0, SEEK_END); long long size = ftello(f);
+  size_t tn = size < 66 * 1024 ? (size_t)(size > 0 ? size : 0) : 66 * 1024; uint8_t *tail = malloc(tn ? tn : 1);
+  fseeko(f, size - (off_t)tn, SEEK_SET); tn = fread(tail, 1, tn, f); fclose(f);
+  char why[512]; int bad = bscert_sniff_ipa(head, hn, tail, tn, size, why, sizeof why); free(tail);
+  return bad ? S(why) : nil;
+}
+
 // ---------- 2.27: a certificate install never replaces another app ----------
 // Snowstore (and iOS) know apps by bundle ID: installing with an ID another app already has overwrites that app on the
 // phone, and Snowstore then drops the old entry (installIPA dedupe / "isn't on this iPhone anymore"). So a new app always
@@ -220,7 +237,11 @@ static NSString *new_app_bid(id self, NSString *cacheDir, NSString *src, NSStrin
     for (NSString *f in [fm contentsOfDirectoryAtPath:payload error:nil]) if ([f.pathExtension isEqual:@"app"]) snprintf(appdir, sizeof appdir, "%s", [payload stringByAppendingPathComponent:f].fileSystemRepresentation);
     if (!appdir[0]) {   // unpack now (the signer sees Payload/ and skips its own unpack)
       [fm createDirectoryAtPath:cache withIntermediateDirectories:YES attributes:nil error:nil];
-      if (sl_ipa_extract(src.fileSystemRepresentation, cache.fileSystemRepresentation, appdir, sizeof appdir)) return [NSString stringWithFormat:@"Couldn't unpack the app: %s", sl_err()];
+      if (sl_ipa_extract(src.fileSystemRepresentation, cache.fileSystemRepresentation, appdir, sizeof appdir)) {
+        NSString *e = S(sl_err()), *why = sniff_file(src);
+        clog_("Certificates: couldn't unpack %s: %s%s%s", src.UTF8String, e.UTF8String, why ? " / " : "", why ? why.UTF8String : "");
+        return why ? [NSString stringWithFormat:@"Couldn't install this app: %@.", why] : [NSString stringWithFormat:@"Couldn't unpack the app: %@", e];
+      }
     }
   }
   if (sl_ipa_info(appdir, obid, sizeof obid, nm, sizeof nm, ver, sizeof ver)) return [NSString stringWithFormat:@"Couldn't read the app: %s", sl_err()];
@@ -583,6 +604,15 @@ static BOOL is_cert_file(NSURL *url) {
 }
 static void h_installIPA(id self, SEL _c, NSURL *url) {
   if (is_cert_file(url)) { [BSCertImporter importURLs:@[url] from:nil done:nil]; return; }
+  if (url.isFileURL && !((BOOL (*)(id, SEL))objc_msgSend)(self, sel_registerName("busy"))) {   // any mode: a download that isn't an IPA gets a clear reason
+    BOOL sec = [url startAccessingSecurityScopedResource]; NSString *why = sniff_file(url.path); if (sec) [url stopAccessingSecurityScopedResource];
+    if (why && ![why hasPrefix:@"the file is gone"]) {
+      clog_("Not installing %s: %s", url.lastPathComponent.UTF8String, why.UTF8String);
+      id ui = [self respondsToSelector:sel_registerName("ui")] ? ((id (*)(id, SEL))objc_msgSend)(self, sel_registerName("ui")) : nil;
+      SEL fin = sel_registerName("storeFinished:message:");
+      if ([ui respondsToSelector:fin]) { ((void (*)(id, SEL, id, id))objc_msgSend)(ui, fin, [NSString stringWithFormat:@"Can't install %@: %@.", url.lastPathComponent, why], nil); return; }
+    }
+  }
   orig_installIPA(self, _c, url);
 }
 static BOOL (*orig_open)(id, SEL, UIApplication *, NSURL *, NSDictionary *);
