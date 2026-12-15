@@ -10,12 +10,13 @@ Both apps check `update.json` here and update themselves with one tap.
 **Downgrade:** [all past versions](https://benjaminsoble91-eng.github.io/benstore/versions.html). Open the page in Safari, tap Get, then Share → Benstore. `update.json` → `versions` lists every build with its checksum.
 
 
-## New in 2.23 and 2.24
+## New in 2.23, 2.24 and 2.25
 
+- **Certificate manager (2.25+):** sign apps with a certificate you bought (e.g. Flarestore) instead of your Apple ID. Settings → Apple ID → Certificates (.p12) → Import Certificate, then pick the shop's .zip (or the .p12 + .mobileprovision). See [cert-manager/README.md](cert-manager/README.md).
 - **No-VPN mode (2.23+):** install without LocalDevVPN through a relay on your Wi-Fi. See [no-vpn/README.md](no-vpn/README.md).
 - **Zip files (2.24+):** add a .zip instead of an .ipa (Files picker or Share → Snowstore) as long as it is an app: it has Payload/<Name>.app inside, or wraps a single .ipa.
 
-## Certificate manager (2.25, in review)
+## Certificate manager (2.25)
 
 Bought a certificate (e.g. from Flarestore)? Settings → Apple ID → **Certificates (.p12)** → **Import Certificate…**, pick the
 .zip it came in (or the .p12 + .mobileprovision) and enter the password if Snowstore doesn't find it in the zip. Select the

@@ -1,10 +1,10 @@
 {
-  "version": "2.24",
-  "build": "125/x",
-  "notes": "Add apps from .zip files, not just .ipa: pick a zip in Files, or share/open one in Snowstore. A zip is accepted if it is an app (Payload/<Name>.app with an Info.plist and its executable) or wraps a single .ipa; anything else gets a clear error. Includes 2.23's No-VPN mode.",
+  "version": "2.25",
+  "build": "126/x",
+  "notes": "Certificate manager: use a signing certificate you bought (e.g. from Flarestore) instead of your Apple ID. Settings -> Apple ID -> Certificates (.p12) -> Import Certificate, pick the .zip from the shop (or the .p12 + .mobileprovision); a password .txt in the zip is tried automatically, otherwise enter the password. Select the certificate and new apps are signed with it (usually valid for a year, no 3-app limit). Apps installed with your Apple ID, and Snowstore itself, keep using the Apple ID. Includes 2.24's zip installs and 2.23's No-VPN mode.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "b004a63750654847e7939e280d5d5aa67eaf1719910acb720e8e35e38d8374fb"
+    "sha256": "7031e5f642bad4759c61cd52ede984329a0411f7346161a55028cdd2076de6ad"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "2.25",
+      "build": 126,
+      "date": "2026-12-15T15:10:00-05:00",
+      "notes": "Certificate manager: use a signing certificate you bought (e.g. from Flarestore) instead of your Apple ID. Settings -> Apple ID -> Certificates (.p12) -> Import Certificate, pick the .zip from the shop (or the .p12 + .mobileprovision); a password .txt in the zip is tried automatically, otherwise enter the password. Select the certificate and new apps are signed with it (usually valid for a year, no 3-app limit). Apps installed with your Apple ID, and Snowstore itself, keep using the Apple ID. Includes 2.24's zip installs and 2.23's No-VPN mode.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "7031e5f642bad4759c61cd52ede984329a0411f7346161a55028cdd2076de6ad",
+        "size": 5157319
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
+        "sha256": "3af5453e4493f44a6ca53c28c3e62b5c3e501d95711f9977aa19a0e8f6c8889d",
+        "build": 48
+      }
+    },
+    {
       "version": "2.24",
       "build": 125,
       "date": "2026-12-13T16:20:00-05:00",
       "notes": "Add apps from .zip files, not just .ipa: pick a zip in Files, or share/open one in Snowstore. A zip is accepted if it is an app (Payload/<Name>.app with an Info.plist and its executable) or wraps a single .ipa; anything else gets a clear error. Includes 2.23's No-VPN mode.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/0990bda/Benstore.ipa",
         "sha256": "b004a63750654847e7939e280d5d5aa67eaf1719910acb720e8e35e38d8374fb",
         "size": 4749678
       },
