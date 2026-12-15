@@ -10,8 +10,9 @@ Both apps check `update.json` here and update themselves with one tap.
 **Downgrade:** [all past versions](https://benjaminsoble91-eng.github.io/benstore/versions.html). Open the page in Safari, tap Get, then Share → Benstore. `update.json` → `versions` lists every build with its checksum.
 
 
-## New in 2.23 to 2.27
+## New in 2.23 to 2.28
 
+- **Single-App-ID certificates (2.28):** certificates whose profile has one fixed App ID (like FlareStore's) install any number of apps. Each app keeps its own bundle ID, like ESign and Feather. The certificate counter counts every installed app.
 - **Certificate installs never replace an app (2.27):** each new app gets its own bundle ID, the meter reads like 3/∞ apps, and the Apple ID Out of room picker skips certificate apps.
 - **No 3-app limit with a certificate (2.26):** while a certificate is selected the slot meter shows ∞; certificate apps don't use Apple ID slots, never trigger the swap-out picker, and show their real (about 1-year) expiry.
 - **Certificate manager (2.25+):** sign apps with a certificate you bought (e.g. Flarestore) instead of your Apple ID. Settings → Apple ID → Certificates (.p12) → Import Certificate, then pick the shop's .zip (or the .p12 + .mobileprovision). See [cert-manager/README.md](cert-manager/README.md).

@@ -56,8 +56,9 @@ int bscert_zip_scan(const char *zip_path, const char *out_dir, bscert_zip *out, 
 // Bundle ID for a NEW app signed with a profile whose App ID is app_id ("TEAM.*", "TEAM.com.x.*" or explicit "TEAM.com.x.y").
 // Never one in taken[] (bundle IDs of apps Snowstore already has): iOS replaces an installed app that has the same bundle ID,
 // so reusing one would silently replace that app. Wildcard: original ID + ".TEAM" (like the Apple ID path), then
-// ".copy2", ".copy3"... before the team suffix if that's taken. Explicit: the profile's one ID.
-// Returns 0 (out set), 1 = explicit App ID already taken (out = that ID, nothing to install), -1 = no free ID.
+// ".copy2", ".copy3"... before the team suffix if that's taken. An explicit (single) App ID is named the same way: its
+// entitlements are signed in unchanged, so the bundle ID doesn't have to equal it. Prefix wildcard: prefix + original ID.
+// Returns 0 (out set) or -1 = no free ID.
 int bscert_pick_bundle_id(const char *app_id, const char *team, const char *obid, const char *const *taken, int ntaken, char *out, size_t n);
 int bscert_password_candidates(const char *text, size_t n, char out[][128], int max);
 

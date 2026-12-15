@@ -125,10 +125,14 @@ int main(int argc, char **argv) {
     r = bscert_install_cached(&s, &dev, NULL, cache, again, NULL, NULL, bid, sizeof bid, name, sizeof name, ver, sizeof ver, &exp);
     CHECK(r == 0, "refresh with certificate: %s", r ? sl_err() : "");
     snprintf(g_installed, sizeof g_installed, "%s/installed-explicit.ipa", W);   // keep installed.ipa for run_tests.sh to inspect
-    // explicit profile for another app: refused with a clear message
+    // explicit (single App ID) profile, another app: signs with its own bundle ID, entitlements exactly as in the profile
     bscert_signer s2 = {&id, explicit_prof.p, explicit_prof.n, "ABCDE12345", "Test Co"}; char cache2[1024]; snprintf(cache2, sizeof cache2, "%s/cache2", W);
     r = bscert_install_cached(&s2, &dev, ipa, cache2, NULL, NULL, NULL, bid, sizeof bid, name, sizeof name, ver, sizeof ver, &exp);
-    CHECK(r != 0 && strstr(sl_err(), "can't sign"), "explicit profile mismatch: %s", sl_err());
+    CHECK(r == 0 && !strcmp(bid, "com.example.demo.ABCDE12345"), "explicit profile, other app: %s", r ? sl_err() : bid);
+    { char inf[1200]; snprintf(inf, sizeof inf, "%s/Payload", cache2); char ad[1200]; snprintf(ad, sizeof ad, "%s/Payload/Demo.app", cache2);
+      plist_t e = sl_profile_decode(explicit_prof.p, explicit_prof.n); plist_t en = e ? plist_dict_get_item(e, "Entitlements") : NULL;
+      CHECK(en && !strcmp(plist_get_string_ptr(plist_dict_get_item(en, "application-identifier"), NULL), "ABCDE12345.com.other.app"), "explicit entitlements unchanged");
+      if (e) plist_free(e); (void)inf; (void)ad; }
     // same explicit profile with its own bundle ID (what BSCerts.m passes as forced_bid): signs
     r = bscert_install_cached(&s2, &dev, ipa, cache2, "com.other.app", NULL, NULL, bid, sizeof bid, name, sizeof name, ver, sizeof ver, &exp);
     CHECK(r == 0 && !strcmp(bid, "com.other.app"), "explicit profile with its bundle ID: %s", r ? sl_err() : bid);
@@ -154,10 +158,19 @@ int main(int argc, char **argv) {
       CHECK(!strcmp(ids[0], "com.example.demo.ABCDE12345") && !strcmp(ids[1], "com.example.demo.copy2.ABCDE12345") && !strcmp(ids[4], "com.example.demo.copy5.ABCDE12345"),
             "sim ids %s %s %s", ids[0], ids[1], ids[4]);
       for (int i = 0; i < 5; i++) CHECK(bscert_appid_matches(pr.app_id, ids[i]), "sim id %s covered by the profile", ids[i]);
-      // explicit App ID profile: the first app gets its one ID; a second app is refused instead of replacing the first
-      const char *ex[1] = {"com.other.app"}; char pick[600];
-      CHECK(bscert_pick_bundle_id("ABCDE12345.com.other.app", "ABCDE12345", "com.example.demo", NULL, 0, pick, sizeof pick) == 0 && !strcmp(pick, "com.other.app"), "explicit first %s", pick);
-      CHECK(bscert_pick_bundle_id("ABCDE12345.com.other.app", "ABCDE12345", "com.example.demo", ex, 1, pick, sizeof pick) == 1, "explicit second refused");
+      // explicit App ID profile (FlareStore-style random ID): any number of apps, each with its own bundle ID, never the
+      // ID another app (e.g. one installed by 2.25/2.26 under the profile's ID) already has
+      const char *ex[2] = {"net.elephant5983.ursama-jor4178", "com.example.demo.ABCDE12345"}; char pick[600];
+      CHECK(bscert_pick_bundle_id("ABCDE12345.net.elephant5983.ursama-jor4178", "ABCDE12345", "com.example.demo", ex, 1, pick, sizeof pick) == 0 && !strcmp(pick, "com.example.demo.ABCDE12345"), "explicit second app %s", pick);
+      CHECK(bscert_pick_bundle_id("ABCDE12345.net.elephant5983.ursama-jor4178", "ABCDE12345", "com.example.demo", ex, 2, pick, sizeof pick) == 0 && !strcmp(pick, "com.example.demo.copy2.ABCDE12345"), "explicit copy %s", pick);
+      { const char *el[8]; int ne = 0; char eid[8][600];
+        for (int k = 0; k < 5; k++) { char ck[1024]; snprintf(ck, sizeof ck, "%s/simx%d", W, k);
+          CHECK(bscert_pick_bundle_id("ABCDE12345.com.other.app", "ABCDE12345", "com.example.demo", el, ne, eid[k], sizeof eid[k]) == 0, "explicit sim pick %d", k);
+          r = bscert_install_cached(&s2, &dev, ipa, ck, eid[k], NULL, NULL, bid, sizeof bid, name, sizeof name, ver, sizeof ver, &exp);
+          CHECK(r == 0 && !strcmp(bid, eid[k]), "explicit sim %d: %s", k, r ? sl_err() : bid);
+          for (int i = 0; i < ne; i++) CHECK(strcmp(el[i], eid[k]), "explicit sim %d reused %s", k, eid[k]);
+          el[ne++] = eid[k]; }
+        CHECK(ne == 5, "explicit sim: 5 apps"); }
       // prefix wildcard: prefix + original ID, copies after it
       const char *pw2[1] = {"com.x.com.example.demo"};
       CHECK(bscert_pick_bundle_id("ABCDE12345.com.x.*", "ABCDE12345", "com.example.demo", NULL, 0, pick, sizeof pick) == 0 && !strcmp(pick, "com.x.com.example.demo"), "prefix pick %s", pick);

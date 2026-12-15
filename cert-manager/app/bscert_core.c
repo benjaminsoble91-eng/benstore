@@ -426,8 +426,9 @@ static int bid_taken(const char *b, const char *const *taken, int nt) { for (int
 int bscert_pick_bundle_id(const char *app_id, const char *team, const char *obid, const char *const *taken, int ntaken, char *out, size_t n) {
   const char *dot = app_id ? strchr(app_id, '.') : NULL; const char *pat = dot ? dot + 1 : (app_id ? app_id : "");
   size_t pl = strlen(pat); if (!obid || !*obid || !out || n < 2) return -1;
-  if (!pl || pat[pl - 1] != '*') { snprintf(out, n, "%s", pat); return bid_taken(out, taken, ntaken) ? 1 : 0; }
-  char prefix[300]; snprintf(prefix, sizeof prefix, "%.*s", (int)(pl - 1), pat);
+  // Explicit (single) App ID, e.g. FlareStore's random "TEAM.net.elephant5983.ursama-jor4178": the profile's entitlements are
+  // signed in as they are, and the app keeps its own bundle ID (what ESign/Feather/zsign do), so it's named like a "*" profile.
+  char prefix[300]; if (pl && pat[pl - 1] == '*') snprintf(prefix, sizeof prefix, "%.*s", (int)(pl - 1), pat); else prefix[0] = 0;
   const char *t = team ? team : ""; size_t tl = strlen(t), ol = strlen(obid);
   char base[600]; int team_suffix = 0;
   if (!prefix[0]) {

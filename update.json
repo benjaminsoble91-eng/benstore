@@ -1,10 +1,10 @@
 {
-  "version": "2.27",
-  "build": "128/x",
-  "notes": "Certificate fixes: installing with a certificate never replaces, parks or removes another app anymore. Every new app gets its own bundle ID (a second copy of the same app installs alongside as .copy2), and a single-App-ID profile refuses a second app instead of overwriting the first. The slot meter reads like \"3/∞ apps\" (apps signed with your certificate) and updates as soon as you pick or clear a certificate. In Apple ID mode the Out of room picker no longer offers certificate apps.",
+  "version": "2.28",
+  "build": "129/x",
+  "notes": "Certificate fixes: certificates whose profile has a single App ID (like FlareStore's) now install any number of apps. Each app keeps its own bundle ID and the profile's entitlements are signed in unchanged, the same way ESign, Feather and zsign do it. With a certificate selected, the counter now counts every app Snowstore installed (\"3/∞ apps\"), not only the ones signed with the certificate.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "6097bf895506bf9a336e87ec3464e7c4cfaeeca21560fa84b1590c1a6bb8e93d"
+    "sha256": "7c4ccfff0f77e0a46f04cc86b61d49ca87c0dda3d047751bdf8a33559b814be0"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "2.28",
+      "build": 129,
+      "date": "2026-12-15T15:50:00-05:00",
+      "notes": "Certificate fixes: certificates whose profile has a single App ID (like FlareStore's) now install any number of apps. Each app keeps its own bundle ID and the profile's entitlements are signed in unchanged, the same way ESign, Feather and zsign do it. With a certificate selected, the counter now counts every app Snowstore installed (\"3/∞ apps\"), not only the ones signed with the certificate.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "7c4ccfff0f77e0a46f04cc86b61d49ca87c0dda3d047751bdf8a33559b814be0",
+        "size": 5165343
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
+        "sha256": "3af5453e4493f44a6ca53c28c3e62b5c3e501d95711f9977aa19a0e8f6c8889d",
+        "build": 48
+      }
+    },
+    {
       "version": "2.27",
       "build": 128,
       "date": "2026-12-15T15:35:00-05:00",
       "notes": "Certificate fixes: installing with a certificate never replaces, parks or removes another app anymore. Every new app gets its own bundle ID (a second copy of the same app installs alongside as .copy2), and a single-App-ID profile refuses a second app instead of overwriting the first. The slot meter reads like \"3/∞ apps\" (apps signed with your certificate) and updates as soon as you pick or clear a certificate. In Apple ID mode the Out of room picker no longer offers certificate apps.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/197ddf5/Benstore.ipa",
         "sha256": "6097bf895506bf9a336e87ec3464e7c4cfaeeca21560fa84b1590c1a6bb8e93d",
         "size": 5165240
       },

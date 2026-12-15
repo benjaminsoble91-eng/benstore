@@ -233,8 +233,8 @@ static NSString *new_app_bid(id self, NSString *cacheDir, NSString *src, NSStrin
   for (NSDictionary *p in parked) if ([p[@"bundleID"] length] && ![p[@"cacheDir"] isEqual:cacheDir]) { [taken addObject:p[@"bundleID"]]; names[p[@"bundleID"]] = p[@"name"] ?: p[@"bundleID"]; }
   const char **t = calloc(taken.count, sizeof *t); for (NSUInteger i = 0; i < taken.count; i++) t[i] = [taken[i] UTF8String];
   char bid[600]; int r = bscert_pick_bundle_id(pr->app_id, pr->team, obid, t, (int)taken.count, bid, sizeof bid); free(t);
-  if (r == 1) return [NSString stringWithFormat:@"This certificate's profile only covers one App ID (%s), and %@ already uses it. Installing would replace %@, so nothing was changed. A certificate with a wildcard (*) profile can install any number of apps.", bid, names[S(bid)] ?: @"another app", names[S(bid)] ?: @"it"];
   if (r) return @"Couldn't find a free bundle ID for this app.";
+  if (!pr->wildcard) clog_("Certificates: profile App ID is %s (single ID); %s installs as %s with the profile's entitlements unchanged", pr->app_id, obid, bid);
   if (strstr(bid, ".copy")) clog_("Certificates: %s is already used by another app, so this one installs as %s (nothing gets replaced)", obid, bid);
   *out = S(bid); return nil;
 }
@@ -249,7 +249,7 @@ static NSString *cert_install(id self, NSString *cid, NSString *src, NSString *c
   NSString *cache = ((id (*)(id, SEL, id))objc_msgSend)(self, sel_registerName("cachePath:"), cacheDir);
   if (!forced.length && !src.length && app) forced = [app valueForKey:@"bundleID"];   // bring back a parked app: same ID as before
   if (forced.length) {   // refresh / re-sign: keeps the app's own bundle ID
-    if (!bscert_appid_matches(pr.app_id, forced.UTF8String)) { free(ident.cert_der); free(ident.key_pem); return [NSString stringWithFormat:@"This certificate's profile (%s) doesn't cover %@.", pr.app_id, forced]; }
+    if (pr.wildcard && !bscert_appid_matches(pr.app_id, forced.UTF8String)) { free(ident.cert_der); free(ident.key_pem); return [NSString stringWithFormat:@"This certificate's profile (%s) doesn't cover %@.", pr.app_id, forced]; }
   } else if (src.length) {   // new app: a bundle ID no other app uses, so iOS never replaces one
     NSString *pe = new_app_bid(self, cacheDir, src, cache, &pr, &forced);
     if (pe) { free(ident.cert_der); free(ident.key_pem); return pe; }
@@ -290,6 +290,10 @@ static BOOL is_cert_app(id app) {
   NSString *dir = [app respondsToSelector:sel_registerName("cacheDir")] ? ((id (*)(id, SEL))objc_msgSend)(app, sel_registerName("cacheDir")) : nil;
   return dir.length && cert_info(app_map()[dir]) != nil;
 }
+// Apps Snowstore installed that are on the phone, signed either way (parked / missing ones live in parkedApps, not here).
+static NSUInteger installed_count(void) {
+  NSUInteger n = 0; for (id a in store_user_apps()) if (![[a valueForKey:@"bundleID"] isEqual:NSBundle.mainBundle.bundleIdentifier]) n++; return n;
+}
 static NSUInteger cert_app_count(void) {
   NSUInteger n = 0; for (id a in ((id (*)(id, SEL))objc_msgSend)(store(), sel_registerName("apps"))) if (is_cert_app(a)) n++; return n;
 }
@@ -316,8 +320,8 @@ static void fix_meter(UIView *root) {
     NSDictionary *a1 = l.attributedText.length ? [l.attributedText attributesAtIndex:0 effectiveRange:NULL] : @{};
     NSDictionary *a2 = l.attributedText.length ? [l.attributedText attributesAtIndex:l.attributedText.length - 1 effectiveRange:NULL] : @{};
     l.tag = METER_TAG;
-    NSMutableAttributedString *t = [[NSMutableAttributedString alloc] initWithString:[NSString stringWithFormat:@"%ld", (long)MIN(inf ? (NSInteger)cert_app_count() : used, 999)] attributes:a1];
-    [t appendAttributedString:[[NSAttributedString alloc] initWithString:inf ? @"/∞ apps" : @" of 3 slots" attributes:a2]];   // certificate: "3/∞ apps" = apps signed with a certificate
+    NSMutableAttributedString *t = [[NSMutableAttributedString alloc] initWithString:[NSString stringWithFormat:@"%ld", (long)MIN(inf ? (NSInteger)installed_count() : used, 999)] attributes:a1];
+    [t appendAttributedString:[[NSAttributedString alloc] initWithString:inf ? @"/∞ apps" : @" of 3 slots" attributes:a2]];   // certificate: "3/∞ apps" = every app Snowstore installed that's on the phone
     if (!inf && used >= 3) t = [[NSMutableAttributedString alloc] initWithString:@"Full" attributes:a1];
     l.attributedText = t;
   }

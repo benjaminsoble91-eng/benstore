@@ -27,7 +27,7 @@ The password goes in the iPhone's Keychain (this device only); the files stay in
   (`TEAMID.*` → `TEAMID.<bundle id>` in `application-identifier` and `keychain-access-groups`).
 - `app/bscert_core.c`: .p12 reader (MAC/password check, AES/PBES2, 3DES, unencrypted bags; RC2 certificate bags via iOS's
   `SecPKCS12Import`), profile reader (team, expiry, type, devices, whether it includes the certificate), zip scanner.
-- Bundle IDs get the certificate's team ID appended, like Apple ID installs. An explicit (non-wildcard) profile signs only its own bundle ID.
+- Bundle IDs get the certificate's team ID appended, like Apple ID installs. An explicit (single App ID) profile works the same way: its entitlements are signed in unchanged and each app keeps its own bundle ID (2.28+).
 
 ## Build / test
 
@@ -61,3 +61,8 @@ Ship like BSZipIPA: `python3 addon/tools/inject.py <2.24 binary> <out> @executab
 - Apple ID mode: the 'Out of room' picker (-[ui storeChooseApp:message:options:] during makeRoom) hides certificate apps.
 - The meter reads like '3/∞ apps' (the number of apps signed with a certificate). It redraws on BSChanged, which fires when you pick, clear or delete a certificate.
 - Tests: installs 5 copies of the same app in certificate mode, models Snowstore's dedupe and iOS replacement, and asserts nothing is removed.
+
+## 2.28: single-App-ID profiles
+
+- FlareStore-style profiles have one fixed App ID (e.g. TEAM.net.elephant5983.ursama-jor4178). It was parsed correctly from Entitlements/application-identifier, but 2.25-2.26 forced every app to that bundle ID, and 2.27 refused a second app. ESign, Feather and zsign keep the app's own bundle ID and use the profile's entitlements as they are. iOS installs that, though features tied to the App ID (alternate icons, keychain groups, push) may not work in apps whose bundle ID differs from it. 2.28 does the same: sl_dev_profile only checks wildcard profiles, and bscert_pick_bundle_id names apps for explicit profiles like for '*'.
+- Counter: in certificate mode N = every app Snowstore installed that's on the phone (userApps, not counting Snowstore itself).

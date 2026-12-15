@@ -13,7 +13,7 @@ int sl_dev_profile(sl_dev *d, const char *bundle_id, const char *name, sl_buf *p
   if (!g_signer) return sl_fail("no certificate selected");
   bscert_profile p; char err[256];
   if (bscert_profile_parse(g_signer->profile, g_signer->profile_len, &p, err, sizeof err)) return sl_fail("%s", err);
-  if (!bscert_appid_matches(p.app_id, bundle_id))
+  if (p.wildcard && !bscert_appid_matches(p.app_id, bundle_id))   // explicit App ID: entitlements are used as-is, any bundle ID
     return sl_fail("the certificate's provisioning profile is for %s, so it can't sign %s", p.app_id, bundle_id);
   snprintf(g_bid, sizeof g_bid, "%s", bundle_id);
   sl_buf_put(profile, g_signer->profile, g_signer->profile_len);
