@@ -4,26 +4,15 @@ On-device iOS sideloader (Apple ID signing) + installer for Mac. The repo, bundl
 
 - **Mac installer:** [Snowstore-Installer.zip](https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip)
 - **iPhone app:** [Benstore.ipa](https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa)
-- **Snowstore Buddy (certificate re-signer):** [SnowstoreBuddy.ipa](https://benjaminsoble91-eng.github.io/benstore/buddy/SnowstoreBuddy.ipa). See below.
 
 Both apps check `update.json` here and update themselves with one tap.
 
 **Downgrade:** [all past versions](https://benjaminsoble91-eng.github.io/benstore/versions.html). Open the page in Safari, tap Get, then Share → Benstore. `update.json` → `versions` lists every build with its checksum.
 
 
+## New in 2.23 to 2.31
 
-## Snowstore Buddy: re-sign Snowstore with your certificate
-
-A small companion that keeps Snowstore alive with a certificate (like Flarestore's) when the Apple ID signature expires.
-
-1. In Snowstore 2.30+, select your certificate (Settings → Apple ID → Certificates) and install [SnowstoreBuddy.ipa](https://benjaminsoble91-eng.github.io/benstore/buddy/SnowstoreBuddy.ipa). It's signed with the certificate and has its own bundle ID, so it doesn't replace Snowstore.
-2. Open the buddy, import the same certificate there (zip, or .p12 + .mobileprovision) and do the pairing / LocalDevVPN setup.
-3. When Snowstore expires, open the buddy and tap **Re-sign latest Snowstore** (or pick an IPA from Files). Snowstore keeps its bundle ID and is replaced in place over Wi-Fi.
-
-The first switch from Apple ID to certificate needs Snowstore deleted first (iOS won't let a different team replace an app), and that removes Snowstore's data. After that, re-signs keep it. Details and limits are in [buddy/README.md](buddy/README.md).
-
-## New in 2.23 to 2.30
-
+- **Re-sign Snowstore with a certificate (2.31):** Settings → Apple ID → Certificates → Snowstore Itself → "Re-sign Snowstore with this cert". Already signed by that cert's team: replaced in place, data kept. Signed with your Apple ID: a cert-signed copy is installed next to it as com.mymculture.benstore.<TEAM> (iOS won't let another team replace it in place). A cert-signed Snowstore updates itself with the cert.
 - **VPN apps with a certificate (2.30):** app extensions (like LocalDevVPN's packet tunnel) are kept, renamed under the app's new bundle ID and signed with their own entitlements, so VPN, widget and share extensions work. Delete LocalDevVPN and install it again.
 - **Clear install errors (2.29):** a download that isn't really an IPA (a .deb tweak, a web page, a JSON error, an LFS pointer or a cut-off download) gets a plain explanation instead of 'not a valid IPA (zip)'.
 - **Single-App-ID certificates (2.28):** certificates whose profile has one fixed App ID (like FlareStore's) install any number of apps. Each app keeps its own bundle ID, like ESign and Feather. The certificate counter counts every installed app.

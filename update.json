@@ -1,10 +1,10 @@
 {
-  "version": "2.30",
-  "build": "131/x",
-  "notes": "VPN and other app extensions now work with a certificate: Snowstore used to strip every app extension (PlugIns) when signing, so LocalDevVPN installed without its packet-tunnel extension and couldn't connect. Extensions are now kept, renamed under the app's new bundle ID (LocalDevVPN finds its tunnel as <app ID>.TunnelProv), get the certificate's profile and only the entitlements they ask for (e.g. Network Extension: packet-tunnel-provider), and are signed before the app. Delete LocalDevVPN and install it again from the IPA.",
+  "version": "2.31",
+  "build": "132/x",
+  "notes": "Re-sign Snowstore with a certificate: Settings > Apple ID > Certificates now has a \"Snowstore Itself\" section with \"Re-sign Snowstore with this cert\" for each imported certificate. If Snowstore is already signed by that certificate's team, it's re-signed and replaced in place, keeping its data. If it's signed with your Apple ID (a different team), iOS won't replace it in place, so Snowstore installs a copy of itself signed with the certificate next to it (com.mymculture.benstore.<TEAM>). A Snowstore signed with a certificate updates and refreshes itself with that certificate instead of the Apple ID. Snowstore Buddy is withdrawn.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "e99fc73d69a9fc701fd5d7b4b724ec4d91107a049714963732b3a9d2f560dda3"
+    "sha256": "525d8f694fc7c165b13d7c80d8a54b8845b5c4f56b45676f59a9ba952cf4b426"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "2.31",
+      "build": 132,
+      "date": "2026-12-15T22:30:00-05:00",
+      "notes": "Re-sign Snowstore with a certificate: Settings > Apple ID > Certificates now has a \"Snowstore Itself\" section with \"Re-sign Snowstore with this cert\" for each imported certificate. If Snowstore is already signed by that certificate's team, it's re-signed and replaced in place, keeping its data. If it's signed with your Apple ID (a different team), iOS won't replace it in place, so Snowstore installs a copy of itself signed with the certificate next to it (com.mymculture.benstore.<TEAM>). A Snowstore signed with a certificate updates and refreshes itself with that certificate instead of the Apple ID. Snowstore Buddy is withdrawn.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "525d8f694fc7c165b13d7c80d8a54b8845b5c4f56b45676f59a9ba952cf4b426",
+        "size": 5175676
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
+        "sha256": "3af5453e4493f44a6ca53c28c3e62b5c3e501d95711f9977aa19a0e8f6c8889d",
+        "build": 48
+      }
+    },
+    {
       "version": "2.30",
       "build": 131,
       "date": "2026-12-15T18:30:00-05:00",
       "notes": "VPN and other app extensions now work with a certificate: Snowstore used to strip every app extension (PlugIns) when signing, so LocalDevVPN installed without its packet-tunnel extension and couldn't connect. Extensions are now kept, renamed under the app's new bundle ID (LocalDevVPN finds its tunnel as <app ID>.TunnelProv), get the certificate's profile and only the entitlements they ask for (e.g. Network Extension: packet-tunnel-provider), and are signed before the app. Delete LocalDevVPN and install it again from the IPA.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/bad56c7/Benstore.ipa",
         "sha256": "e99fc73d69a9fc701fd5d7b4b724ec4d91107a049714963732b3a9d2f560dda3",
         "size": 5171796
       },

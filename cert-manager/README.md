@@ -82,3 +82,10 @@ Ship like BSZipIPA: `python3 addon/tools/inject.py <2.24 binary> <out> @executab
 - The main app's entitlements are unchanged (the profile's, wildcard filled in).
 - Tests: a LocalDevVPN-shaped app (main + PlugIns/TunnelProv.appex + Watch) with a wildcard and a FlareStore-style single-App-ID profile that grant Network Extension. They check that the extension is kept with ID <app>.TunnelProv, its profile, entitlements and certificate signature, the app's seal covering it, the refresh path, and the Watch app gone. The real LocalDevVPN 1.4.0 IPA was run through it with BSCERT_REAL_IPA.
 - Apps installed with 2.25-2.29 have no extensions in their cache; delete and install them again to get them.
+
+## 2.31: re-sign Snowstore with a certificate
+
+- Certificates screen: new section "Snowstore Itself", one row per certificate, "Re-sign Snowstore with this cert".
+- resign_self signs the running bundle (NSBundle.mainBundle.bundlePath) with bscert_install_cached, forced bundle ID = the current one (in place) or com.mymculture.benstore.<TEAM> (copy alongside). Connects with -[BSStore connect:], needs Wi-Fi, runs inside -[BSStore run:].
+- The running team is read from the running app's embedded.mobileprovision. Same team as the certificate: in place, with sl_rp_set_self_install so Snowstore closes for iOS to finish. Different team: the alert offers the copy alongside, or trying in place (iOS refuses with MismatchedApplicationIdentifierEntitlement; the error explains).
+- h_src: cache "_self" (Snowstore's own update/refresh) uses self_cert(), the imported certificate whose team signed the running Snowstore, if there is one.

@@ -36,6 +36,8 @@ static const char *(*m_err)(void);
 static void (*m_log)(const char *, ...);
 static int g_layout_bad;
 static BOOL hook(Class c, const char *sel, IMP imp, void *orig);
+static NSString *self_cert(void);   // 2.31
+static void say(UIViewController *vc, NSString *title, NSString *msg);
 static __thread int g_cert_job;   // this job's install was signed with a certificate (set per installSource call)
 
 static void clog_(const char *fmt, ...) {
@@ -402,7 +404,8 @@ static NSString *h_make_room(id self, SEL _c, NSString *err, bs_ctx *c, NSString
 }
 static NSString *h_src(id self, SEL _c, NSString *src, NSString *cacheDir, NSString *bid, bs_ctx *c, id app) {
   NSString *cid = nil;
-  if (!g_layout_bad && cacheDir.length && ![cacheDir isEqual:@"_self"]) {   // Snowstore itself always uses the Apple ID
+  if (!g_layout_bad && cacheDir.length && [cacheDir isEqual:@"_self"]) cid = self_cert();   // 2.31: a certificate-signed Snowstore updates itself with that certificate
+  else if (!g_layout_bad && cacheDir.length) {   // otherwise Snowstore itself uses the Apple ID
     cid = app_map()[cacheDir];
     if (!cid && src.length) cid = active_id();   // a new app while a certificate is selected
   }
@@ -413,6 +416,111 @@ static NSString *h_src(id self, SEL _c, NSString *src, NSString *cacheDir, NSStr
   NSString *pending; @synchronized (g_pending) { pending = g_pending[@((uintptr_t)c)]; [g_pending removeObjectForKey:@((uintptr_t)c)]; }
   if (pending) { NSString *le = orig_login(self, sel_registerName("login:as:"), c, pending.length ? pending : nil); if (le) return le; }
   return orig_src(self, _c, src, cacheDir, bid, c, app);
+}
+
+
+// ---------- 2.31: "Re-sign Snowstore with this cert" (Settings -> Apple ID -> Certificates) ----------
+// Signs the running Snowstore's own bundle with an imported certificate and installs it over Wi-Fi through the same cert path as any
+// certificate install (BSCerts' copy of Benstore's flow, including app extensions).
+//  - Snowstore already signed by this certificate's team: re-signed in place under its current bundle ID. Data stays.
+//  - Snowstore signed by another team (your Apple ID): iOS won't let a different team replace an installed app
+//    (MismatchedApplicationIdentifierEntitlement), and Snowstore can't delete itself. So a certificate-signed copy is installed
+//    alongside, as com.mymculture.benstore.<TEAM>, with its own (empty) data. The Apple ID copy can be deleted afterwards.
+//  - Once Snowstore runs certificate-signed, its own updates and refreshes (cache "_self") are signed with that certificate too.
+static void (*m_self_install)(int, void (*)(void));
+static void self_handoff(void) {
+  dispatch_async(dispatch_get_main_queue(), ^{ clog_("Certificates: closing Snowstore so iOS can finish replacing it"); });
+  [NSUserDefaults.standardUserDefaults synchronize]; usleep(1500000); exit(0);
+}
+static NSString *running_team(void) {
+  NSData *p = [NSData dataWithContentsOfFile:[NSBundle.mainBundle.bundlePath stringByAppendingPathComponent:@"embedded.mobileprovision"]];
+  bscert_profile pr; char err[128];
+  if (!p.length || bscert_profile_parse(p.bytes, p.length, &pr, err, sizeof err)) return nil;
+  return S(pr.team);
+}
+// The imported certificate whose team signed the running Snowstore (nil = Apple ID or unknown).
+static NSString *self_cert(void) {
+  NSString *t = running_team(); if (!t.length) return nil;
+  for (NSDictionary *i in all_certs()) if ([i[@"team"] isEqual:t]) return i[@"id"];
+  return nil;
+}
+static NSString *side_bid(NSString *team) { return [@"com.mymculture.benstore." stringByAppendingString:team ?: @""]; }
+
+// Runs on BSStore's job queue. alongside: install the certificate copy next to Snowstore; otherwise replace Snowstore in place.
+static NSString *resign_self(id st, NSString *cid, BOOL alongside) {
+  if (g_layout_bad) return @"This Snowstore build can't sign with imported certificates (Settings → Logs has details).";
+  NSDictionary *info = cert_info(cid); if (!info) return @"That certificate isn't imported anymore.";
+  BOOL usable; NSString *cs = cert_status(info, &usable); if (!usable) return [NSString stringWithFormat:@"Can't sign with \"%@\": %@.", info[@"name"], cs];
+  sl_identity ident; NSData *prof; NSString *e = cert_identity(cid, &ident, &prof); if (e) return e;
+  bscert_profile pr; char err[256]; bscert_profile_parse(prof.bytes, prof.length, &pr, err, sizeof err);
+  NSString *me = NSBundle.mainBundle.bundleIdentifier, *bid = alongside ? side_bid(S(pr.team)) : me;
+  NSString *out = nil; bs_ctx c; memset(&c, 0, sizeof c);
+  if ((e = ((id (*)(id, SEL, bs_ctx *))objc_msgSend)(st, sel_registerName("connect:"), &c))) out = e;
+  else if (c.deferred && !c.connected) out = @"Re-signing Snowstore with a certificate needs Wi-Fi. Connect to Wi-Fi and try again.";
+  if (!out && pr.wildcard && !bscert_appid_matches(pr.app_id, bid.UTF8String)) out = [NSString stringWithFormat:@"This certificate's profile (%s) doesn't cover %@.", pr.app_id, bid];
+  if (!out) {
+    NSString *cache = [NSTemporaryDirectory() stringByAppendingPathComponent:alongside ? @"bscert-self-side" : @"bscert-self"];
+    [NSFileManager.defaultManager removeItemAtPath:cache error:nil];
+    bscert_signer s = {&ident, prof.bytes, prof.length, pr.team, pr.team_name};
+    clog_("Certificates: re-signing Snowstore with %s (team %s) as %s%s", [info[@"name"] UTF8String], pr.team, bid.UTF8String, alongside ? " (a copy next to it)" : " (in place)");
+    if (!alongside && m_self_install) m_self_install(1, self_handoff);   // installing over the running app: close it so iOS can finish
+    char obid[600], name[256], ver[64]; int64_t exp = 0; int r = -1;
+    for (int t = 0; ; t++) {
+      r = bscert_install_cached(&s, &c.dev, NSBundle.mainBundle.bundlePath.fileSystemRepresentation, cache.fileSystemRepresentation, bid.UTF8String, prog_cb, (__bridge void *)st,
+                                obid, sizeof obid, name, sizeof name, ver, sizeof ver, &exp);
+      if (!r) break;
+      e = S(sl_err());
+      if (t >= 3 || !dropped(e)) break;
+      if (m_close) m_close(&c.dev); usleep(800000);
+      if (!((BOOL (*)(id, SEL))objc_msgSend)(st, sel_registerName("waitForVPN"))) break;
+      if (m_connect && m_connect(&c.dev)) break;
+    }
+    if (!alongside && m_self_install) m_self_install(0, NULL);
+    if (r) {
+      if ([e containsString:@"MismatchedApplicationIdentifierEntitlement"])
+        out = alongside ? [NSString stringWithFormat:@"A copy of Snowstore (%@) is already on this iPhone, signed by a different team. Delete that copy from the Home Screen, then try again.\n\n(%@)", bid, e]
+                        : [NSString stringWithFormat:@"iOS won't replace Snowstore in place because it's signed by a different team (your Apple ID). Use \"Install a Copy Signed With This Cert\" instead.\n\n(%@)", e];
+      else if ([e containsString:@"ApplicationVerificationFailed"]) out = [NSString stringWithFormat:@"iOS rejected the signature. The certificate may be revoked, or this iPhone isn't in its profile.\n\n(%@)", e];
+      else out = ((id (*)(id, SEL, id))objc_msgSend)(st, sel_registerName("onPhone:"), e);
+    } else clog_("Certificates: Snowstore re-signed with the certificate as %s ✓", obid);
+    [NSFileManager.defaultManager removeItemAtPath:cache error:nil];
+  }
+  ((void (*)(id, SEL, bs_ctx *))objc_msgSend)(st, sel_registerName("cleanup:"), &c);
+  free(ident.cert_der); if (ident.key_pem) { memset(ident.key_pem, 0, strlen(ident.key_pem)); free(ident.key_pem); }
+  return out;
+}
+static void start_resign_self(UIViewController *vc, NSString *cid, BOOL alongside) {
+  id st = store(); if (!st) return;
+  NSString *team = cert_info(cid)[@"team"];
+  ((void (*)(id, SEL, id))objc_msgSend)(st, sel_registerName("run:"), ^NSString *(NSString **msg) {
+    NSString *e = resign_self(st, cid, alongside);
+    if (!e) *msg = alongside ? [NSString stringWithFormat:@"Installed a copy of Snowstore signed with this certificate (%@) ✓\n\nOpen it from the Home Screen. It starts with its own empty settings: do the pairing setup and import the certificate there. Updates in that copy use the certificate. Once it works, you can delete the Apple ID copy.", side_bid(team)]
+                             : @"Snowstore was re-signed with this certificate ✓ It may close; open it again.";
+    return e;
+  });
+}
+static void ask_resign_self(UIViewController *vc, NSDictionary *i) {
+  BOOL usable; NSString *cs = cert_status(i, &usable);
+  if (!usable) { say(vc, @"Can't Use This Certificate", cs); return; }
+  NSString *me = NSBundle.mainBundle.bundleIdentifier, *team = i[@"team"], *rt = running_team();
+  BOOL same = rt.length && [rt isEqual:team];
+  UIAlertController *a;
+  if (same) {
+    a = [UIAlertController alertControllerWithTitle:@"Re-sign Snowstore?" message:[NSString stringWithFormat:
+      @"Snowstore is already signed by this certificate's team (%@). It will be re-signed with \"%@\" and replaced in place as %@, so its settings, pairing, certificates and app list stay.\n\nSnowstore may close when it's done; open it again. Needs Wi-Fi.",
+      team, i[@"name"], me] preferredStyle:UIAlertControllerStyleAlert];
+    [a addAction:[UIAlertAction actionWithTitle:@"Re-sign" style:UIAlertActionStyleDefault handler:^(id x) { start_resign_self(vc, i[@"id"], NO); }]];
+  } else {
+    a = [UIAlertController alertControllerWithTitle:@"Re-sign Snowstore with this cert" message:[NSString stringWithFormat:
+      @"Snowstore is signed by %@ (your Apple ID), and this certificate is from team %@. iOS doesn't let a different team replace an app in place, and Snowstore can't delete itself.\n\n"
+      @"So Snowstore installs a copy of itself signed with \"%@\", next to this one, as %@. The copy starts with its own empty settings (pairing, certificates, app list). Apps already on the iPhone stay.\n\n"
+      @"Or, to keep one Snowstore with your data: back up first if you can, delete Snowstore, reinstall it, import the certificate and use this button. Needs Wi-Fi.",
+      rt ?: @"another team", team, i[@"name"], side_bid(team)] preferredStyle:UIAlertControllerStyleAlert];
+    [a addAction:[UIAlertAction actionWithTitle:@"Install a Copy Signed With This Cert" style:UIAlertActionStyleDefault handler:^(id x) { start_resign_self(vc, i[@"id"], YES); }]];
+    [a addAction:[UIAlertAction actionWithTitle:@"Try Replacing In Place" style:UIAlertActionStyleDefault handler:^(id x) { start_resign_self(vc, i[@"id"], NO); }]];
+  }
+  [a addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+  [vc presentViewController:a animated:YES completion:nil];
 }
 
 // ---------- UI ----------
@@ -518,17 +626,23 @@ static BSCertImporter *g_imp;   // the picker's delegate is weak
 - (void)viewDidLoad { [super viewDidLoad]; self.title = @"Certificates"; }
 - (void)viewWillAppear:(BOOL)a { [super viewWillAppear:a]; [self reload]; }
 - (void)reload { _certs = all_certs(); [self.tableView reloadData]; }
-- (NSInteger)numberOfSectionsInTableView:(UITableView *)t { return 2; }
-- (NSInteger)tableView:(UITableView *)t numberOfRowsInSection:(NSInteger)s { return s == 0 ? 1 + _certs.count : 1; }
-- (NSString *)tableView:(UITableView *)t titleForHeaderInSection:(NSInteger)s { return s == 0 ? @"Sign New Apps With" : nil; }
+- (NSInteger)numberOfSectionsInTableView:(UITableView *)t { return 3; }
+- (NSInteger)tableView:(UITableView *)t numberOfRowsInSection:(NSInteger)s { return s == 0 ? 1 + _certs.count : s == 1 ? (NSInteger)_certs.count : 1; }
+- (NSString *)tableView:(UITableView *)t titleForHeaderInSection:(NSInteger)s { return s == 0 ? @"Sign New Apps With" : s == 1 && _certs.count ? @"Snowstore Itself" : nil; }
 - (NSString *)tableView:(UITableView *)t titleForFooterInSection:(NSInteger)s {
-  return s == 0 ? @"Apps keep the certificate (or Apple ID) they were installed with when they're refreshed. Snowstore itself always uses your Apple ID. Swipe left to delete a certificate."
+  return s == 0 ? @"Apps keep the certificate (or Apple ID) they were installed with when they're refreshed. Swipe left to delete a certificate."
+                : s == 1 ? (_certs.count ? @"Re-signs Snowstore itself with that certificate, so it lasts until the certificate expires instead of 7 days. If Snowstore is signed with your Apple ID, a certificate-signed copy is installed next to it (iOS won't let another team replace it in place)." : nil)
                 : @"Choose the .zip your certificate came in, or the .p12 and .mobileprovision together. A password .txt in the zip is tried automatically. The password is kept in this iPhone's Keychain.";
 }
 - (UITableViewCell *)tableView:(UITableView *)t cellForRowAtIndexPath:(NSIndexPath *)ip {
   UITableViewCell *c = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:nil];
   c.detailTextLabel.numberOfLines = 0; c.detailTextLabel.textColor = UIColor.secondaryLabelColor;
-  if (ip.section == 1) { c.textLabel.text = @"Import Certificate…"; c.textLabel.textColor = self.view.tintColor; c.imageView.image = [UIImage systemImageNamed:@"square.and.arrow.down"]; return c; }
+  if (ip.section == 1) {
+    NSDictionary *i = _certs[ip.row];
+    c.textLabel.text = @"Re-sign Snowstore with this cert"; c.textLabel.textColor = self.view.tintColor; c.textLabel.numberOfLines = 0;
+    c.detailTextLabel.text = i[@"name"]; c.imageView.image = [UIImage systemImageNamed:@"arrow.triangle.2.circlepath"]; return c;
+  }
+  if (ip.section == 2) { c.textLabel.text = @"Import Certificate…"; c.textLabel.textColor = self.view.tintColor; c.imageView.image = [UIImage systemImageNamed:@"square.and.arrow.down"]; return c; }
   NSString *active = active_id();
   if (ip.row == 0) {
     c.textLabel.text = @"Apple ID (free, 7 days)"; c.imageView.image = [UIImage systemImageNamed:@"person.crop.circle"];
@@ -543,7 +657,8 @@ static BSCertImporter *g_imp;   // the picker's delegate is weak
 }
 - (void)tableView:(UITableView *)t didSelectRowAtIndexPath:(NSIndexPath *)ip {
   [t deselectRowAtIndexPath:ip animated:YES];
-  if (ip.section == 1) { __weak BSCertsVC *w = self; [BSCertImporter pickFrom:self done:^{ [w reload]; }]; return; }
+  if (ip.section == 1) { ask_resign_self(self, _certs[ip.row]); return; }
+  if (ip.section == 2) { __weak BSCertsVC *w = self; [BSCertImporter pickFrom:self done:^{ [w reload]; }]; return; }
   if (ip.row == 0) { set_active(nil); [self reload]; return; }
   NSDictionary *i = _certs[ip.row - 1]; BOOL usable; NSString *st = cert_status(i, &usable);
   if (!usable) { say(self, @"Can't Use This Certificate", st); return; }
@@ -628,7 +743,7 @@ static BOOL hook(Class c, const char *sel, IMP imp, void *orig) {
 }
 __attribute__((constructor)) static void bs_certs_init(void) {
   m_install = dlsym(RTLD_MAIN_ONLY, "sl_device_install"); m_connect = dlsym(RTLD_MAIN_ONLY, "sl_device_connect");
-  m_close = dlsym(RTLD_MAIN_ONLY, "sl_device_close"); m_err = dlsym(RTLD_MAIN_ONLY, "sl_err"); m_log = dlsym(RTLD_MAIN_ONLY, "sl_log");
+  m_close = dlsym(RTLD_MAIN_ONLY, "sl_device_close"); m_err = dlsym(RTLD_MAIN_ONLY, "sl_err"); m_log = dlsym(RTLD_MAIN_ONLY, "sl_log"); m_self_install = dlsym(RTLD_MAIN_ONLY, "sl_rp_set_self_install");
   sl_set_log(fwd_log, NULL);
   g_pending = [NSMutableDictionary dictionary];
   dispatch_async(dispatch_get_main_queue(), ^{   // after BSStrip / BSNoVPN / BSZipIPA: wrap their hooks, don't replace them
