@@ -4,11 +4,23 @@ On-device iOS sideloader (Apple ID signing) + installer for Mac. The repo, bundl
 
 - **Mac installer:** [Snowstore-Installer.zip](https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip)
 - **iPhone app:** [Benstore.ipa](https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa)
+- **Snowstore Buddy (certificate re-signer):** [SnowstoreBuddy.ipa](https://benjaminsoble91-eng.github.io/benstore/buddy/SnowstoreBuddy.ipa). See below.
 
 Both apps check `update.json` here and update themselves with one tap.
 
 **Downgrade:** [all past versions](https://benjaminsoble91-eng.github.io/benstore/versions.html). Open the page in Safari, tap Get, then Share → Benstore. `update.json` → `versions` lists every build with its checksum.
 
+
+
+## Snowstore Buddy: re-sign Snowstore with your certificate
+
+A small companion that keeps Snowstore alive with a certificate (like Flarestore's) when the Apple ID signature expires.
+
+1. In Snowstore 2.30+, select your certificate (Settings → Apple ID → Certificates) and install [SnowstoreBuddy.ipa](https://benjaminsoble91-eng.github.io/benstore/buddy/SnowstoreBuddy.ipa). It's signed with the certificate and has its own bundle ID, so it doesn't replace Snowstore.
+2. Open the buddy, import the same certificate there (zip, or .p12 + .mobileprovision) and do the pairing / LocalDevVPN setup.
+3. When Snowstore expires, open the buddy and tap **Re-sign latest Snowstore** (or pick an IPA from Files). Snowstore keeps its bundle ID and is replaced in place over Wi-Fi.
+
+The first switch from Apple ID to certificate needs Snowstore deleted first (iOS won't let a different team replace an app), and that removes Snowstore's data. After that, re-signs keep it. Details and limits are in [buddy/README.md](buddy/README.md).
 
 ## New in 2.23 to 2.30
 
