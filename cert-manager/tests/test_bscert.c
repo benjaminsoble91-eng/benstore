@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#include <unistd.h>
 
 static int fails, checks;
 #define CHECK(c, ...) do { checks++; if (!(c)) { fails++; printf("FAIL %s:%d: ", __FILE__, __LINE__); printf(__VA_ARGS__); printf("\n"); } } while (0)
@@ -245,6 +246,22 @@ int main(int argc, char **argv) {
     if (real && *real) { sl_buf b = {0}; sl_read_file(real, &b);
       CHECK(bscert_sniff_ipa(b.p, b.n < 4096 ? b.n : 4096, b.p, b.n < 66 * 1024 ? b.n : 66 * 1024, b.n, why, sizeof why) == 1 && strstr(why, ".deb"), "real deb: %s", why);
       printf("real .deb: %s\n", why); sl_buf_free(&b); }
+  }
+
+  // ---- 2.32: migration zips round-trip ----
+  { char root[1024], out[1024], z0[1100], z1[1100], p[1200]; snprintf(root, sizeof root, "%s/mig", W); snprintf(out, sizeof out, "%s/mig-out", W);
+    snprintf(z0, sizeof z0, "%s/core.zip", W); snprintf(z1, sizeof z1, "%s/caches.zip", W);
+    const char *files[] = {"pairingFile.plist", "apps.plist", "Certificates/X/cert.p12", "Apps/icon.png", "Apps/ABC/Payload/A.app/A", "Apps/ABC/original_bundle_id", NULL};
+    for (int i = 0; files[i]; i++) { snprintf(p, sizeof p, "%s/%s", root, files[i]); char *s = strrchr(p, '/'); *s = 0; char cmd[1400]; snprintf(cmd, sizeof cmd, "mkdir -p '%s'", p); CHECK(!system(cmd), "mkdir"); *s = '/'; sl_write_file(p, files[i], strlen(files[i])); }
+    long long b0 = 0, b1 = 0;
+    CHECK(!bscert_zip_tree(root, z0, 0, &b0) && !bscert_zip_tree(root, z1, 1, &b1), "zip tree");
+    CHECK(!bscert_unzip_tree(z0, out), "unzip core");
+    snprintf(p, sizeof p, "%s/Apps/ABC/Payload/A.app/A", out); CHECK(access(p, F_OK) != 0, "core zip has no app caches");
+    snprintf(p, sizeof p, "%s/Certificates/X/cert.p12", out); CHECK(access(p, F_OK) == 0, "core zip has certificates");
+    snprintf(p, sizeof p, "%s/Apps/icon.png", out); CHECK(access(p, F_OK) == 0, "core zip has icons");
+    CHECK(!bscert_unzip_tree(z1, out), "unzip caches");
+    snprintf(p, sizeof p, "%s/Apps/ABC/Payload/A.app/A", out); sl_buf bb = {0}; CHECK(!sl_read_file(p, &bb) && bb.n == strlen(files[4]) && !memcmp(bb.p, files[4], bb.n), "cache restored"); sl_buf_free(&bb);
+    snprintf(p, sizeof p, "%s/pairingFile.plist", out);  CHECK(access(p, F_OK) == 0, "pairing restored");
   }
   sl_buf_free(&prof); sl_buf_free(&leaf); sl_buf_free(&other); sl_buf_free(&explicit_prof);
   printf("%d checks, %d failed\n", checks, fails);

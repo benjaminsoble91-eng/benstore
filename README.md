@@ -10,8 +10,9 @@ Both apps check `update.json` here and update themselves with one tap.
 **Downgrade:** [all past versions](https://benjaminsoble91-eng.github.io/benstore/versions.html). Open the page in Safari, tap Get, then Share → Benstore. `update.json` → `versions` lists every build with its checksum.
 
 
-## New in 2.23 to 2.31
+## New in 2.23 to 2.32
 
+- **Move Snowstore to your certificate automatically (2.32):** one tap on "Move Snowstore to this cert" (Settings → Apple ID → Certificates). Snowstore installs itself signed with the certificate with your settings, pairing, apps and certificates, the new copy removes the old Apple ID Snowstore by itself, and it re-signs itself before the profile expires.
 - **Re-sign Snowstore with a certificate (2.31):** Settings → Apple ID → Certificates → Snowstore Itself → "Re-sign Snowstore with this cert". Already signed by that cert's team: replaced in place, data kept. Signed with your Apple ID: a cert-signed copy is installed next to it as com.mymculture.benstore.<TEAM> (iOS won't let another team replace it in place). A cert-signed Snowstore updates itself with the cert.
 - **VPN apps with a certificate (2.30):** app extensions (like LocalDevVPN's packet tunnel) are kept, renamed under the app's new bundle ID and signed with their own entitlements, so VPN, widget and share extensions work. Delete LocalDevVPN and install it again.
 - **Clear install errors (2.29):** a download that isn't really an IPA (a .deb tweak, a web page, a JSON error, an LFS pointer or a cut-off download) gets a plain explanation instead of 'not a valid IPA (zip)'.

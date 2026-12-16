@@ -21,4 +21,6 @@ typedef struct {
 int bscert_install_cached(const bscert_signer *s, sl_device *dev, const char *src, const char *cache_dir, const char *forced_bid,
                           sl_progress_fn prog, void *ctx, char *out_bid, size_t obn, char *out_name, size_t onn,
                           char *out_ver, size_t ovn, int64_t *expiry);
+// 2.32: next signs put this folder in the app as BSMigrate/ (NULL = none). Any BSMigrate/ already in the app is removed.
+void bscert_set_migrate_dir(const char *dir);
 #endif

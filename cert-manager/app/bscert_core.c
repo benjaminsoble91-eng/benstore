@@ -579,3 +579,58 @@ void bscert_nested_bundle_id(const char *old_main, const char *new_main, const c
   if (ol && !strncmp(cur, old_main, ol) && cur[ol] == '.') { snprintf(out, n, "%s%s", new_main, cur + ol); return; }
   const char *last = strrchr(cur, '.'); snprintf(out, n, "%s.%s", new_main, last ? last + 1 : cur);
 }
+
+// ---------- 2.32: moving Snowstore's data into a certificate-signed copy ----------
+#include <dirent.h>
+#include <unistd.h>
+#include <errno.h>
+static int mkdirs_(const char *p) {
+  char t[4096]; snprintf(t, sizeof t, "%s", p);
+  for (char *s = t + 1; *s; s++) if (*s == '/') { *s = 0; mkdir(t, 0755); *s = '/'; }
+  return mkdir(t, 0755) && errno != EEXIST ? -1 : 0;
+}
+static int zip_walk(mz_zip_archive *z, const char *root, const char *rel, int mode, int depth, long long *bytes) {
+  char dp[4096]; snprintf(dp, sizeof dp, "%s%s%s", root, *rel ? "/" : "", rel);
+  DIR *d = opendir(dp); if (!d) return 0;
+  struct dirent *e; int rc = 0;
+  while (!rc && (e = readdir(d))) {
+    if (!strcmp(e->d_name, ".") || !strcmp(e->d_name, "..")) continue;
+    char r2[4096], full[4200]; snprintf(r2, sizeof r2, "%s%s%s", rel, *rel ? "/" : "", e->d_name); snprintf(full, sizeof full, "%s/%s", root, r2);
+    struct stat st; if (lstat(full, &st)) continue;
+    int in_apps = !strncmp(r2, "Apps/", 5) && !strchr(r2 + 5, '/');   // directly under Apps/
+    if (S_ISDIR(st.st_mode)) {
+      if (in_apps && mode == 0) continue;            // app caches go in the second zip
+      rc = zip_walk(z, root, r2, mode, depth + 1, bytes);
+    } else if (S_ISREG(st.st_mode)) {
+      int is_cache = !strncmp(r2, "Apps/", 5) && strchr(r2 + 5, '/');
+      if (is_cache != (mode == 1)) continue;
+      if (!mz_zip_writer_add_file(z, r2, full, NULL, 0, MZ_NO_COMPRESSION)) rc = -1;
+      else if (bytes) *bytes += st.st_size;
+    }
+  }
+  closedir(d); return rc;
+}
+int bscert_zip_tree(const char *root, const char *out, int mode, long long *bytes) {
+  if (bytes) *bytes = 0;
+  mz_zip_archive z; memset(&z, 0, sizeof z); unlink(out);
+  if (!mz_zip_writer_init_file(&z, out, 0)) return -1;
+  int rc = zip_walk(&z, root, "", mode, 0, bytes);
+  if (!mz_zip_writer_finalize_archive(&z)) rc = -1;
+  mz_zip_writer_end(&z);
+  return rc;
+}
+int bscert_unzip_tree(const char *zip, const char *dest) {
+  mz_zip_archive z; memset(&z, 0, sizeof z);
+  if (!mz_zip_reader_init_file(&z, zip, 0)) return -1;
+  int rc = 0; mkdirs_(dest);
+  for (mz_uint i = 0; i < mz_zip_reader_get_num_files(&z) && !rc; i++) {
+    char name[2048]; mz_zip_reader_get_filename(&z, i, name, sizeof name);
+    if (!name[0] || name[0] == '/' || strstr(name, "..")) continue;   // stay inside dest
+    char p[4096]; snprintf(p, sizeof p, "%s/%s", dest, name);
+    if (mz_zip_reader_is_file_a_directory(&z, i)) { mkdirs_(p); continue; }
+    char *sl = strrchr(p, '/'); if (sl) { *sl = 0; mkdirs_(p); *sl = '/'; }
+    char tmp[4200]; snprintf(tmp, sizeof tmp, "%s.bsmig", p);
+    if (!mz_zip_reader_extract_to_file(&z, i, tmp, 0) || rename(tmp, p)) { unlink(tmp); rc = -1; }
+  }
+  mz_zip_reader_end(&z); return rc;
+}

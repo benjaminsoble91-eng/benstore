@@ -78,4 +78,8 @@ plist_t bscert_appex_entitlements(plist_t requested, plist_t profile_ents, const
 // (apps such as LocalDevVPN find their extension as Bundle.main.bundleIdentifier + ".TunnelProv"); others -> "<new_main>.<last part>".
 void bscert_nested_bundle_id(const char *old_main, const char *new_main, const char *cur, char *out, size_t n);
 
+// ---- 2.32: Snowstore's data folder in two zips (mode 0: everything except app caches = Apps/<dir>/; mode 1: only the caches) ----
+int bscert_zip_tree(const char *root, const char *out, int mode, long long *bytes);
+int bscert_unzip_tree(const char *zip, const char *dest);   // into dest (overwrites; entries with .. are skipped)
+
 #endif

@@ -11,6 +11,8 @@
 static __thread const bscert_signer *g_signer;
 static __thread char g_bid[600];
 static __thread char g_cache[4096];
+static char g_migrate[4096];   // 2.32: folder to put in the app as BSMigrate/ (moving Snowstore to a certificate); "" = none
+void bscert_set_migrate_dir(const char *dir) { snprintf(g_migrate, sizeof g_migrate, "%s", dir ? dir : ""); }
 static __thread plist_t g_keep[64]; static __thread int g_nkeep;   // entitlements handed to the signer, freed after it
 
 // Patched into BSCerts' copy of sl_flow.c (tools/patch_core.sh): the Apple ID path strips PlugIns/Extensions to save
@@ -87,6 +89,8 @@ static void prepare_app(const char *bundle_id) {
   if (!sl_read_file(op, &ob) && ob.n && ob.n < sizeof obid) { memcpy(obid, ob.p, ob.n); obid[ob.n] = 0; }
   sl_buf_free(&ob);
   prepare_nested(app, obid, bundle_id);
+  char mg[4600]; snprintf(mg, sizeof mg, "%s/BSMigrate", app); sl_rmrf(mg);   // never carry an old migration along
+  if (g_migrate[0]) { if (sl_copy_tree(g_migrate, mg)) sl_log("Couldn't add the migration data"); else sl_log("Added Snowstore's data for the move"); }
 }
 
 int sl_dev_profile(sl_dev *d, const char *bundle_id, const char *name, sl_buf *profile) {
