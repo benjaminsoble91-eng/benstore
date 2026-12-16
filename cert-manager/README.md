@@ -40,7 +40,7 @@ Ship like BSZipIPA: `python3 addon/tools/inject.py <2.24 binary> <out> @executab
 
 ## Limits
 
-- Installing with a certificate needs Wi-Fi (the Experimental cellular-install path isn't wired up for it).
+- On cellular, certificate installs (and moving/re-signing Snowstore with a certificate) need Settings → Advanced → Cellular installs (Experimental) and LocalDevVPN, like Apple ID installs (2.33). Without that option, cellular can't install. No-VPN mode works on the Wi-Fi with the relay only.
 - An app already on the phone from a different team must be deleted before it can be installed with the certificate.
 - Snowstore itself keeps using the Apple ID (re-signing it with another team would lose its Keychain).
 - Revocation isn't checked yet (the list says "revocation not checked").
@@ -86,7 +86,7 @@ Ship like BSZipIPA: `python3 addon/tools/inject.py <2.24 binary> <out> @executab
 ## 2.31: re-sign Snowstore with a certificate
 
 - Certificates screen: new section "Snowstore Itself", one row per certificate, "Re-sign Snowstore with this cert".
-- resign_self signs the running bundle (NSBundle.mainBundle.bundlePath) with bscert_install_cached, forced bundle ID = the current one (in place) or com.mymculture.benstore.<TEAM> (copy alongside). Connects with -[BSStore connect:], needs Wi-Fi, runs inside -[BSStore run:].
+- resign_self signs the running bundle (NSBundle.mainBundle.bundlePath) with bscert_install_cached, forced bundle ID = the current one (in place) or com.mymculture.benstore.<TEAM> (copy alongside). Connects with -[BSStore connect:] (cellular too with Cellular installs, since 2.33), runs inside -[BSStore run:].
 - The running team is read from the running app's embedded.mobileprovision. Same team as the certificate: in place, with sl_rp_set_self_install so Snowstore closes for iOS to finish. Different team: the alert offers the copy alongside, or trying in place (iOS refuses with MismatchedApplicationIdentifierEntitlement; the error explains).
 - h_src: cache "_self" (Snowstore's own update/refresh) uses self_cert(), the imported certificate whose team signed the running Snowstore, if there is one.
 
@@ -99,3 +99,10 @@ Ship like BSZipIPA: `python3 addon/tools/inject.py <2.24 binary> <out> @executab
 - Then remove_old_snowstore: connect (pairing + VPN), check that the old bundle ID is installed with executable "Benstore", and sl_device_uninstall it. Never any other app. It retries on later launches if the connection isn't up.
 - auto_self_check (on foreground, at most every 6 h): re-sign in place when the running profile expires within 5 days or the certificate has a newer profile. "_self" updates and refreshes use the certificate and the running bundle ID.
 - Tests: core/caches zip round-trip.
+
+## 2.33: certificate installs on cellular
+
+- On cellular with Cellular installs (Experimental) on, -[BSStore connect:] sets ctx.deferred and doesn't connect. cert_install used to refuse then. Now, like the Apple ID path, it signs and packs with dev NULL (bscert_install_cached leaves <cache>/install.ipa), calls -[BSStore cellularDataOff], connects, installs install.ipa with sl_device_install, and calls -[BSStore finishCellular:] (data back on). In a batch (ctx.batch, Refresh All) data stays off for the next app; refreshAll / cleanup: finish up.
+- resign_self (move / re-sign Snowstore, auto re-sign, "_self" updates) does the same. An in-place re-sign sets selfInstalling while asking for data off, so CellularDataOffPending is saved and the next launch asks to turn data back on.
+- remove_old_snowstore calls -[BSStore goLive:] when the connection is deferred; cleanup: turns data back on.
+- Limits: without the Cellular installs option, connect: fails on cellular as before. No-VPN mode works on its Wi-Fi only. Headless (background) jobs on cellular are refused by connect:, as for the Apple ID.

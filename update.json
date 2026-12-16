@@ -1,10 +1,10 @@
 {
-  "version": "2.32",
-  "build": "133/x",
-  "notes": "Move Snowstore to your certificate in one tap: Settings > Apple ID > Certificates shows \"Move Snowstore to this cert\" while Snowstore still runs on your Apple ID. Snowstore installs itself signed with the certificate, carrying your settings, pairing, app list, app files, certificates and saved passwords, then opens the new copy. The new copy sets itself up and removes the old Apple ID Snowstore by itself. After that, Snowstore re-signs itself with the certificate before its profile expires, and its updates use the certificate.",
+  "version": "2.33",
+  "build": "134/x",
+  "notes": "Certificate installs now work on cellular too, the same way Apple ID installs do: turn on Settings > Advanced > Cellular installs (Experimental) and keep LocalDevVPN connected. On cellular, Snowstore signs with the certificate, asks you to turn off Cellular Data for a few seconds while it installs (or your Shortcuts do it), then you turn it back on. Moving or re-signing Snowstore with the certificate, and removing the old Apple ID copy afterward, work on cellular the same way. No-VPN mode still needs the relay on your home Wi-Fi.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "2583ece6ac43bb1441524a3ab40dcc888c8528d81c91a2803a2a9c4e63454475"
+    "sha256": "70b1fed5d76e70c66afbe8c22300dd7b2c3bc65a371e6c485a671e33935d2802"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "2.33",
+      "build": 134,
+      "date": "2026-12-16T12:30:00-05:00",
+      "notes": "Certificate installs now work on cellular too, the same way Apple ID installs do: turn on Settings > Advanced > Cellular installs (Experimental) and keep LocalDevVPN connected. On cellular, Snowstore signs with the certificate, asks you to turn off Cellular Data for a few seconds while it installs (or your Shortcuts do it), then you turn it back on. Moving or re-signing Snowstore with the certificate, and removing the old Apple ID copy afterward, work on cellular the same way. No-VPN mode still needs the relay on your home Wi-Fi.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "70b1fed5d76e70c66afbe8c22300dd7b2c3bc65a371e6c485a671e33935d2802",
+        "size": 5186162
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
+        "sha256": "3af5453e4493f44a6ca53c28c3e62b5c3e501d95711f9977aa19a0e8f6c8889d",
+        "build": 48
+      }
+    },
+    {
       "version": "2.32",
       "build": 133,
       "date": "2026-12-15T22:55:00-05:00",
       "notes": "Move Snowstore to your certificate in one tap: Settings > Apple ID > Certificates shows \"Move Snowstore to this cert\" while Snowstore still runs on your Apple ID. Snowstore installs itself signed with the certificate, carrying your settings, pairing, app list, app files, certificates and saved passwords, then opens the new copy. The new copy sets itself up and removes the old Apple ID Snowstore by itself. After that, Snowstore re-signs itself with the certificate before its profile expires, and its updates use the certificate.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/9b199d9/Benstore.ipa",
         "sha256": "2583ece6ac43bb1441524a3ab40dcc888c8528d81c91a2803a2a9c4e63454475",
         "size": 5184643
       },

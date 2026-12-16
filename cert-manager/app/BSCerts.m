@@ -261,8 +261,61 @@ static NSString *new_app_bid(id self, NSString *cacheDir, NSString *src, NSStrin
   if (strstr(bid, ".copy")) clog_("Certificates: %s is already used by another app, so this one installs as %s (nothing gets replaced)", obid, bid);
   *out = S(bid); return nil;
 }
+// ---------- 2.33: certificate installs on cellular (Experimental) ----------
+// On cellular with "Cellular installs (Experimental)" on, -[BSStore connect:] doesn't connect: it sets ctx.deferred and
+// returns. The Apple ID path (installSource) then signs while data is on, asks to turn Cellular Data off (the phone only
+// accepts the pairing connection on cellular when data is off), connects, installs, and turns data back on
+// (finishCellular:); in a batch (Refresh All) it keeps data off for the next app, and cleanup: turns it back on.
+// Certificate installs do the same: sign + pack with dev NULL (leaves <cache>/install.ipa), then data off, connect, install.
+static BOOL cell_pending(bs_ctx *c) { return c->deferred && !c->connected; }
+static BOOL cell_shortcut(id st) {
+  NSString *s = [st respondsToSelector:sel_registerName("cellOnShortcut")] ? ((id (*)(id, SEL))objc_msgSend)(st, sel_registerName("cellOnShortcut")) : nil;
+  return s.length > 0;
+}
+static void cell_guide(id st) {
+  if (cell_shortcut(st)) return;
+  id ui = [st respondsToSelector:sel_registerName("ui")] ? ((id (*)(id, SEL))objc_msgSend)(st, sel_registerName("ui")) : nil;
+  if (ui && [ui respondsToSelector:sel_registerName("storeGuide:text:")])
+    dispatch_async(dispatch_get_main_queue(), ^{ ((void (*)(id, SEL, id, id))objc_msgSend)(ui, sel_registerName("storeGuide:text:"), @"Installed ✓", @"You can turn Cellular Data back on now."); });
+}
+// install.ipa is signed already. selfReplace: this install replaces the running Snowstore (iOS closes it), so remember that
+// data was turned off; the next launch asks to turn it back on (BSStore checkCellularDataPending).
+static NSString *cell_install(id st, bs_ctx *c, NSString *packed, BOOL selfReplace, BOOL *finished) {
+  SEL off = sel_registerName("cellularDataOff"), fin = sel_registerName("finishCellular:"), setSelf = sel_registerName("setSelfInstalling:");
+  if (![st respondsToSelector:off] || ![st respondsToSelector:fin])
+    return @"This Snowstore build can't install on cellular. Connect to Wi-Fi and try again.";
+  *finished = NO;
+  clog_("Certificates: cellular install (Experimental): signed; turning cellular data off to install");
+  NSString *e = nil;
+  if (!c->dataOff) {
+    BOOL wasSelf = selfReplace && [st respondsToSelector:setSelf] && ((BOOL (*)(id, SEL))objc_msgSend)(st, sel_registerName("selfInstalling"));
+    if (selfReplace && [st respondsToSelector:setSelf]) ((void (*)(id, SEL, BOOL))objc_msgSend)(st, setSelf, YES);
+    e = ((id (*)(id, SEL))objc_msgSend)(st, off);
+    if (selfReplace && [st respondsToSelector:setSelf]) ((void (*)(id, SEL, BOOL))objc_msgSend)(st, setSelf, wasSelf);
+    if (!e) c->dataOff = 1;
+  }
+  for (int t = 0; !e; t++) {
+    if (!c->connected) {
+      ((void (*)(id, SEL, id, float))objc_msgSend)(st, sel_registerName("status:progress:"), @"Connecting to this iPhone", 0.6f);
+      if (m_connect && m_connect(&c->dev)) { e = S(m_err ? m_err() : NULL); break; }
+      c->connected = 1;
+    }
+    if (!m_install(&c->dev, packed.fileSystemRepresentation, prog_cb, (__bridge void *)st)) break;
+    e = S(m_err ? m_err() : NULL);
+    if (t >= 3 || !dropped(e)) break;
+    clog_("Connection hiccup (%s) — reconnecting and retrying (%d/3)", e.UTF8String, t + 1);
+    if (m_close) m_close(&c->dev); c->connected = 0; usleep(800000); e = nil;
+  }
+  unlink(packed.fileSystemRepresentation);
+  if (c->batch && !e) return nil;   // Refresh All: data stays off for the next app; refreshAll finishes up
+  ((void (*)(id, SEL, bs_ctx *))objc_msgSend)(st, fin, c);
+  *finished = YES;
+  if (e) return cell_shortcut(st) ? e : [e stringByAppendingString:@"\n\nTurn Cellular Data back on in Control Center."];
+  return nil;
+}
+
 static NSString *cert_install(id self, NSString *cid, NSString *src, NSString *cacheDir, NSString *forced, bs_ctx *c, id app) {
-  if (c->deferred && !c->connected) return @"Installing with an imported certificate needs Wi-Fi for now. Connect to Wi-Fi (or turn off Cellular installs) and try again.";
+  BOOL cell = cell_pending(c);   // 2.33: cellular with Cellular installs (Experimental): sign now, install with data off
   NSDictionary *info = cert_info(cid);
   if (!info) return @"The certificate this app was installed with was deleted from Snowstore. Import it again, or delete the app and add it again.";
   BOOL usable; NSString *st = cert_status(info, &usable);
@@ -281,7 +334,7 @@ static NSString *cert_install(id self, NSString *cid, NSString *src, NSString *c
   clog_("Signing with certificate %s (team %s)", [info[@"name"] UTF8String], pr.team);
   char obid[600], name[256], ver[64]; int64_t exp = 0; int r;
   for (int t = 0; ; t++) {
-    r = bscert_install_cached(&s, &c->dev, src.fileSystemRepresentation, cache.fileSystemRepresentation, forced.UTF8String, prog_cb, (__bridge void *)self,
+    r = bscert_install_cached(&s, cell ? NULL : &c->dev, src.fileSystemRepresentation, cache.fileSystemRepresentation, forced.UTF8String, prog_cb, (__bridge void *)self,
                               obid, sizeof obid, name, sizeof name, ver, sizeof ver, &exp);
     if (!r) break;
     e = S(sl_err());
@@ -292,6 +345,11 @@ static NSString *cert_install(id self, NSString *cid, NSString *src, NSString *c
     if (m_connect && m_connect(&c->dev)) { e = S(m_err ? m_err() : NULL); break; }
   }
   free(ident.cert_der); if (ident.key_pem) { memset(ident.key_pem, 0, strlen(ident.key_pem)); free(ident.key_pem); }
+  BOOL cellDone = NO;
+  if (!r && cell) {
+    e = cell_install(self, c, [cache stringByAppendingPathComponent:@"install.ipa"], [cacheDir isEqual:@"_self"], &cellDone);
+    r = e ? -1 : 0;
+  }
   if (r) {
     if ([e containsString:@"MismatchedApplicationIdentifierEntitlement"])
       return [NSString stringWithFormat:@"This app is already on the iPhone signed by a different team. Delete it from the Home Screen first, then try again.\n\n(%@)", e];
@@ -305,6 +363,7 @@ static NSString *cert_install(id self, NSString *cid, NSString *src, NSString *c
     [app setValue:NSDate.date forKey:@"signedAt"];
   }
   map_app(cacheDir, cid);
+  if (cellDone) cell_guide(self);
   return nil;
 }
 
@@ -544,7 +603,11 @@ static void remove_old_snowstore(void) {
   id st = store(); if (!st || ((BOOL (*)(id, SEL))objc_msgSend)(st, sel_registerName("busy"))) return;
   ((void (*)(id, SEL, id, id))objc_msgSend)(st, sel_registerName("run:completion:"), ^NSString *(NSString **msg) {
     bs_ctx c; memset(&c, 0, sizeof c); NSString *e = ((id (*)(id, SEL, bs_ctx *))objc_msgSend)(st, sel_registerName("connect:"), &c);
-    if (!e && c.deferred && !c.connected) e = @"Moved to your certificate ✓ The old Snowstore will be removed next time you're on Wi-Fi with the VPN on.";
+    if (!e && cell_pending(&c)) {   // 2.33: cellular: data off, then connect (cleanup: turns data back on)
+      e = [st respondsToSelector:sel_registerName("goLive:")] ? ((id (*)(id, SEL, bs_ctx *))objc_msgSend)(st, sel_registerName("goLive:"), &c) : @"cellular";
+      if (!e && cell_pending(&c)) e = @"cellular";
+      if (e) e = @"Moved to your certificate ✓ The old Snowstore will be removed next time Snowstore can reach this iPhone (Wi-Fi with the VPN on, or cellular with Cellular installs).";
+    }
     if (!e) {
       int there = is_installed_snowstore(&c.dev, from);
       if (there == 1) {
@@ -569,7 +632,6 @@ static NSString *resign_self(id st, NSString *cid, BOOL alongside) {
   NSString *me = NSBundle.mainBundle.bundleIdentifier, *bid = alongside ? side_bid(S(pr.team)) : me;
   NSString *out = nil, *mig = nil; bs_ctx c; memset(&c, 0, sizeof c);
   if ((e = ((id (*)(id, SEL, bs_ctx *))objc_msgSend)(st, sel_registerName("connect:"), &c))) out = e;
-  else if (c.deferred && !c.connected) out = @"Moving Snowstore to a certificate needs Wi-Fi. Connect to Wi-Fi and try again.";
   if (!out && pr.wildcard && !bscert_appid_matches(pr.app_id, bid.UTF8String)) out = [NSString stringWithFormat:@"This certificate's profile (%s) doesn't cover %@.", pr.app_id, bid];
   if (!out && alongside) {
     ((void (*)(id, SEL, id, float))objc_msgSend)(st, sel_registerName("status:progress:"), @"Packing your settings, pairing, apps and certificate", 0.02f);
@@ -579,13 +641,14 @@ static NSString *resign_self(id st, NSString *cid, BOOL alongside) {
   if (!out) {
     NSString *cache = [NSTemporaryDirectory() stringByAppendingPathComponent:alongside ? @"bscert-self-side" : @"bscert-self"];
     [NSFileManager.defaultManager removeItemAtPath:cache error:nil];
+    BOOL cell = cell_pending(&c);
     bscert_signer s = {&ident, prof.bytes, prof.length, pr.team, pr.team_name};
     clog_("Certificates: %s Snowstore with %s (team %s) as %s", alongside ? "moving" : "re-signing", [info[@"name"] UTF8String], pr.team, bid.UTF8String);
     bscert_set_migrate_dir(mig.fileSystemRepresentation);
     if (!alongside && m_self_install) m_self_install(1, self_handoff);   // installing over the running app: close it so iOS can finish
     char obid[600], name[256], ver[64]; int64_t exp = 0; int r = -1;
     for (int t = 0; ; t++) {
-      r = bscert_install_cached(&s, &c.dev, NSBundle.mainBundle.bundlePath.fileSystemRepresentation, cache.fileSystemRepresentation, bid.UTF8String, prog_cb, (__bridge void *)st,
+      r = bscert_install_cached(&s, cell ? NULL : &c.dev, NSBundle.mainBundle.bundlePath.fileSystemRepresentation, cache.fileSystemRepresentation, bid.UTF8String, prog_cb, (__bridge void *)st,
                                 obid, sizeof obid, name, sizeof name, ver, sizeof ver, &exp);
       if (!r) break;
       e = S(sl_err());
@@ -596,6 +659,7 @@ static NSString *resign_self(id st, NSString *cid, BOOL alongside) {
     }
     bscert_set_migrate_dir(NULL);
     if (!alongside && m_self_install) m_self_install(0, NULL);
+    if (!r && cell) { BOOL fin = NO; e = cell_install(st, &c, [cache stringByAppendingPathComponent:@"install.ipa"], !alongside, &fin); r = e ? -1 : 0; }
     if (r) {
       if ([e containsString:@"MismatchedApplicationIdentifierEntitlement"])
         out = alongside ? [NSString stringWithFormat:@"An older copy of Snowstore (%@) is on this iPhone, signed by a different team. Delete that copy from the Home Screen, then try again.\n\n(%@)", bid, e]
@@ -634,10 +698,10 @@ static void ask_resign_self(UIViewController *vc, NSDictionary *i) {
   if (!usable) { say(vc, @"Can't Use This Certificate", cs); return; }
   NSString *rt = running_team(); BOOL same = rt.length && [rt isEqual:i[@"team"]];
   UIAlertController *a = same
-    ? [UIAlertController alertControllerWithTitle:@"Re-sign Snowstore?" message:[NSString stringWithFormat:@"Snowstore is re-signed with \"%@\" and replaced in place. Everything stays. It may close when done; open it again. Needs Wi-Fi.", i[@"name"]] preferredStyle:UIAlertControllerStyleAlert]
+    ? [UIAlertController alertControllerWithTitle:@"Re-sign Snowstore?" message:[NSString stringWithFormat:@"Snowstore is re-signed with \"%@\" and replaced in place. Everything stays. It may close when done; open it again.", i[@"name"]] preferredStyle:UIAlertControllerStyleAlert]
     : [UIAlertController alertControllerWithTitle:@"Move Snowstore to this cert?" message:[NSString stringWithFormat:
         @"Snowstore installs a copy of itself signed with \"%@\" and moves your settings, pairing, app list, app files and certificates into it. "
-        @"The new Snowstore opens, sets itself up and removes this Apple ID copy. Apps you installed stay. After that it lasts as long as the certificate and re-signs itself.\n\nNeeds Wi-Fi and some free storage.", i[@"name"]] preferredStyle:UIAlertControllerStyleAlert];
+        @"The new Snowstore opens, sets itself up and removes this Apple ID copy. Apps you installed stay. After that it lasts as long as the certificate and re-signs itself.\n\nNeeds some free storage.", i[@"name"]] preferredStyle:UIAlertControllerStyleAlert];
   [a addAction:[UIAlertAction actionWithTitle:same ? @"Re-sign" : @"Move" style:UIAlertActionStyleDefault handler:^(id x) { start_resign_self(i[@"id"], !same); }]];
   [a addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
   [vc presentViewController:a animated:YES completion:nil];
