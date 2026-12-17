@@ -839,6 +839,7 @@ static BSCertImporter *g_imp;   // the picker's delegate is weak
   [b addAction:[UIAction actionWithHandler:^(UIAction *x) { NSDictionary *tt = move_target(); if (tt && w) ask_resign_self(w, tt); }] forControlEvents:UIControlEventTouchUpInside];
   UIView *h = [[UIView alloc] initWithFrame:CGRectMake(0, 0, self.tableView.bounds.size.width, 92)];
   b.frame = CGRectMake(16, 10, h.bounds.size.width - 32, h.bounds.size.height - 20); b.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight; [h addSubview:b];
+  h.clipsToBounds = YES;
   self.tableView.tableHeaderView = h;
 }
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)t { return 3; }
@@ -862,6 +863,7 @@ static BSCertImporter *g_imp;   // the picker's delegate is weak
   NSString *active = active_id();
   if (ip.row == 0) {
     c.textLabel.text = @"Apple ID (free, 7 days)"; c.imageView.image = [UIImage systemImageNamed:@"person.crop.circle"];
+    c.selectionStyle = UITableViewCellSelectionStyleDefault; c.userInteractionEnabled = YES;
     c.accessoryType = active ? UITableViewCellAccessoryNone : UITableViewCellAccessoryCheckmark; return c;
   }
   NSDictionary *i = _certs[ip.row - 1]; BOOL usable; NSString *st = cert_status(i, &usable);
@@ -916,10 +918,22 @@ static id h_cellfor(id self, SEL _c, UITableView *t, NSIndexPath *ip) {
   c.imageView.image = [UIImage systemImageNamed:@"checkmark.seal.fill"]; c.imageView.tintColor = UIColor.systemTealColor;
   return c;
 }
+static void open_certs(id self) {
+  UIViewController *vc = self; BSCertsVC *c = [BSCertsVC new];
+  if (vc.navigationController) [vc.navigationController pushViewController:c animated:YES];
+  else [vc presentViewController:[[UINavigationController alloc] initWithRootViewController:c] animated:YES completion:nil];
+}
 static void h_select(id self, SEL _c, UITableView *t, NSIndexPath *ip) {
-  if (!is_my_sec(self, ip.section) || ip.row < orig_rows(self, @selector(tableView:numberOfRowsInSection:), t, ip.section)) { orig_select(self, _c, t, ip); return; }
-  [t deselectRowAtIndexPath:ip animated:YES];
-  [((UIViewController *)self).navigationController pushViewController:[BSCertsVC new] animated:YES];
+  NSInteger n = orig_rows(self, @selector(tableView:numberOfRowsInSection:), t, ip.section);
+  if (is_my_sec(self, ip.section)) {
+    if (ip.row >= n) { [t deselectRowAtIndexPath:ip animated:YES]; open_certs(self); return; }   // "Certificates (.p12)"
+    // 2.34: the "Apple ID" row (row 0 while signed in) did nothing when tapped. It now opens Certificates too.
+    id st = store();
+    if (ip.row == 0 && st && [st respondsToSelector:sel_registerName("signedIn")] && ((BOOL (*)(id, SEL))objc_msgSend)(st, sel_registerName("signedIn"))) {
+      [t deselectRowAtIndexPath:ip animated:YES]; open_certs(self); return;
+    }
+  }
+  orig_select(self, _c, t, ip);
 }
 
 // Files picker / share sheet: .p12, .mobileprovision, or a zip of them goes to the importer instead of the app installer

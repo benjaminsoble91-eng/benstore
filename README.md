@@ -10,8 +10,9 @@ Both apps check `update.json` here and update themselves with one tap.
 **Downgrade:** [all past versions](https://benjaminsoble91-eng.github.io/benstore/versions.html). Open the page in Safari, tap Get, then Share → Benstore. `update.json` → `versions` lists every build with its checksum.
 
 
-## New in 2.23 to 2.33
+## New in 2.23 to 2.34
 
+- **Settings Apple ID row opens Certificates (2.34):** tapping the "Apple ID" row in Settings → Apple ID (while signed in) now opens the Certificates screen, the same as the "Certificates (.p12)" row below it. Before, that row did nothing.
 - **Certificate installs on cellular (2.33):** with Settings → Advanced → Cellular installs (Experimental) on and LocalDevVPN connected, apps signed with an imported certificate install on cellular like Apple ID installs do (turn off Cellular Data for a few seconds when asked). Moving or re-signing Snowstore with the certificate works on cellular too.
 - **Move Snowstore to your certificate automatically (2.32):** one tap on "Move Snowstore to this cert" (Settings → Apple ID → Certificates). Snowstore installs itself signed with the certificate with your settings, pairing, apps and certificates, the new copy removes the old Apple ID Snowstore by itself, and it re-signs itself before the profile expires.
 - **Re-sign Snowstore with a certificate (2.31):** Settings → Apple ID → Certificates → Snowstore Itself → "Re-sign Snowstore with this cert". Already signed by that cert's team: replaced in place, data kept. Signed with your Apple ID: a cert-signed copy is installed next to it as com.mymculture.benstore.<TEAM> (iOS won't let another team replace it in place). A cert-signed Snowstore updates itself with the cert.

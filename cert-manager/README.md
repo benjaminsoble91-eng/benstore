@@ -106,3 +106,9 @@ Ship like BSZipIPA: `python3 addon/tools/inject.py <2.24 binary> <out> @executab
 - resign_self (move / re-sign Snowstore, auto re-sign, "_self" updates) does the same. An in-place re-sign sets selfInstalling while asking for data off, so CellularDataOffPending is saved and the next launch asks to turn data back on.
 - remove_old_snowstore calls -[BSStore goLive:] when the connection is deferred; cleanup: turns data back on.
 - Limits: without the Cellular installs option, connect: fails on cellular as before. No-VPN mode works on its Wi-Fi only. Headless (background) jobs on cellular are refused by connect:, as for the Apple ID.
+
+## 2.34: the Settings "Apple ID" row opens Certificates
+
+- Settings > Apple ID, signed in: row 0 is "Apple ID" (detail: the email). -[BSSettingsVC tableView:didSelectRowAtIndexPath:] only handles Sign In (signed out), row 2 (App IDs) and row 3 (Sign Out), so row 0 did nothing. BSCerts' h_select passed it through unchanged.
+- Now h_select opens BSCertsVC for section 0 row 0 when BSStore.signedIn (and still for the added "Certificates (.p12)" row). Signed out, row 0 is "Sign In" and goes to the original handler. If there is no navigation controller, the screen is presented in one.
+- The Certificates screen's "Apple ID (free, 7 days)" row is explicitly selectable; the "Move Snowstore to this cert" header clips its contents.
