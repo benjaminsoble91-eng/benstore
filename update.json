@@ -1,10 +1,10 @@
 {
-  "version": "2.36",
-  "build": "137/x",
-  "notes": "Full rebrand to Gravitonium - an asteroid-themed sideloader. Deep violet-black space palette, violet nebula backdrop, a drifting asteroid field on every screen (replaces the snow), molten-gold accents, and renamed throughout. New Gravitonium-only feature: the Gravitonium Core on the hero - tap it to fire a Gravity Assist (a collapsing core + shockwave across the backdrop) that refreshes every app at once.",
+  "version": "2.37",
+  "build": "138/x",
+  "notes": "Gravitonium goes full greyscale - no color anywhere. Charcoal space, grey nebula haze, grey asteroids, grey Gravitonium Core, and status indicators mapped to distinguishable grey shades (brighter = active, dimmer = error). New grey asteroid app icon.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "79cc25bc8fc800058883498598d70d438bee7f493e328e1e16458ba43ccf0313"
+    "sha256": "cde860b8b8da255b912b21370d0ad171d50b2e3d3a7168c1e164e459c07e99d6"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "2.37",
+      "build": 138,
+      "date": "2026-12-17T20:21:14-05:00",
+      "notes": "Gravitonium goes full greyscale - no color anywhere. Charcoal space, grey nebula haze, grey asteroids, grey Gravitonium Core, and status indicators mapped to distinguishable grey shades (brighter = active, dimmer = error). New grey asteroid app icon.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "cde860b8b8da255b912b21370d0ad171d50b2e3d3a7168c1e164e459c07e99d6",
+        "size": 5206687
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
+        "sha256": "3af5453e4493f44a6ca53c28c3e62b5c3e501d95711f9977aa19a0e8f6c8889d",
+        "build": 48
+      }
+    },
+    {
       "version": "2.36",
       "build": 137,
       "date": "2026-12-17T19:43:02-05:00",
       "notes": "Full rebrand to Gravitonium - an asteroid-themed sideloader. Deep violet-black space palette, violet nebula backdrop, a drifting asteroid field on every screen (replaces the snow), molten-gold accents, and renamed throughout. New Gravitonium-only feature: the Gravitonium Core on the hero - tap it to fire a Gravity Assist (a collapsing core + shockwave across the backdrop) that refreshes every app at once.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/3927733/Benstore.ipa",
         "sha256": "79cc25bc8fc800058883498598d70d438bee7f493e328e1e16458ba43ccf0313",
         "size": 5209188
       },
