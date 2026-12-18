@@ -1,10 +1,10 @@
 {
-  "version": "2.34",
-  "build": "135/x",
-  "notes": "Tapping the Apple ID row in Settings (the first row of the Apple ID section, while signed in) now opens Certificates, the same as the \"Certificates (.p12)\" row below it. Before, that row did nothing when tapped. You can pick Apple ID or a certificate there, and use \"Move Snowstore to this cert\".",
+  "version": "2.35",
+  "build": "136/x",
+  "notes": "10x cooler: app-wide falling snow and a living aurora backdrop on every screen, a periodic specular sheen sweep across the hero card, and crisp haptic feedback on every card and row tap.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "04f622c7378f710bb80fb4f557577f66d82ab1e129e0266b1c459e43329caa9f"
+    "sha256": "26427e10df870e6fa4d20a4fb082db9012feec86be75ba811af080f52ba322bb"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "2.35",
+      "build": 136,
+      "date": "2026-12-17T19:29:04-05:00",
+      "notes": "10x cooler: app-wide falling snow and a living aurora backdrop on every screen, a periodic specular sheen sweep across the hero card, and crisp haptic feedback on every card and row tap.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "26427e10df870e6fa4d20a4fb082db9012feec86be75ba811af080f52ba322bb",
+        "size": 5202875
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
+        "sha256": "3af5453e4493f44a6ca53c28c3e62b5c3e501d95711f9977aa19a0e8f6c8889d",
+        "build": 48
+      }
+    },
+    {
       "version": "2.34",
       "build": 135,
       "date": "2026-12-17T17:35:00-05:00",
       "notes": "Tapping the Apple ID row in Settings (the first row of the Apple ID section, while signed in) now opens Certificates, the same as the \"Certificates (.p12)\" row below it. Before, that row did nothing when tapped. You can pick Apple ID or a certificate there, and use \"Move Snowstore to this cert\".",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/05fe02c/Benstore.ipa",
         "sha256": "04f622c7378f710bb80fb4f557577f66d82ab1e129e0266b1c459e43329caa9f",
         "size": 5186522
       },
@@ -112,7 +128,7 @@
       "version": "2.28",
       "build": 129,
       "date": "2026-12-15T15:50:00-05:00",
-      "notes": "Certificate fixes: certificates whose profile has a single App ID (like FlareStore's) now install any number of apps. Each app keeps its own bundle ID and the profile's entitlements are signed in unchanged, the same way ESign, Feather and zsign do it. With a certificate selected, the counter now counts every app Snowstore installed (\"3/∞ apps\"), not only the ones signed with the certificate.",
+      "notes": "Certificate fixes: certificates whose profile has a single App ID (like FlareStore's) now install any number of apps. Each app keeps its own bundle ID and the profile's entitlements are signed in unchanged, the same way ESign, Feather and zsign do it. With a certificate selected, the counter now counts every app Snowstore installed (\"3/\u221e apps\"), not only the ones signed with the certificate.",
       "ios": {
         "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/8fe4586/Benstore.ipa",
         "sha256": "7c4ccfff0f77e0a46f04cc86b61d49ca87c0dda3d047751bdf8a33559b814be0",
@@ -128,7 +144,7 @@
       "version": "2.27",
       "build": 128,
       "date": "2026-12-15T15:35:00-05:00",
-      "notes": "Certificate fixes: installing with a certificate never replaces, parks or removes another app anymore. Every new app gets its own bundle ID (a second copy of the same app installs alongside as .copy2), and a single-App-ID profile refuses a second app instead of overwriting the first. The slot meter reads like \"3/∞ apps\" (apps signed with your certificate) and updates as soon as you pick or clear a certificate. In Apple ID mode the Out of room picker no longer offers certificate apps.",
+      "notes": "Certificate fixes: installing with a certificate never replaces, parks or removes another app anymore. Every new app gets its own bundle ID (a second copy of the same app installs alongside as .copy2), and a single-App-ID profile refuses a second app instead of overwriting the first. The slot meter reads like \"3/\u221e apps\" (apps signed with your certificate) and updates as soon as you pick or clear a certificate. In Apple ID mode the Out of room picker no longer offers certificate apps.",
       "ios": {
         "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/197ddf5/Benstore.ipa",
         "sha256": "6097bf895506bf9a336e87ec3464e7c4cfaeeca21560fa84b1590c1a6bb8e93d",
@@ -144,7 +160,7 @@
       "version": "2.26",
       "build": 127,
       "date": "2026-12-15T15:20:00-05:00",
-      "notes": "Certificates: no 3-app limit. While a certificate is selected the slot meter shows ∞ instead of x of 3 and installs never ask you to park an app; apps signed with a certificate don't count toward your Apple ID's 3 slots. Their life bar runs over a year and shows the real certificate expiry, and Refresh All leaves them alone until 30 days before expiry (never re-signing them with the Apple ID). Includes 2.25's certificate manager.",
+      "notes": "Certificates: no 3-app limit. While a certificate is selected the slot meter shows \u221e instead of x of 3 and installs never ask you to park an app; apps signed with a certificate don't count toward your Apple ID's 3 slots. Their life bar runs over a year and shows the real certificate expiry, and Refresh All leaves them alone until 30 days before expiry (never re-signing them with the Apple ID). Includes 2.25's certificate manager.",
       "ios": {
         "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/3ca55ac/Benstore.ipa",
         "sha256": "c1596a401701a65ae48ddb6ce3a2361810beb4b55bcc0e0815d613cce5d209a6",
@@ -544,7 +560,7 @@
       "version": "2.01",
       "build": 102,
       "date": "2026-12-13T01:47:40-05:00",
-      "notes": "Icon Theme: Settings > Icon Theme lets you set a custom icon for any app on your home screen. Snowstore reads the home screen with the hotd0g sandbox escape, writes a WebClip pointing at the app, then swaps the WebClip into the original's spot in SpringBoard's IconState so the real app moves to the App Library. A respring button is built in. Based on Facet (GPL-3.0) and hotd0g (Simon Münch, GPL-3.0); Snowstore stays AGPL-3.0.",
+      "notes": "Icon Theme: Settings > Icon Theme lets you set a custom icon for any app on your home screen. Snowstore reads the home screen with the hotd0g sandbox escape, writes a WebClip pointing at the app, then swaps the WebClip into the original's spot in SpringBoard's IconState so the real app moves to the App Library. A respring button is built in. Based on Facet (GPL-3.0) and hotd0g (Simon M\u00fcnch, GPL-3.0); Snowstore stays AGPL-3.0.",
       "ios": {
         "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/2568e12/Benstore.ipa",
         "sha256": "f4d48f5c1c7f19991f0d9947e053e8cbc5f1b4afc71d07fd2b8ccab303c8fbbc",
@@ -560,7 +576,7 @@
       "version": "2.00",
       "build": 101,
       "date": "2026-12-13T01:32:56-05:00",
-      "notes": "Redesigned admin panel: one glass dashboard card with Phones, Online and Library counts and round Install, Notify and Library buttons; phones split into Online now and Other phones with bigger tiles; Recent activity with colored status dots; Refresh Now and Remove Admin Key moved into the ••• menu.",
+      "notes": "Redesigned admin panel: one glass dashboard card with Phones, Online and Library counts and round Install, Notify and Library buttons; phones split into Online now and Other phones with bigger tiles; Recent activity with colored status dots; Refresh Now and Remove Admin Key moved into the \u2022\u2022\u2022 menu.",
       "ios": {
         "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/ccdcbeb/Benstore.ipa",
         "sha256": "88230820c478e05f4884323616f03087a4d1257ef605c3d8c44d3999d0789462",
@@ -944,7 +960,7 @@
       "version": "1.76",
       "build": 77,
       "date": "2026-12-12T19:04:04-05:00",
-      "notes": "Export Pairing File: Settings → Pairing. Save or share this iPhone's pairing file (.mobiledevicepairing for SideStore, StikDebug, Feather and others, or the wireless RemotePairing file).",
+      "notes": "Export Pairing File: Settings \u2192 Pairing. Save or share this iPhone's pairing file (.mobiledevicepairing for SideStore, StikDebug, Feather and others, or the wireless RemotePairing file).",
       "ios": {
         "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/9845726a5c15fc0ceec09b259df5dbb968371569/Benstore.ipa",
         "sha256": "f626dac941bdb17ac6c4c2e8ce8ee078e92dfb7ec44404de80c0d13a25a227f3",
@@ -1008,7 +1024,7 @@
       "version": "1.72",
       "build": 73,
       "date": "2026-11-26T17:19:04-05:00",
-      "notes": "JIT: Settings → JIT → Enable JIT opens a sideloaded app with JIT on (emulators and similar). Works on iOS 17+, including the iOS 26+ method on newer iPhones. Needs LocalDevVPN and Developer Mode.",
+      "notes": "JIT: Settings \u2192 JIT \u2192 Enable JIT opens a sideloaded app with JIT on (emulators and similar). Works on iOS 17+, including the iOS 26+ method on newer iPhones. Needs LocalDevVPN and Developer Mode.",
       "ios": {
         "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/e602f1e3e3faa052f023702705126c79677c68c5/Benstore.ipa",
         "sha256": "fea26d6db264d4bcb2ff051b5f7c6dae76e3c8bc9bd87716ea31cf2714ff0237",
@@ -1056,7 +1072,7 @@
       "version": "1.69",
       "build": 70,
       "date": "2026-11-26T14:57:18-05:00",
-      "notes": "Admin Panel is now inside Benstore, only on the iPhone that holds your admin key (Settings → Remote installs). The web panel is gone.",
+      "notes": "Admin Panel is now inside Benstore, only on the iPhone that holds your admin key (Settings \u2192 Remote installs). The web panel is gone.",
       "ios": {
         "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/ae05ab5a82a999f54d4b51d977e93564dff73501/Benstore.ipa",
         "sha256": "287618a1f8631ec10b9b94a294677ef3a562ccaa403406f5683f2581053ca649",
@@ -1088,7 +1104,7 @@
       "version": "1.67",
       "build": 68,
       "date": "2026-11-26T14:46:36-05:00",
-      "notes": "Remote installs now has an off switch (Settings → Remote installs). It's on by default. Off means this iPhone stops showing up in your admin panel and ignores every request.",
+      "notes": "Remote installs now has an off switch (Settings \u2192 Remote installs). It's on by default. Off means this iPhone stops showing up in your admin panel and ignores every request.",
       "ios": {
         "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/3b12b23f3ad40264ff0819d903a54e4c347a45d2/Benstore.ipa",
         "sha256": "ff2058fbb5f02ee093b352ecb870910cc7511b0bbb14a54337ca06a598afaa50",
@@ -1152,7 +1168,7 @@
       "version": "1.63",
       "build": 64,
       "date": "2026-11-25T23:30:11-05:00",
-      "notes": "Themes: Settings → Appearance → Theme. Orange, Classic Purple (the 1.0 color), Blue, Green, Pink, Red and Teal, each with a matching app icon. Reopen Benstore after picking one.",
+      "notes": "Themes: Settings \u2192 Appearance \u2192 Theme. Orange, Classic Purple (the 1.0 color), Blue, Green, Pink, Red and Teal, each with a matching app icon. Reopen Benstore after picking one.",
       "ios": {
         "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/31825e00cc822c8516827290075593b1aed3e277/Benstore.ipa",
         "sha256": "31f6fa6c1ab4a697b5e5cd844488116593ac5de3c288b72eb8249f3c0afa55da",
@@ -1184,7 +1200,7 @@
       "version": "1.61",
       "build": 62,
       "date": "2026-11-25T22:55:54-05:00",
-      "notes": "Experimental: Settings → Experimental → Install Older Version lists every Benstore build and installs the one you pick. The current version is always at the top so you can come back. Apps, Apple ID and settings stay.",
+      "notes": "Experimental: Settings \u2192 Experimental \u2192 Install Older Version lists every Benstore build and installs the one you pick. The current version is always at the top so you can come back. Apps, Apple ID and settings stay.",
       "ios": {
         "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/e3a6d25c73aab8d1d8da04fde3bf82eb617c2b22/Benstore.ipa",
         "sha256": "9d7195038a5f4b05fe308bcf29384b833dc4b65d4412fb9bcd77c91b2e421e68",
@@ -1246,7 +1262,7 @@
       "version": "1.57",
       "build": 58,
       "date": "2026-11-25T10:15:00-05:00",
-      "notes": "Register App Groups: apps that use App Groups (like Erosion) get real groups under your team ID, group.<name>.<team ID>, the same way AltStore does it, including on backup Apple IDs. Toggle it in Settings → Installing (on by default). If Apple refuses a group, the install still finishes and Sideload Fixes covers it.",
+      "notes": "Register App Groups: apps that use App Groups (like Erosion) get real groups under your team ID, group.<name>.<team ID>, the same way AltStore does it, including on backup Apple IDs. Toggle it in Settings \u2192 Installing (on by default). If Apple refuses a group, the install still finishes and Sideload Fixes covers it.",
       "ios": {
         "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/731a4ea8c329c63ce59e2c784f7b38460c15761f/Benstore.ipa",
         "sha256": "d039b252ae5156a534eae0013efd5a892a375640dbe2d046262340d3b145e75a",
@@ -1261,7 +1277,7 @@
       "version": "1.56",
       "build": 57,
       "date": "2026-11-25T09:55:00-05:00",
-      "notes": "Auto-strip switch: turn auto-strip on or off in Settings → Installing (on by default).",
+      "notes": "Auto-strip switch: turn auto-strip on or off in Settings \u2192 Installing (on by default).",
       "ios": {
         "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/4a7ea750e2d14c348b375189cbf2c640e3b87668/Benstore.ipa",
         "sha256": "2f29cc77dc645b76b4f3d40f84319010ca61d155c3fd62e2128d327d497786a1",
@@ -1306,7 +1322,7 @@
       "version": "1.53",
       "build": 54,
       "date": "2026-11-23T20:45:01-05:00",
-      "notes": "Mod Sources (Settings → Modded), private release optional",
+      "notes": "Mod Sources (Settings \u2192 Modded), private release optional",
       "ios": {
         "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/891cd79aacd4b6a7ed840cbba8fe2a9455b82752/Benstore.ipa",
         "sha256": "cce6dc7a9d57d3cfea422703c43db7bc1f6648d39a6d511cb06f8f2d40dfe574",
