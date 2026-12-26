@@ -78,6 +78,60 @@ static NSString *rewrite(id store, NSString *s) {
   return help_text(store);
 }
 
+// ---- Shadowrocket as the loop (2.38) ----
+// Benstore only tests whether the device address answers, so any VPN app that loops 10.7.0.1 back to the phone works.
+// Shadowrocket does that once Settings > Other > Include Route 10.7.0.1/32 is on. The app's own texts and buttons only
+// know LocalDevVPN, so name (and open) the VPN app that is really on this iPhone.
+#define ROCKET_STEPS @"In Shadowrocket: Settings → Other → turn on Include Route 10.7.0.1/32, then disconnect and reconnect. No such switch? Update Shadowrocket."
+static _Atomic BOOL g_rocket, g_ldv;
+static void look_for_vpns(void) {   // main thread; the schemes are in Info.plist's LSApplicationQueriesSchemes
+  UIApplication *a = UIApplication.sharedApplication;
+  g_rocket = [a canOpenURL:[NSURL URLWithString:@"shadowrocket://"]];
+  g_ldv = [a canOpenURL:[NSURL URLWithString:@"localdevvpn://"]];
+}
+static NSString *vpn_name(void) { return g_ldv ? @"LocalDevVPN or Shadowrocket" : @"Shadowrocket"; }
+static void open_scheme(NSString *u) { [UIApplication.sharedApplication openURL:[NSURL URLWithString:u] options:@{} completionHandler:nil]; }
+static NSString *name_vpn(NSString *s) {
+  if (!g_rocket || ![s isKindOfClass:NSString.class] || [s rangeOfString:@"LocalDevVPN"].location == NSNotFound) return s;
+  if ([s hasPrefix:@"Connected to "]) return [s stringByReplacingOccurrencesOfString:@"LocalDevVPN and" withString:@"The VPN loop and"];
+  if ([s rangeOfString:@"Include Route"].location != NSNotFound) return s;
+  return [[s stringByReplacingOccurrencesOfString:@"LocalDevVPN" withString:vpn_name()] stringByAppendingFormat:@"\n\n%@", ROCKET_STEPS];
+}
+static NSString *fix_text(id store, NSString *s) { return novpn_on() ? rewrite(store, s) : name_vpn(s); }
+
+static void (*orig_waiting)(id, SEL, BOOL);
+static void h_waiting(id self, SEL _c, BOOL waiting) {
+  static UIAlertController *sheet;
+  if (waiting) look_for_vpns();
+  if (!waiting || !g_rocket) {
+    if (sheet) { UIAlertController *x = sheet; sheet = nil; [x dismissViewControllerAnimated:NO completion:nil]; }
+    orig_waiting(self, _c, waiting); return;
+  }
+  UIViewController *top = self; while (top.presentedViewController && !top.presentedViewController.isBeingDismissed) top = top.presentedViewController;
+  sheet = [UIAlertController alertControllerWithTitle:@"Connect your VPN"
+    message:[NSString stringWithFormat:@"Nothing is looping %@ back to this iPhone yet.\n\n%@\n\nGravitonium carries on by itself as soon as it answers.", dev_addr(((id (*)(id, SEL))objc_msgSend)(objc_getClass("BSStore"), sel_registerName("shared"))), ROCKET_STEPS]
+    preferredStyle:UIAlertControllerStyleAlert];
+  [sheet addAction:[UIAlertAction actionWithTitle:@"Open Shadowrocket" style:UIAlertActionStyleDefault handler:^(id x) { open_scheme(@"shadowrocket://"); sheet = nil; }]];
+  if (g_ldv) [sheet addAction:[UIAlertAction actionWithTitle:@"Open LocalDevVPN" style:UIAlertActionStyleDefault handler:^(id x) { open_scheme(@"localdevvpn://"); sheet = nil; }]];
+  [sheet addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:^(id x) {
+    id st = ((id (*)(id, SEL))objc_msgSend)(objc_getClass("BSStore"), sel_registerName("shared"));
+    ((void (*)(id, SEL, BOOL))objc_msgSend)(st, sel_registerName("setCancelVPNWait:"), YES); sheet = nil; }]];
+  [top presentViewController:sheet animated:YES completion:nil];
+  @try { UILabel *l = [self valueForKeyPath:@"status.label"]; if ([l isKindOfClass:UILabel.class]) l.text = @"Waiting for the VPN…"; } @catch (NSException *e) {}
+  [NSNotificationCenter.defaultCenter postNotificationName:@"BSStateChanged" object:nil];
+}
+// "Finish setup" card on the main screen
+static id (*orig_setuprow)(id, SEL, NSString *, BOOL, NSString *, NSString *, SEL);
+static id h_setuprow(id self, SEL _c, NSString *title, BOOL done, NSString *detail, NSString *btn, SEL act) {
+  if (!novpn_on() && g_rocket && [title hasPrefix:@"LocalDevVPN"]) {
+    title = @"VPN loop connected";
+    if ([detail hasPrefix:@"Free on the App Store"]) detail = @"Shadowrocket: Settings → Other → Include Route 10.7.0.1/32, then reconnect.";
+  }
+  return orig_setuprow(self, _c, title, done, detail, btn, act);
+}
+static void (*orig_openvpn)(id, SEL);
+static void h_openvpn(id self, SEL _c) { if (g_rocket && !g_ldv) open_scheme(@"shadowrocket://"); else orig_openvpn(self, _c); }
+
 // ---- BSStore hooks ----
 static BOOL (*orig_wait)(id, SEL);
 static BOOL h_wait(id self, SEL _c) {
@@ -90,11 +144,11 @@ static BOOL h_wait(id self, SEL _c) {
 static BOOL (*orig_cell)(id, SEL);
 static BOOL h_cell(id self, SEL _c) { return novpn_on() ? NO : orig_cell(self, _c); }   // the relay lives on Wi-Fi: no cellular trick
 static id (*orig_connect)(id, SEL, void *);
-static id h_connect(id self, SEL _c, void *ctx) { return rewrite(self, orig_connect(self, _c, ctx)); }
+static id h_connect(id self, SEL _c, void *ctx) { return fix_text(self, orig_connect(self, _c, ctx)); }
 static id (*orig_onphone)(id, SEL, id);
-static id h_onphone(id self, SEL _c, id e) { return rewrite(self, orig_onphone(self, _c, e)); }
+static id h_onphone(id self, SEL _c, id e) { return fix_text(self, orig_onphone(self, _c, e)); }
 static id (*orig_friendly)(id, SEL, id);
-static id h_friendly(id cls, SEL _c, id e) { return rewrite(nil, orig_friendly(cls, _c, e)); }
+static id h_friendly(id cls, SEL _c, id e) { return fix_text(nil, orig_friendly(cls, _c, e)); }
 
 // ---- Settings: rows added to the "Loopback VPN" section ----
 static NSInteger (*orig_rows)(id, SEL, UITableView *, NSInteger);
@@ -122,6 +176,7 @@ static id h_footer(id self, SEL _c, UITableView *t, NSInteger s) {
   id f = orig_footer ? orig_footer(self, _c, t, s) : nil;
   if (!is_vpn_sec(self, t, s)) return f;
   if (novpn_on()) return [NSString stringWithFormat:@"No-VPN mode is on: a relay on your Wi-Fi (bsrelay on a Mac, or sidestore-vpn on Linux or your router) loops %@ back to this iPhone, so LocalDevVPN isn't needed. Works on that Wi-Fi only.", dev_addr(objc_getClass("BSStore") ? ((id (*)(id, SEL))objc_msgSend)(objc_getClass("BSStore"), sel_registerName("shared")) : nil)];
+  if (g_rocket) return [NSString stringWithFormat:@"Gravitonium installs apps by talking to this iPhone through a local VPN loop (nothing leaves your phone). Shadowrocket can be that loop.\n\n%@", ROCKET_STEPS];
   return [(f ?: @"") stringByAppendingString:@"\n\nNo LocalDevVPN? Turn on No-VPN mode and run the relay (bsrelay) on your Wi-Fi network instead."];
 }
 static UIColor *accent(void) { return [UIColor colorWithRed:1.0 green:0.58 blue:0.16 alpha:1]; }
@@ -139,7 +194,12 @@ static void toggle_novpn(id self, SEL _c, UISwitch *sw) {
   }
 }
 static id h_cellfor(id self, SEL _c, UITableView *t, NSIndexPath *ip) {
-  if (!is_vpn_sec(self, t, ip.section) || ip.row < g_vpn_rows) return orig_cellfor(self, _c, t, ip);
+  if (!is_vpn_sec(self, t, ip.section)) return orig_cellfor(self, _c, t, ip);
+  if (ip.row < g_vpn_rows) {
+    UITableViewCell *o = orig_cellfor(self, _c, t, ip);
+    if (g_rocket && !g_ldv && [o.textLabel.text hasPrefix:@"Get LocalDevVPN"]) { o.textLabel.text = @"Shadowrocket"; o.detailTextLabel.text = @"Open"; }
+    return o;
+  }
   NSInteger r = ip.row - g_vpn_rows; id st = store_shared();
   UITableViewCell *c = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:nil];
   if (r == 0) {
@@ -174,6 +234,7 @@ static void edit_address(UIViewController *vc) {
   [vc presentViewController:a animated:YES completion:nil];
 }
 static void h_select(id self, SEL _c, UITableView *t, NSIndexPath *ip) {
+  if (is_vpn_sec(self, t, ip.section) && ip.row == 0 && g_vpn_rows == 1 && g_rocket && !g_ldv) { [t deselectRowAtIndexPath:ip animated:YES]; open_scheme(@"shadowrocket://"); return; }
   if (!is_vpn_sec(self, t, ip.section) || ip.row < g_vpn_rows) { orig_select(self, _c, t, ip); return; }
   [t deselectRowAtIndexPath:ip animated:YES];
   NSInteger r = ip.row - g_vpn_rows;
@@ -193,6 +254,11 @@ void bs_novpn_install(void) {
   hook(st, "connect:", (IMP)h_connect, &orig_connect);
   hook(st, "onPhone:", (IMP)h_onphone, &orig_onphone);
   if (st) hook(object_getClass(st), "friendly:", (IMP)h_friendly, &orig_friendly);
+  look_for_vpns();
+  [NSNotificationCenter.defaultCenter addObserverForName:UIApplicationDidBecomeActiveNotification object:nil queue:NSOperationQueue.mainQueue usingBlock:^(NSNotification *n) { look_for_vpns(); }];
+  hook(objc_getClass("BSTabs"), "storeWaitingForVPN:", (IMP)h_waiting, &orig_waiting);
+  hook(objc_getClass("BSAppsVC"), "setupRow:done:detail:button:action:", (IMP)h_setuprow, &orig_setuprow);
+  hook(objc_getClass("BSAppsVC"), "openVPN", (IMP)h_openvpn, &orig_openvpn);
   if (!vc) return;
   Method hm = class_getInstanceMethod(vc, @selector(tableView:titleForHeaderInSection:));
   orig_header = hm ? (void *)method_getImplementation(hm) : NULL;

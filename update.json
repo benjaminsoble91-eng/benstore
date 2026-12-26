@@ -1,10 +1,10 @@
 {
-  "version": "2.37",
-  "build": "138/x",
-  "notes": "Gravitonium goes full greyscale - no color anywhere. Charcoal space, grey nebula haze, grey asteroids, grey Gravitonium Core, and status indicators mapped to distinguishable grey shades (brighter = active, dimmer = error). New grey asteroid app icon.",
+  "version": "2.38",
+  "build": "139/x",
+  "notes": "Shadowrocket support: Gravitonium now recognizes Shadowrocket instead of telling you to install LocalDevVPN. The VPN prompt opens it and shows the one switch it needs (Settings > Other > Include Route 10.7.0.1/32), and the setup card, Settings and error messages name the VPN you actually have.",
   "ios": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
-    "sha256": "cde860b8b8da255b912b21370d0ad171d50b2e3d3a7168c1e164e459c07e99d6"
+    "sha256": "84264685a33c99706b450636e64e8f91e26b07e4588dc71eff057ee20f03db98"
   },
   "mac": {
     "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
@@ -13,12 +13,28 @@
   },
   "versions": [
     {
+      "version": "2.38",
+      "build": 139,
+      "date": "2026-12-26T07:53:54-05:00",
+      "notes": "Shadowrocket support: Gravitonium now recognizes Shadowrocket instead of telling you to install LocalDevVPN. The VPN prompt opens it and shows the one switch it needs (Settings > Other > Include Route 10.7.0.1/32), and the setup card, Settings and error messages name the VPN you actually have.",
+      "ios": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "sha256": "84264685a33c99706b450636e64e8f91e26b07e4588dc71eff057ee20f03db98",
+        "size": 5210561
+      },
+      "mac": {
+        "url": "https://benjaminsoble91-eng.github.io/benstore/Snowstore-Installer.zip",
+        "sha256": "3af5453e4493f44a6ca53c28c3e62b5c3e501d95711f9977aa19a0e8f6c8889d",
+        "build": 48
+      }
+    },
+    {
       "version": "2.37",
       "build": 138,
       "date": "2026-12-17T20:21:14-05:00",
       "notes": "Gravitonium goes full greyscale - no color anywhere. Charcoal space, grey nebula haze, grey asteroids, grey Gravitonium Core, and status indicators mapped to distinguishable grey shades (brighter = active, dimmer = error). New grey asteroid app icon.",
       "ios": {
-        "url": "https://benjaminsoble91-eng.github.io/benstore/Benstore.ipa",
+        "url": "https://raw.githubusercontent.com/benjaminsoble91-eng/benstore/41c4a12/Benstore.ipa",
         "sha256": "cde860b8b8da255b912b21370d0ad171d50b2e3d3a7168c1e164e459c07e99d6",
         "size": 5206687
       },
